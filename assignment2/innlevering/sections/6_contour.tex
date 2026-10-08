@@ -1,0 +1,181 @@
+\definecolor{bcA}{HTML}{0047FF}\definecolor{bcB}{HTML}{FF8C00}\definecolor{bcC}{HTML}{00E5FF}
+\definecolor{bcD}{HTML}{000000}\definecolor{bcE}{HTML}{8000C0}\definecolor{bcF}{HTML}{FF9AD5}
+\definecolor{bcG}{HTML}{8B4513}\definecolor{bcH}{HTML}{007A7A}\definecolor{bcI}{HTML}{B090FF}
+\definecolor{bcJ}{HTML}{8A8A00}\definecolor{bcK}{HTML}{555555}
+\newcommand{\bcsw}[1]{{\setlength{\fboxsep}{0pt}\fcolorbox{black}{#1}{\rule{0pt}{1.4ex}\hspace{1.4em}}}}
+
+\subsection{Contour detection}
+
+\paragraph{1. Applying contour detection to the dataset.}
+We threshold the same heat channel and trace the borders of the regions above the threshold. The heat channel is scaled to 0 to 255, smoothed with a $7\times7$ Gaussian filter and thresholded at $T = 100$ (heat 0.39). Green spots (about 0.3) fall below it. \texttt{cv2.findContours} then follows the borders \cite{suzuki1985}. We keep outer contours (\texttt{RETR\_EXTERNAL}) of at least 200\,px$^2$. For each contour we compute area, perimeter, centroid, aspect ratio of the bounding box and circularity $4\pi A/P^2$. Circularity is 1 for an ideal circle. A traced pixel border is longer than the true perimeter, so a digital disc reaches only 0.83 ($r = 10$\,px) to 0.89 ($r = 40$\,px); the value also depends on orientation, and our highest is 0.91.
+
+We use a fixed $T$, so that it means the same heat level for every participant. $T = 100$ gives the best region IoU in the synthetic test (0.81, Figure~\ref{fig:synth}d): it gives up recall (0.73 against 0.96 at $T = 50$) for a tighter region. Otsu's method \cite{otsu1979} would give similar values ($91 \pm 5$), since the histograms are clearly bimodal, and the same count as $T = 100$ in 91 of 115 images.
+
+\paragraph{2. Visualisation with one colour per contour.}
+Figure~\ref{fig:contours} draws each contour in its own colour, avoiding red, yellow and green, which would vanish in the heatmap. Table~\ref{tab:contours} names the colours.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{contour_examples_a.png}\\[4pt]
+    \includegraphics[width=\textwidth]{contour_examples_bc.png}
+    \caption{Contours on the three example images, one colour per contour; (b) and (c) are cropped to the attention region. Numbers refer to Table~\ref{tab:contours}.}
+    \label{fig:contours}
+\end{figure}
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{rlrrrrrr}
+        \toprule
+        \# & Colour & Area (px$^2$) & Perimeter (px) & Centroid $(x, y)$ & Circularity & Aspect ratio & Blobs inside \\
+        \midrule
+        \multicolumn{8}{l}{\texttt{hm20} participant 5} \\
+        0 & \bcsw{bcA} blue & 22,814 & 965.0 & (227, 467) & 0.31 & 3.35 & 7 \\
+        1 & \bcsw{bcB} orange & 11,435 & 466.5 & (209, 159) & 0.66 & 1.19 & 2 \\
+        2 & \bcsw{bcC} cyan & 7,307 & 349.5 & (523, 458) & 0.75 & 1.11 & 1 \\
+        3 & \bcsw{bcD} black & 3,158 & 223.5 & (103, 199) & 0.79 & 1.39 & 1 \\
+        4 & \bcsw{bcE} purple & 3,097 & 208.7 & (630, 478) & 0.89 & 1.06 & 1 \\
+        5 & \bcsw{bcF} pink & 1,871 & 170.8 & (250, 394) & 0.81 & 1.75 & 1 \\
+        6 & \bcsw{bcG} brown & 1,137 & 127.1 & (289, 99) & 0.89 & 1.08 & 1 \\
+        7 & \bcsw{bcH} dark teal & 1,044 & 121.4 & (391, 102) & 0.89 & 1.08 & 1 \\
+        8 & \bcsw{bcI} lavender & 822 & 111.5 & (52, 348) & 0.83 & 1.27 & 1 \\
+        9 & \bcsw{bcJ} olive & 590 & 92.4 & (219, 322) & 0.87 & 1.04 & 1 \\
+        10 & \bcsw{bcK} dark grey & 533 & 87.0 & (333, 152) & 0.88 & 1.00 & 1 \\
+        \midrule
+        \multicolumn{8}{l}{\texttt{hm1} participant 3} \\
+        0 & \bcsw{bcA} blue & 32,921 & 1,331.5 & (249, 167) & 0.23 & 1.94 & 6 \\
+        1 & \bcsw{bcB} orange & 5,826 & 331.3 & (469, 141) & 0.67 & 1.00 & 1 \\
+        2 & \bcsw{bcC} cyan & 2,763 & 202.3 & (562, 160) & 0.85 & 1.47 & 1 \\
+        3 & \bcsw{bcD} black & 305 & 65.9 & (691, 262) & 0.88 & 1.00 & 1 \\
+        \midrule
+        \multicolumn{8}{l}{\texttt{hm30} participant 7} \\
+        0 & \bcsw{bcA} blue & 19,902 & 660.7 & (166, 183) & 0.57 & 1.34 & 3 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Every contour on the three example images, sorted by area. Aspect ratio is the longer over the shorter side of the bounding box. The last column counts LoG blob centres inside the contour. All 478 contours of the dataset are in \texttt{code/results\_contours.csv}.}
+    \label{tab:contours}
+\end{table}
+
+
+\paragraph{3. Statistics for each image.}
+Figure~\ref{fig:contourstats} and Table~\ref{tab:contoursummary} show the dataset, and the Appendix gives the values of each image. The larger a contour, the less round it is (correlation between log area and circularity $-0.80$, Figure~\ref{fig:contourstats}d). Contours below 5,000\,px$^2$ have mean circularity 0.82, close to the pixel-disc values, and are single fixations. Contours above 15,000\,px$^2$ average 0.40 and are reading paths (contour 0 of \texttt{hm20}: 0.31). \texttt{hm30} has the fewest contours (1.7 per image) but the longest perimeters, because attention there forms one irregular region around the hand.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{contour_dataset.png}
+    \caption{Contour statistics for all 115 non-empty images. (a, b) One point per image; area as a share of the $960\times540$ slide. (c) Histogram of the area of all 478 contours per slide. (d) Circularity against area, one point per contour.}
+    \label{fig:contourstats}
+\end{figure}
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \begin{tabular}{lrrrrr}
+        \toprule
+        Slide & Contours per image & Total area (px$^2$) & Coverage & Mean perimeter (px) & Mean circularity \\
+        \midrule
+        \texttt{hm20} & 6.5 $\pm$ 2.4 (2 to 12) & 43,557 & 8.4\% & 369 & 0.70 \\
+        \texttt{hm1} & 4.3 $\pm$ 2.0 (2 to 10) & 35,366 & 6.8\% & 451 & 0.64 \\
+        \texttt{hm30} & 1.7 $\pm$ 1.1 (1 to 6) & 21,842 & 4.2\% & 568 & 0.60 \\
+        All & 4.2 $\pm$ 2.7 (1 to 12) & 33,721 & 6.5\% & 461 & 0.65 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Contour statistics per slide, as means over the non-empty images ($\pm$ standard deviation and range for the count). Coverage is the total area as a share of the slide. Perimeter and circularity are first averaged per image.}
+    \label{tab:contoursummary}
+\end{table}
+
+
+\paragraph{4. Comparison of blob and contour detection.}
+LoG counts \emph{fixations}, contours measure connected \emph{areas of attention}. They agree on isolated round spots and disagree on merged regions and weak spots. On \texttt{hm20} participant 5, nine of eleven contours contain one blob centre, all with circularity 0.75 or higher, while the reading path (contour 0, circularity 0.31) contains seven (Figure~\ref{fig:compare}a). Over all images 57\% of the contours contain exactly one blob centre, and a contour contains 1.9 on average. 14\% of the blobs lie outside all contours, mostly green spots below $T$, which is why the plain ratio of the counts is higher (2.2). The synthetic test confirms both effects (Figure~\ref{fig:synth}e): contours contain every fixation of weight above 0.8 but merge them (1.4 fixations per contour), and they miss almost all weak fixations (recall 0.12 below weight 0.4, against 0.51 for LoG).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig_compare.png}
+    \caption{(a, b) LoG blobs (dashed black) on top of contours (blue). (a) \texttt{hm20} participant 5, bottom half: the reading path is one contour but a chain of blobs, and two weak green fixations are found only by LoG. (b) \texttt{hm30} participant 7: one contour follows the irregular region, three circles approximate it. (c) Blobs against contours per image, with small horizontal jitter; the dotted line is one blob per contour. (d) Number of blob centres inside each contour, all images.}
+    \label{fig:compare}
+\end{figure}
+
+
+\paragraph{5. Advantages and limitations.}
+Table~\ref{tab:proscons} lists them. The two that matter most on our data are the shape model of LoG and the single threshold of contours. LoG assumes round objects, so a reading path becomes a chain of circles and fixations on one plateau cannot be separated. A contour follows the real outline and gives area and shape, but one global threshold merges touching spots and drops weak ones. Neither method separates touching objects of equal intensity without an extra step such as a watershed.
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+        \toprule
+        & Blob detection (LoG) & Contour detection \\
+        \midrule
+        Output & Centre and radius & Full outline: area, perimeter, circularity, bounding box \\
+        Shape & Assumes round objects; a reading path becomes a chain (7 blobs) & No assumption; the reading path is one contour (circularity 0.31) \\
+        Size & Built in through the scale space, but limited to the $\sigma$ range (cap) & No size concept; everything above $T$ is included \\
+        Touching objects & Separated if each has its own maximum; fixations on one plateau are merged (synthetic recall 0.76) & Merged into one contour (1.4 fixations per contour) \\
+        Weak spots & Found (recall 0.51 for the weakest fixations) & Lost below $T$ (recall 0.12) \\
+        Flat plateaus & Weak: response only near edges at small $\sigma$ & Strong: just a large region above $T$ \\
+        Contrast & Second derivative, insensitive to a constant offset; \texttt{threshold} is still absolute in contrast & One global threshold; uneven background or contrast shifts all borders \\
+        Parameters & Five, in abstract units ($\sigma$, response) & Four, in concrete units (heat level, pixels, px$^2$, mode) \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Advantages and limitations. Numbers are from our real and synthetic results; the other rows follow from how the methods work.}
+    \label{tab:proscons}
+\end{table}
+
+
+\paragraph{6. Effect of parameters.}
+$T$ decides how much of each region, and which fixations, are included; the cleaning steps matter little (Figures~\ref{fig:contourparams} and \ref{fig:thresholds}, Table~\ref{tab:contoursweep}).
+\begin{itemize}
+    \item \textbf{Threshold $T$ on the real images.} From $T = 50$ to 200 the \emph{mean} count stays at 4.1 to 4.2, while the total area halves. The mean is stable only because merging at low $T$ (Figure~\ref{fig:thresholds}a) and losses at high $T$ (c) cancel. For single images the count is not stable: its range (maximum minus minimum) over $T = 50$ to 200 is 2.2 on average.
+    \item \textbf{Threshold $T$ on the synthetic images.} Precision is 1.00 for every $T \ge 50$, while recall falls from 0.96 at 50 to 0.73 at 100 and 0.46 at 200 (Figure~\ref{fig:synth}d). $T$ thus acts as a minimum fixation duration. Below 50 blue haze adds fragments, and above 200 nothing is left, because blended red is the maximum.
+    \item \textbf{Filter size.} The blur has a negligible effect up to $15\times15$; only $31\times31$ merges close neighbours (4.17 to 3.91 contours).
+    \item \textbf{Opening and minimum area.} With blur and area filter in place, the opening size does not matter. Without all three steps the title letters become contours (30 on the example, Figure~\ref{fig:thresholds}d), and any single step brings the count back to 11. A minimum area of 1,000\,px$^2$ or more removes real fixations. \texttt{RETR\_TREE} (with inner borders) gives the same count as \texttt{RETR\_EXTERNAL} in 108 of 115 images.
+\end{itemize}
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \begin{tabular}{llrrrr}
+        \toprule
+        Parameter & Value & Example & Contours per image & Total area (px$^2$) & Circularity \\
+        \midrule
+        Blur kernel & 1 & 11 & 4.17 $\pm$ 2.72 & 34,054 & 0.63 \\
+         & \textbf{7} & 11 & 4.16 $\pm$ 2.73 & 33,721 & 0.65 \\
+         & 15 & 11 & 4.12 $\pm$ 2.69 & 33,378 & 0.65 \\
+         & 31 & 11 & 3.91 $\pm$ 2.51 & 32,881 & 0.64 \\
+        \midrule
+        Opening kernel & 1 & 11 & 4.14 $\pm$ 2.72 & 33,787 & 0.64 \\
+         & 3 & 11 & 4.16 $\pm$ 2.73 & 33,751 & 0.65 \\
+         & \textbf{5} & 11 & 4.16 $\pm$ 2.73 & 33,721 & 0.65 \\
+         & 9 & 11 & 4.17 $\pm$ 2.73 & 33,687 & 0.65 \\
+         & 15 & 11 & 4.15 $\pm$ 2.69 & 33,622 & 0.65 \\
+        \midrule
+        Min.\ area (px$^2$) & 0 & 11 & 4.55 $\pm$ 2.86 & 33,759 & 0.66 \\
+         & 50 & 11 & 4.45 $\pm$ 2.83 & 33,757 & 0.66 \\
+         & \textbf{200} & 11 & 4.16 $\pm$ 2.73 & 33,721 & 0.65 \\
+         & 1,000 & 8 & 3.32 $\pm$ 2.32 & 33,230 & 0.60 \\
+         & 3,000 & 5 & 2.13 $\pm$ 1.34 & 30,845 & 0.52 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Cleaning parameters at $T = 100$, one changed at a time: contours on \texttt{hm20} participant 5 (Example), and means over the 115 non-empty images. Defaults in bold.}
+    \label{tab:contoursweep}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{contour_params.png}
+    \caption{Number of contours (a) and total contour area (b) against $T$: mean over the 115 non-empty images (grey band: $\pm$ one standard deviation) and \texttt{hm20} participant 5. Dotted line: default.}
+    \label{fig:contourparams}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{contour_thresholds.png}
+    \caption{Contours on \texttt{hm20} participant 5 at three thresholds, cropped to the bottom-left reading path where $T$ changes the result. (a) At $T = 50$ the path and the spot above it are one contour; (b) at 100 they are separate; (c) at 200 the path splits and the weak spot above it shrinks. (d) Without opening, blur and area filter the title letters become contours (title crop). Counts are for the whole image.}
+    \label{fig:thresholds}
+\end{figure}
+
+
+\paragraph{7. When to use which.}
+It depends on the question (Figure~\ref{fig:compare}a, b). LoG is better for \emph{where and how often} someone looked. It finds the short green fixations on \texttt{hm20} (a), which no global threshold keeps without also keeping haze, and it splits the bullet-list reading of \texttt{hm1} participant 3 into six fixations, where one contour (circularity 0.23) only says that the list was read. Contours are better for \emph{how much} and \emph{what shape}. On \texttt{hm30} participant 7 (b), one contour traces the region around the hand, while 20\% of the area of LoG's three circles lies outside it. Elsewhere, LoG suits touching round objects such as cell nuclei, each with its own maximum, and contours suit irregular objects with a clear foreground, such as a leaf or a lesion, whose outline no circle gives.
+
+\emph{Summary.} Contour detection on the heat channel finds 4.2 attention regions per image, with exact area, perimeter and shape. $T$ sets how much of each region and which fixations are included; the mean count is stable over a wide range only because merging and losses cancel.

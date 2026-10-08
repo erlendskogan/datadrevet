@@ -1,0 +1,175 @@
+\section{Fourier Transform}
+
+We use slide \texttt{hm10} from participant 10. It has text, a grey title bar, a logo and many separate heat blobs (Figure~\ref{fig:fourier-spectrum}a). The image is converted to greyscale with PIL and scaled to $[0,1]$. In greyscale each red blob becomes a flat dark-grey disc with a bright rim. We use \texttt{scipy.fft}, as in the lectures. A frequency $D$ is measured in cycles per pixel: a pattern with $D=0.1$ repeats every 10 pixels, and 0.5 is the highest possible frequency.
+
+\paragraph{1. DFT and frequency spectrum.}
+\emph{Answer: almost all the energy sits in a few low frequencies near the centre (Figure~\ref{fig:fourier-spectrum}b). They hold the smooth blobs and the white background. Text and other sharp edges add faint energy far out.}
+
+The DFT describes the image as a sum of 518,400 waves, each with a strength (the magnitude $|F|$) and a position (the phase). The inverse DFT gives back the original exactly. We plot the magnitude in decibels ($20\log_{10}|F|$), with the zero frequency in the centre. The centre point is the mean brightness. It holds 95\% of the energy, because the slide is almost white. Of the remaining energy, 89.5\% lies within $D=0.10$ (Table~\ref{tab:fourier-energy}).
+
+Two features are labelled in Figure~\ref{fig:fourier-spectrum}b. A straight edge puts its energy on a line at right angles to it. The bright vertical line therefore comes from horizontal structures, mainly the text lines. Part of it is a wrap-around effect: the DFT treats the image as periodic, so the grey top row meets the white bottom row. The faint diagonal streaks come from the slanted edges of the logo.
+
+Participant 18 has almost no heat on the same slide. Dividing the two spectra (Figure~\ref{fig:fourier-spectrum}c) shows that the heat adds power at low frequencies, at the size of the blobs. At high frequencies it removes power, because the semi-transparent heat lowers the contrast of the text. The filters below use this split. They are all real and symmetric, $H(u,v)=H(-u,-v)$, so they change only magnitudes, never phases: since position lies in the phase, nothing in the image moves (an image rebuilt from the phase alone keeps the layout, $r=0.24$ with the original, against $r=0.04$ from the magnitude alone).
+
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{rrrr}
+        \toprule
+        Radius $D$ (cycles/pixel) & Period (pixels) & Share of coefficients & Share of AC energy \\
+        \midrule
+        0.01 & 100 & 0.03\% & 64.1\% \\
+        0.02 & 50 & 0.12\% & 74.2\% \\
+        0.05 & 20 & 0.78\% & 83.3\% \\
+        0.10 & 10 & 3.14\% & 89.5\% \\
+        0.20 & 5 & 12.56\% & 96.4\% \\
+        0.30 & 3 & 28.27\% & 99.0\% \\
+        \bottomrule
+    \end{tabular}
+    \caption{Share of the energy (DC excluded) within distance $D$ of the centre of the spectrum.}
+    \label{tab:fourier-energy}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fourier1_spectrum.png}
+    \caption{(a) The example image in greyscale; the blue box is the region enlarged in Figures~\ref{fig:fourier-lowpass}, \ref{fig:fourier-highpass} and \ref{fig:fourier-compression}. (b) Centred magnitude spectrum, clipped to 15--65\,dB (DC is 113\,dB). Two checks support the labels. A Hann window, which tapers the image to zero at the borders and so removes the wrap-around step, lowers the vertical line's share of the power beyond 0.02 cycles/pixel only from 8.9\% to 7.6\%. Painting the logo over lowers the power along the diagonal streaks by a factor of 1.6. (c) Mean power per ring of participant 10 ($P_{10}$, 21.4\% coloured pixels) divided by that of participant 18 ($P_{18}$, 0.7\%), on a linear axis.}
+    \label{fig:fourier-spectrum}
+\end{figure}
+
+\paragraph{2. Low-pass filter against noise.}
+\emph{Answer: a Gaussian low-pass filter with cutoff $D_0=0.18$ works best. It removes most of the noise, keeps the text readable, and beats the ideal filter, which causes ripples.}
+
+The heatmaps contain almost no noise, so we add white Gaussian noise ($\sigma=0.1$, not clipped to $[0,1]$) and use the clean image as ground truth. PSNR (peak signal-to-noise ratio, $10\log_{10}(1/\text{MSE})$) measures the average squared pixel error, and higher is better. SSIM (structural similarity, 1 = identical) \cite{wang2004} compares local brightness, contrast and structure in small windows. We multiply the spectrum by a filter $H(D)$ and transform back. The ideal filter keeps everything up to $D_0$ and nothing above it. The Gaussian filter, $H=\exp(-D^2/2D_0^2)$, falls off smoothly. We tried $D_0$ from 0.01 to 0.50.
+
+\emph{Comparison with the original.} The Gaussian filter raises the PSNR from 20.0 to 27.1\,dB (Table~\ref{tab:fourier-lowpass}). Most of the grain disappears, the blobs are unchanged, and the text becomes slightly softer (Figures~\ref{fig:fourier-lowpass}d and \ref{fig:fourier-full-lp}). On the clean image the same filter only softens the text a little (Figure~\ref{fig:fourier-lowpass}g). The ideal filter scores 1.4\,dB lower. Its sharp circular cutoff becomes a jinc function in the image (the 2D, ring-shaped version of $\sin(x)/x$), which puts ripples around every edge. At $D_0=0.05$ a small blob turns into a set of rings (Figure~\ref{fig:fourier-lowpass}e). The Gaussian filter gives no rings (f). At this low cutoff the text disappears, but the blobs survive. By the convolution theorem, this filter is a Gaussian blur in the image with $\sigma=1/(2\pi\cdot0.05)\approx3.2$ pixels, the smoothing step of the Canny detector from the lectures.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fourier2_lowpass.png}
+    \caption{Low-pass filtering, enlarged region from Figure~\ref{fig:fourier-spectrum}a. (b--f) The noisy image ($\sigma=0.1$) and its filtered versions: (c, d) PSNR-optimal cutoffs, (e, f) too low a cutoff. (g, h) The Gaussian filters applied to the clean image. PSNR and SSIM are against the clean original, on the whole image.}
+    \label{fig:fourier-lowpass}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fourier5_full_lowpass.png}
+    \caption{The whole image after low-pass filtering: left half noisy ($\sigma=0.1$), right half after the Gaussian low-pass filter with $D_0=0.18$.}
+    \label{fig:fourier-full-lp}
+\end{figure}
+
+\emph{Why the best cutoff is where it is.} White noise has the same power $\sigma^2$ at every frequency, while the image power $P(D)$ falls with $D$. A frequency is worth keeping only where the image is stronger than the noise, and the best ideal cutoff lies exactly at this crossing (Table~\ref{tab:fourier-lowpass}, Figure~\ref{fig:fourier-lowpass-curves}a). The Wiener filter, the linear filter with the smallest expected error, does the same smoothly by weighting each frequency by $P/(P+\sigma^2)$. The Gaussian has almost the same shape (Figure~\ref{fig:fourier-lowpass-curves}c).
+
+\emph{PSNR versus SSIM.} SSIM prefers a much lower cutoff ($D_0=0.07$). Most of the slide is flat background, and SSIM punishes any grain left there. We therefore recommend $D_0\approx0.18$ when the text must stay readable, and $D_0\approx0.07$ when a clean background matters more.
+
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{rcccccc}
+        \toprule
+        & Noisy & \multicolumn{2}{c}{Best ideal LP} & \multicolumn{2}{c}{Best Gaussian LP} & Crossing $D$ \\
+        \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+        $\sigma$ & PSNR / SSIM & $D_0$ & PSNR / SSIM & $D_0$ & PSNR / SSIM & where $P(D)<\sigma^2$ \\
+        \midrule
+        0.05 & 26.0 / 0.44 & 0.31 & 29.5 / 0.66 & 0.26 & 30.5 / 0.74 & 0.31 \\
+        0.10 & 20.0 / 0.24 & 0.20 & 25.7 / 0.57 & 0.18 & 27.1 / 0.62 & 0.20 \\
+        0.20 & 14.0 / 0.13 & 0.10 & 22.7 / 0.60 & 0.12 & 24.1 / 0.53 & 0.10 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Best cutoff $D_0$ (highest PSNR) and quality (PSNR in dB / SSIM) for three noise levels. The last column is the frequency where the image power falls below the noise power $\sigma^2$. A Wiener filter built from the clean image gives 30.7, 27.1 and 24.3\,dB, at most 0.25\,dB above the Gaussian. At $\sigma=0.1$ the best ideal cutoff equals the crossing on 51 of the 55 slides of participant 10.}
+    \label{tab:fourier-lowpass}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fourier3_lowpass_curves.png}
+    \caption{(a) Radial power of the clean image and the noise power $\sigma^2$; the dots mark the crossings in Table~\ref{tab:fourier-lowpass}. (b) PSNR against cutoff at $\sigma=0.1$. (c) Gain of the PSNR-optimal ideal and Gaussian low-pass filters, the oracle Wiener filter, and the Gaussian high-pass filter with $D_0=0.05$ from subtask 3.}
+    \label{fig:fourier-lowpass-curves}
+\end{figure}
+
+\paragraph{3. High-pass filter for edges.}
+\emph{Answer: the Gaussian high-pass filter removes flat areas and keeps only edges: the text, the logo outline and the blob rims. Adding these edges back to the image sharpens the text, but creates halos.}
+
+The high-pass filter is the opposite of the low-pass filter: $H=1-\exp(-D^2/2D_0^2)$. We used $D_0=0.02$, 0.05 and 0.15, and an ideal filter with $D_0=0.05$. For sharpening we add the result to the original image, $f+\text{HPF}(f)$.
+
+\emph{Effects observed.} The white background, the grey title bar and the dark blob cores all become the same mid grey, and only their edges remain (Figure~\ref{fig:fourier-full-hp}). The blobs turn into rings, because of their bright rims. A larger $D_0$ removes more (Figure~\ref{fig:fourier-highpass}a--c). At 0.02 the blob cores are still slightly dark, and at 0.15 only the thinnest letter strokes remain. Sharpening gives darker, crisper text, but also halos around the blobs, because it overshoots at every strong edge (d). The ideal filter adds the same rings as in subtask 2 (e).
+
+On the noisy image the edges drown in noise (f). The filter removes the low frequencies, which hold most of the image energy, but keeps the noise, which is spread over all frequencies. The image goes from 6.0\,dB above the noise to 2.8\,dB below it ($D_0=0.05$). This is why edge detectors such as Canny smooth the image first.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fourier4_highpass.png}
+    \caption{High-pass filtering, enlarged region. Panels a--c, e and f are scaled symmetrically around 0 (mid grey). Panel d is the original plus the high-pass result with $D_0=0.05$ (values $-0.75$ to 1.50, clipped to $[0,1]$). Panel f uses the noisy image from Figure~\ref{fig:fourier-lowpass}b. At $D_0=0.15$ the filter keeps 3.5\% of the energy outside DC.}
+    \label{fig:fourier-highpass}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fourier5_full_highpass.png}
+    \caption{The whole image after high-pass filtering: left half original, right half after the Gaussian high-pass filter with $D_0=0.05$ (0 is mid grey; contrast stretched to the 99th percentile).}
+    \label{fig:fourier-full-hp}
+\end{figure}
+
+\paragraph{4. Compression with Fourier coefficients.}
+\emph{Answer: 5\% of the coefficients gives readable text, and 20\% looks almost like the original. But the stored files are several times larger than a JPEG of the same quality.}
+
+We keep the $p\%$ coefficients with the largest magnitude, set the rest to zero and transform back. This gives the smallest possible error for a given number of coefficients. As a baseline we keep the same number of lowest frequencies.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fourier6_compression_full.png}
+    \caption{The whole image reconstructed from the largest coefficients, shown in three strips: 1\% (left), 5\% (middle) and 20\% (right) of the coefficients kept.}
+    \label{fig:fourier-compression-full}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fourier6_compression.png}
+    \caption{Enlarged region reconstructed from the 1, 5 and 20\% largest coefficients (left) and the absolute error (right, shared colour scale clipped at 0.15). The mean absolute error on text and rim pixels against flat pixels is 0.084 against 0.026 at 1\%, and 0.047 against 0.019 at 5\%.}
+    \label{fig:fourier-compression}
+\end{figure}
+
+\emph{Image quality.} At 1\% the blobs are clear, but the text is unreadable and crossed by horizontal stripes (Figures~\ref{fig:fourier-compression-full} and \ref{fig:fourier-compression}). At 5\% the text is readable (our visual judgement), with some ripples and background grain. At 20\% the image is close to the original. Across all 55 slides, 5\% gives 25.5--33.7\,dB (the band in Figure~\ref{fig:fourier-compression-curves}a); text-heavy slides do worst (correlation with the share of text pixels $r=-0.79$). The error is largest in the text and the blob rims, because sharp edges need many coefficients. Keeping the largest coefficients beats keeping the lowest frequencies by 0.7 to 3.7\,dB in PSNR (Table~\ref{tab:fourier-compression}, from unrounded values).
+
+\emph{The SSIM anomaly.} In Table~\ref{tab:fourier-compression}, SSIM first falls from 0.72 at 0.1\% to 0.62 at 1\%. At 0.1\% almost only low frequencies are kept, so the background stays smooth. Adding more coefficients improves the text but puts fine ripples on the flat background, which SSIM punishes strongly. This is also why SSIM prefers the lowest frequencies. On text and rim pixels alone, SSIM rises steadily (0.59, 0.85 and 0.97 at 1, 5 and 20\%).
+
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{rrrrrrrrrr}
+        \toprule
+        & \multicolumn{2}{c}{Largest $|F|$} & \multicolumn{2}{c}{Lowest freq.} & \multicolumn{2}{c}{Float format} & \multicolumn{3}{c}{8-bit + LZMA format} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+        Kept & PSNR & SSIM & PSNR & SSIM & Bytes & Ratio & Bytes & Ratio & PSNR \\
+        \midrule
+        0.1\% & 20.4 & 0.72 & 19.7 & 0.75 & 3,108 & 167:1 & 976 & 531:1 & 20.4 \\
+        0.5\% & 22.0 & 0.63 & 21.2 & 0.75 & 15,552 & 33:1 & 3,496 & 148:1 & 22.0 \\
+        1\% & 23.0 & 0.62 & 22.1 & 0.77 & 31,104 & 17:1 & 6,220 & 83:1 & 23.0 \\
+        2\% & 24.4 & 0.64 & 23.1 & 0.81 & 62,208 & 8.3:1 & 11,508 & 45:1 & 24.4 \\
+        5\% & 27.0 & 0.71 & 24.6 & 0.86 & 155,520 & 3.3:1 & 26,872 & 19:1 & 27.0 \\
+        10\% & 29.9 & 0.78 & 27.4 & 0.91 & 311,040 & 1.7:1 & 51,632 & 10:1 & 29.9 \\
+        20\% & 34.2 & 0.89 & 31.1 & 0.95 & 622,080 & 0.83:1 & 99,444 & 5.2:1 & 34.1 \\
+        50\% & 43.5 & 0.98 & 39.9 & 0.99 & 1,555,200 & 0.33:1 & 240,864 & 2.2:1 & 42.9 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Compression of the example image (PSNR in dB). Ratios are against the 8-bit original (518,400 bytes). Float format: 12 bytes per stored pair (two float32 numbers and a 32-bit position), i.e.\ 6 bytes per kept coefficient; the lowest-frequency baseline needs no positions (4 bytes per coefficient, Figure~\ref{fig:fourier-compression-curves}b). 8-bit format: per pair an 8-bit log-magnitude and an 8-bit phase, plus a 1-bit map of which coefficients are kept, all compressed with LZMA (a general-purpose lossless compressor); its PSNR includes the rounding error. For comparison, PNG (lossless) is 108,000 bytes (4.8:1) and JPEG at quality 5 is 11,051 bytes (47:1) at 27.2\,dB.}
+    \label{tab:fourier-compression}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fourier7_compression_curves.png}
+    \caption{(a) PSNR against the share of coefficients kept; the band is the range over participant 10 on all 55 slides. (b) PSNR against the real compression ratio (as in Table~\ref{tab:fourier-compression}) for the storage formats and for JPEG at quality 5 to 95. The grey area marks files larger than the original. At equal PSNR the float format needs 14.6--36 times the bytes of JPEG, and the 8-bit format 2.5--5.7 times (interpolated).}
+    \label{fig:fourier-compression-curves}
+\end{figure}
+
+\emph{Compression ratio.} Keeping 5\% suggests 20:1, but each kept coefficient is a complex number and needs a stored position. The spectrum of a real image is conjugate symmetric ($F(-u,-v)$ equals the complex conjugate of $F(u,v)$), so only half must be stored. Even so, each kept coefficient costs 6 bytes, against 1 byte per pixel. 5\% then gives only 3.3:1 (Table~\ref{tab:fourier-compression}). A compact 8-bit format reaches 19:1 (26,872 bytes), but this is still 2.4 times the size of a JPEG at quality 5 (11,051 bytes), which even has a slightly higher PSNR (27.2 against 27.0\,dB; Figure~\ref{fig:fourier-compression-curves}b). The reason is that every Fourier wave covers the whole image, so each removed coefficient leaves ripples everywhere. JPEG transforms small $8\times8$ blocks, so errors stay local and flat blocks cost almost nothing.
+
+\emph{Summary.} The spectrum separates the heatmap by scale: blobs at low frequencies, text at high ones. A Gaussian low-pass filter ($D_0\approx0.18$) removes white noise best, high-pass filtering keeps text and rims but amplifies noise, and Fourier compression costs several times the bytes of JPEG.

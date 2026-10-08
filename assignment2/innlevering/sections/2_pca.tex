@@ -1,0 +1,127 @@
+\section{PCA}
+
+We use the heatmaps of slide \texttt{hm20} (Scala code examples), one per participant. All images show the same slide, so PCA should find typical \emph{gaze patterns}, ``eigen-heatmaps'' analogous to eigenfaces \cite{turk1991}. The images are converted to greyscale with PIL luma ($0.299R+0.587G+0.114B$) and divided by 255, so every pixel lies in $[0,1]$. Participants 18 and 35 contain no heat (0.5\% coloured pixels, against 3.6--17.2\% for the others; most likely missing eye-tracking data) and are identical copies of the bare slide, so we remove them and use $n=38$ images. Keeping them would change little (PC1 16.3\% instead of 16.7\%, 90\% still at $k=25$). \textbf{All numbers, tables and figures in this section come from one PCA: the required covariance-matrix method at $160\times90$ pixels ($d=14{,}400$)}. This is the largest size at which the $d\times d$ covariance matrix (1.7\,GB) and its eigen-decomposition fit in memory on our machine (eigen-decomposition 262\,s).
+
+\paragraph{1. PCA implementation.}\phantomsection\label{pca:impl}
+PCA is implemented from scratch with one function per step of the task:
+\begin{enumerate}
+    \item Each image is flattened to a row of $X \in \mathbb{R}^{n\times d}$.
+    \item The mean image $\bar{x}$ is subtracted, and $C = \frac{1}{n-1}(X-\bar{x})^\top(X-\bar{x}) \in \mathbb{R}^{d\times d}$.
+    \item \texttt{scipy.linalg.eigh} gives the eigenvalues $\lambda_i$ and orthonormal eigenvectors $v_i$ of the symmetric $C$. Centred data from $n$ images have rank at most $n-1$, so all but the $n$ largest eigenvalues are zero, and we compute only those $n$. The explained-variance shares use the total variance $\mathrm{trace}(C)$.
+    \item The eigenpairs are sorted by decreasing $\lambda_i$.
+    \item The first $k$ eigenvectors form $V_k \in \mathbb{R}^{d\times k}$.
+    \item Each image is projected as $z = V_k^\top(x-\bar{x}) \in \mathbb{R}^{k}$, i.e.\ $k$ coefficients instead of 14,400 pixels.
+\end{enumerate}
+
+\begin{verbatim}
+def pca_fit(X):                                   # steps 2-4
+    n, d = X.shape
+    mean = X.mean(axis=0)
+    Xc = X - mean
+    cov = Xc.T @ Xc / (n - 1)
+    eigvals, eigvecs = scipy.linalg.eigh(cov, subset_by_index=[d - n, d - 1])
+    order = np.argsort(eigvals)[::-1]
+    return mean, np.clip(eigvals[order], 0, None), eigvecs[:, order]
+
+def select_components(eigvecs, k): return eigvecs[:, :k]          # step 5
+def pca_project(X, mean, Vk):      return (X - mean) @ Vk         # step 6
+def pca_reconstruct(Z, mean, Vk):  return Z @ Vk.T + mean
+\end{verbatim}
+
+There are 37 non-zero eigenvalues ($n-1$), so $k=37$ reconstructs every image exactly. In Figure~\ref{fig:pca-eigen} the mean image holds the slide text and a grey shadow where most participants looked, and the components model only the gaze. PC1 contrasts the top code lines with the bottom ones, i.e.\ participants who read the beginning of the slide against those who read the end. PC2 marks the middle band of \texttt{square(5 + 4)} and \texttt{square(square(4))}. From PC4 on, the components are local and increasingly specific to single participants. Two checks confirm the implementation. Compared with \texttt{sklearn}, the explained-variance ratios differ by at most $2\cdot10^{-16}$ and the eigenvectors agree up to sign. The equivalent route via the $n\times n$ Gram matrix $(X-\bar{x})(X-\bar{x})^\top$, which we use for the 50 cross-validation fits, gives the same reconstructions (difference $\le5\cdot10^{-15}$).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pca_eigenvectors.png}
+    \caption{The slide at full resolution with the code lines named in the text, the mean image, and PC1--PC4 with their share of the variance, drawn over a faint copy of the slide. The $160\times90$ images are upsampled with Lanczos interpolation for display. Crop: the left 71\% of the slide below the title bar (98\% of the pixel variation), used in all image figures. Red marks pixels that get darker as the coefficient grows (the sign of an eigenvector is arbitrary).}
+    \label{fig:pca-eigen}
+\end{figure}
+
+\paragraph{2. Reconstruction of images.}\phantomsection\label{pca:rec}
+An image is reconstructed as $\hat{x} = \bar{x} + V_k z$, the orthogonal projection onto the subspace, and no other $k$-dimensional subspace gives a lower total squared error. What is lost is the gaze unique to the participant (Figure~\ref{fig:pca-diff}). For participant~7 at $k=0$, 72\% of the squared error lies in the participant's own heat, which covers 15\% of the pixels. The rest is ``ghost'' heat from other participants. The large central spot is captured first, while the isolated fixations A--C remain in the error maps at $k=10$, and A even at $k=19$. The slide text, which lies in the mean image, never contributes.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pca_difference.png}
+    \caption{Absolute error $|x-\hat{x}|$ for participant~7 at $k=0$ (mean image), 10 and 19. Circles A--C mark isolated fixations.}
+    \label{fig:pca-diff}
+\end{figure}
+
+\paragraph{3. Experimentation.}\phantomsection\label{pca:exp}
+\emph{Answer: the optimal number of components is $k=19$.} Quality improves with every component, but the spectrum is flat, with no clear elbow (Figure~\ref{fig:pca-var}a). PC1 explains 16.7\%, 50\% of the variance needs 7 components and 90\% needs 25. A spot moved by a few pixels is a new pattern in pixel space, so few patterns are shared.
+
+Because the variance curve does not single out a $k$, we choose it by the error on \emph{new} images. We fit on 30--31 participants, reconstruct the other 7--8, and repeat 5-fold cross-validation ten times (Figure~\ref{fig:pca-mse}a). Every extra component lowers this held-out error significantly, but by less and less, and the lowest value is at the largest $k$ available (29). The one-standard-error rule therefore picks the smallest $k$ whose held-out error is not more than one standard error worse than the best. That is $k=19$, which explains 82.6\% of the variance and compresses the set $1.9\times$ (Figure~\ref{fig:pca-mse}b). We prefer this criterion because it measures what compression is for, reproducing images. The conventional 90\% variance rule gives $k=25$, and a stricter standard error (over all 50 folds) gives the same value, so the sensible range is 19--25. If storage were the only concern, the knee of the error-versus-storage curve, $k=11$ ($3.1\times$), would be the alternative, at a 7\% higher held-out error.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pca_explained_variance.png}
+    \caption{(a) Explained variance per component (bars) and cumulative (line), with the chosen $k=19$ and the 90\% rule. (b) Robustness checks (end of section): the same PCA at $480\times270$, on the heat channel, and on 38 face images.}
+    \label{fig:pca-var}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pca_mse.png}
+    \caption{(a) MSE against $k$ for the 38 fitted images and for held-out images (10 repetitions of 5-fold cross-validation; band $\pm1$ standard error of a 5-fold estimate; the five folds hold 7 or 8 images, so the training sets have 30 or 31 images and 29 or 30 components; the curve stops at $k=29$, the largest $k$ available in every fold). The dashed line is the best held-out MSE plus one standard error. (b) Held-out MSE against the compression ratio in bytes with an 8-bit basis (Table~\ref{tab:pca-mse}).}
+    \label{fig:pca-mse}
+\end{figure}
+
+\paragraph{4. Visual analysis.}\phantomsection\label{pca:vis}
+As $k$ grows, the reconstructions move from the average gaze pattern to the individual one, and information is lost from the most unique to the most common (Figure~\ref{fig:pca-rec}, Table~\ref{tab:pca-spots}). For participant~7, small $k$ (2--5, Table~\ref{tab:pca-spots}) gives a diffuse grey shadow over the left half. At $k=10$ the large central spot appears but is blurred and surrounded by ghost heat. At $k=19$ its shape is right, but the isolated fixations are still too light, and they only approach the original at $k=30$ (Table~\ref{tab:pca-spots}). At $k=37$ the reconstruction is exact. Spots B and C even get \emph{lighter} at $k=5$ than in the mean image. The projection minimises the error over the whole image, not per spot. Participant~7 looked mostly at the upper and middle lines, so its PC1 coefficient removes heat from the bottom lines, and that alone makes C 0.10 lighter.
+
+The participants also differ. Participant~10, the one farthest from the mean, has a large, unusual pattern that carries so much variance that the leading components are partly built from it. At $k=19$ it keeps only 1\% of its $k=0$ error. Participant~16, closest to the mean, keeps 43\%, and participants 7 and 23 keep about a quarter. Being far from the mean is therefore not the same as being hard to reconstruct. What is lost are small fixations that no other participant shares.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pca_reconstruction.png}
+    \caption{Participants 7 and 10 (orange frame: original) reconstructed with $k=10$ and 19, with the MSE of each image; at $k=0$ (the mean image, Figure~\ref{fig:pca-eigen}) the MSE is 0.0122 and 0.0295. Participant~10 is the one farthest from the mean image. Grey scale stretched to $[0.3,1]$, Lanczos upsampling for display. The slide text is blurred because the PCA runs at $160\times90$; it lies in the mean image and carries no information for PCA.}
+    \label{fig:pca-rec}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrrrrrrr}
+        \toprule
+        Spot & Original & $k=0$ & $k=5$ & $k=10$ & $k=19$ & $k=30$ & $k=37$ \\
+        \midrule
+        A & 0.65 & 0.93 & 0.90 & 0.89 & 0.83 & 0.74 & 0.65 \\
+        B & 0.52 & 0.80 & 0.86 & 0.73 & 0.62 & 0.56 & 0.52 \\
+        C & 0.50 & 0.72 & 0.81 & 0.79 & 0.60 & 0.57 & 0.50 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Mean luma inside the circles A--C of participant~7 (radius 30\,px at $960\times540$). Darker means more heat.}
+    \label{tab:pca-spots}
+\end{table}
+
+\paragraph{5. Error analysis.}\phantomsection\label{pca:err}
+The MSE of the fitted images falls steadily from 0.0132 ($k=0$) to 0 ($k=37$), while for new images it levels off near 0.0085 (Table~\ref{tab:pca-mse}). We compute $\mathrm{MSE} = \frac{1}{nd}\sum_{i,j}(x_{ij}-\hat{x}_{ij})^2$ with pixels in $[0,1]$, and the PSNR as in the Fourier section. The MSE equals $\frac{n-1}{nd}\sum_{i>k}\lambda_i$ (0.001243 both ways at $k=25$). The compressed set stores $nk$ coefficients, $kd$ eigenvector values and the mean image, against $nd$ 8-bit pixels.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{rrrrrrrrr}
+        \toprule
+        & & \multicolumn{2}{c}{Fitted (38)} & \multicolumn{2}{c}{Held out} & \multicolumn{3}{c}{Compression ratio} \\
+        \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+        $k$ & Expl.\ (\%) & MSE & PSNR & MSE & PSNR & values & float32 & 8-bit basis \\
+        \midrule
+        0 & 0.0 & 0.01324 & 18.8 & 0.01409 & 18.5 & 38.0$\times$ & 9.5$\times$ & 38.0$\times$ \\
+        2 & 25.2 & 0.00990 & 20.0 & 0.01218 & 19.1 & 12.6$\times$ & 3.2$\times$ & 12.6$\times$ \\
+        5 & 44.8 & 0.00730 & 21.4 & 0.01088 & 19.6 & 6.3$\times$ & 1.6$\times$ & 6.3$\times$ \\
+        11 & 66.7 & 0.00440 & 23.6 & 0.00964 & 20.2 & 3.2$\times$ & 0.79$\times$ & 3.1$\times$ \\
+        \textbf{19} & \textbf{82.6} & \textbf{0.00231} & \textbf{26.4} & \textbf{0.00898} & \textbf{20.5} & \textbf{1.9}$\times$ & \textbf{0.47}$\times$ & \textbf{1.9}$\times$ \\
+        25 & 90.6 & 0.00124 & 29.1 & 0.00863 & 20.6 & 1.5$\times$ & 0.36$\times$ & 1.4$\times$ \\
+        29 & 94.7 & 0.00071 & 31.5 & 0.00847 & 20.7 & 1.3$\times$ & 0.32$\times$ & 1.3$\times$ \\
+        37 & 100.0 & 0 & $\infty$ & -- & -- & 1.0$\times$ & 0.25$\times$ & 0.99$\times$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Reconstruction error and compression for different $k$ (PSNR in dB). Compression ratios against the 8-bit originals: ``values'' counts stored numbers, ``float32'' stores every number in 4 bytes, and ``8-bit basis'' quantises the mean image and eigenvectors to 8 bits and keeps float32 coefficients (MSE changes by less than $3\cdot10^{-6}$). Bold: the recommended $k$.}
+    \label{tab:pca-mse}
+\end{table}
+
+\emph{The trade-off: for a set of 38 images PCA barely compresses, because the eigenvectors dominate the storage.} At $k=19$ the set is $1.9\times$ smaller with an 8-bit basis but \emph{larger} than the original in float32 ($0.47\times$), and in stored values the break-even is at $k=(n-1)d/(n+d)\approx36.9$. PCA compression pays off when many images share one basis: a new image then needs 19 float32 coefficients (76 bytes) instead of 14,400 bytes, a ratio of $189\times$. That requires the components to generalise, and they do so poorly. The held-out error falls only from 0.01409 to 0.00847 (20.7\,dB), while the fitted error goes to zero.
+
+\emph{Robustness checks} (Figure~\ref{fig:pca-var}b). The same PCA at $480\times270$, computed via the Gram matrix, moves the cumulative curve by at most 0.9 percentage points, so $160\times90$ loses nothing essential. Luma is not monotonic in heat: the yellow rim (median luma 0.80) is brighter than the green ring outside it (0.51) and the red core (0.45). We keep luma because the task asks for greyscale images. On the monotonic heat channel of the blob section (Figure~\ref{fig:pre}), 90\% likewise needs 25 components. Even 38 faces (Labeled Faces in the Wild \cite{huang2007}, $25\times25$) need 21, because with 38 images any set spreads its variance over many directions. The faces do, however, generalise better: at $k=19$ their held-out error is 48\% of the $k=0$ error, against 64\% for the heatmaps.
+
+\emph{Summary.} Our from-scratch covariance PCA matches \texttt{sklearn}. The spectrum is flat (90\% at $k=25$) because the heat spots rarely overlap, and the same holds at higher resolution and on a heat channel. The one-standard-error rule on held-out error gives the optimal $k=19$, at $1.9\times$ compression, and the 90\% rule confirms the range ($k=25$). Larger $k$ mainly restores small isolated fixations, which hardly help new participants.

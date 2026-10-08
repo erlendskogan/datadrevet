@@ -1,0 +1,92 @@
+\subsection{HOG Features}
+
+\paragraph{1. Computing HOG features.}
+We compute HOG with \texttt{skimage.feature.hog} (script \texttt{3\_hog.py}) on greyscale images in $[0,1]$. The centred filter $[-1,0,1]$ gives each pixel a gradient with magnitude $|G|$ and unsigned orientation $\theta \in [0^\circ,180^\circ)$; $0^\circ$ is a vertical edge, $90^\circ$ a horizontal one. Each pixel votes, weighted by $|G|$, for an orientation bin of its cell, and overlapping blocks of cells are concatenated and normalised with L2-Hys (L2 norm, clip at 0.2, L2 norm again). The baseline is the setting of Dalal and Triggs \cite{dalal2005}: 9 bins, $8\times8$ pixel cells and $2\times2$ cell blocks.
+
+\paragraph{2. Simple and complex scenes.}
+We use four $256\times256$ images, ordered by their share of flat cells (mean $|G|<0.01$): a \textbf{horse} silhouette (simple, 82\% flat), the \textbf{camera} photograph (medium, 32\%), a \textbf{heatmap} of participant 0 on slide \texttt{hm20} (medium, 31\%) and the \textbf{astronaut} photograph (complex, 14\%). The two medium images, a photograph and a slide from our dataset, are equally sparse, so their differences come from content. The photographs are cropped to a square and resized; the heatmap is a $256\times256$ crop at native resolution, so its text stays legible. Equal size gives descriptors of equal length ($31^2$ blocks of $2\cdot2\cdot9$ values = 34,596) that can be compared element by element.
+
+\paragraph{3. Original, gradient and HOG images.}
+Figure~\ref{fig:hog-overview} shows each image, its gradient magnitude and direction, the HOG image and a zoom on a $128\times128$ region: each cell is a star with one line per bin along the edge, brightness proportional to the bin value. Like \texttt{skimage}, we draw the stars from the cell histograms before block normalisation.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\textwidth]{hog_overview.png}
+    \caption{Original, gradient magnitude, gradient direction (hue as in the colour bar, brightness $=|G|$), the full HOG image (9 bins, $8\times8$ cells) and a zoom of the HOG image on the boxed $128\times128$ region, drawn as yellow stars over the dimmed image.}
+    \label{fig:hog-overview}
+\end{figure}
+
+The gradient image shows \emph{where} the image changes, HOG \emph{how} the changes are oriented per cell. Straight edges (horse neck, camera body) give one dominant line per cell, hair and grass weak stars in all directions. In the heatmap, letters give short vertical and horizontal lines, and the colour bands of each fixation blob become a double ring of edges.
+
+\paragraph{4. Comparison and parameters.}
+\emph{Comparing the images.} In the global orientation profile (Figure~\ref{fig:hog-compare}, left), the horse is the most structured: 50.1\% of its gradient energy lies within $\pm10^\circ$ of $0^\circ$ or $90^\circ$ (per-pixel orientations), against 22\% for a uniform distribution. The others are flatter but still favour these directions (28.6--31.1\%). The astronaut has 18.1\% in $0^\circ$--$20^\circ$ from the flag, rocket and suit seams, and the heatmap 16.1\% from the vertical strokes of the letters.
+
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=\textwidth]{hog_comparison.png}
+    \caption{Left: share of the gradient energy per orientation bin; dashed line = uniform. Right: cosine similarity between full HOG descriptors, including two more participants on slide \texttt{hm20} and one participant on slide \texttt{hm30}.}
+    \label{fig:hog-compare}
+\end{figure}
+
+The full descriptor keeps the spatial layout, so cosine similarity measures whether the same edges appear in the same places (Figure~\ref{fig:hog-compare}, right). Heatmaps from the same slide reach 0.56--0.64, since only the blobs differ, but from different slides only 0.32--0.35, less than heatmap versus camera (0.42). HOG suits detection in an aligned window, not comparison of unaligned scenes.
+
+\emph{Parameters: method.} We vary one parameter at a time (Table~\ref{tab:hog-params}) and measure two properties. \emph{Robustness} is the cosine similarity between an image and a copy shifted by $(4,3)$ pixels, rotated by $10^\circ$ (one baseline bin is $20^\circ$), or with the left half darkened to 10\% (same pixel grid). It is averaged over 16 images (the four above and one heatmap from each of 12 random slides). \emph{Discrimination} is $d'=(\bar s_\text{same}-\bar s_\text{diff})/\sqrt{(\sigma^2_\text{same}+\sigma^2_\text{diff})/2}$ over all pairs of 96 heatmaps (8 participants on each slide). A robustness difference counts only if it has the same sign in at least 12 of the 16 images.
+
+\begin{table}[!tb]
+    \centering
+    \small
+    \begin{tabular}{llrrrrr}
+        \toprule
+        & & & \multicolumn{3}{c}{Robustness (16 images)} & Discrim. \\
+        \cmidrule(lr){4-6}
+        Parameter & Value & Length & Shift & Rotation & Shadow & $d'$ \\
+        \midrule
+        Cell size & $4\times4$ & 142,884 & 0.50 & 0.30 & 0.77 & 2.53 \\
+        (pixels) & $\mathbf{8\times8}$ & 34,596 & 0.71 & 0.41 & 0.84 & 2.34 \\
+        & $16\times16$ & 8,100 & 0.88 & 0.60 & 0.90 & 1.89 \\
+        & $32\times32$ & 1,764 & 0.95 & 0.82 & 0.92 & 1.17 \\
+        \midrule
+        Block size & none (raw cells) & 9,216 & 0.71 & 0.29 & 0.75 & 2.42 \\
+        (cells) & $1\times1$ & 9,216 & 0.74 & 0.53 & 0.78 & 2.06 \\
+        & $\mathbf{2\times2}$ & 34,596 & 0.71 & 0.41 & 0.84 & 2.34 \\
+        & $3\times3$ & 72,900 & 0.71 & 0.37 & 0.87 & 2.36 \\
+        & $4\times4$ & 121,104 & 0.71 & 0.36 & 0.88 & 2.35 \\
+        \midrule
+        Block norm & L1 & 34,596 & 0.58 & 0.24 & 0.79 & 2.29 \\
+        ($2\times2$) & L2 & 34,596 & 0.67 & 0.32 & 0.86 & 2.34 \\
+        & \textbf{L2-Hys} & 34,596 & 0.71 & 0.41 & 0.84 & 2.34 \\
+        \midrule
+        Bins & 3 & 11,532 & 0.80 & 0.56 & 0.85 & 2.23 \\
+        & 6 & 23,064 & 0.74 & 0.46 & 0.81 & 2.31 \\
+        & \textbf{9} & 34,596 & 0.71 & 0.41 & 0.84 & 2.34 \\
+        & 12 & 46,128 & 0.68 & 0.38 & 0.80 & 2.38 \\
+        & 18 & 69,192 & 0.65 & 0.34 & 0.79 & 2.43 \\
+        \bottomrule
+    \end{tabular}
+    \caption{One parameter varied from the baseline (bold). Robustness: mean cosine similarity to the modified copy (higher = more robust; standard deviation over the 16 images 0.02--0.12). Discrimination: separation $d'$ of 336 same-slide and 4,224 different-slide heatmap pairs (higher = better). ``None'' uses the raw cell histograms without block normalisation; $1\times1$ normalises each cell on its own.}
+    \label{tab:hog-params}
+\end{table}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.74\textwidth]{hog_parameters.png}
+    \caption{HOG stars (yellow) over the dimmed image. Rows 1--2: cell size on a $64\times64$ crop of the camera head and a $96\times96$ heatmap crop with blobs and text (9 bins). Row 3: number of bins on the camera crop ($8\times8$ cells).}
+    \label{fig:hog-params}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth]{hog_blocknorm.png}
+    \caption{Block normalisation on the shadowed camera image (left of the dotted line at 10\%), $96\times96$ region. Without normalisation, the cells in the shadow are drawn at a tenth of their strength; after $2\times2$ L2-Hys they match the bright side, but the flat sky (top right) is amplified too. Right: summed histogram of the marked cell, relative to the unshadowed image.}
+    \label{fig:hog-block}
+\end{figure}
+
+\emph{Cell size.} $4\times4$ cells follow individual edges, such as the head outline and single letters (Figure~\ref{fig:hog-params}), but a 4-pixel shift moves edges into neighbouring cells (0.50). In $32\times32$ cells, blobs and text merge into near-uniform stars, robust to shift and rotation (0.95, 0.82) but poorly discriminative ($d'$ 1.17 against 2.53), since the text layout that tells slides apart is averaged away. Cell size has the largest effect.
+
+\emph{Block size.} Without normalisation, the marked cell in Figure~\ref{fig:hog-block} drops to 0.10 in the shadow; with $2\times2$ L2-Hys it keeps 1.00, since it is divided by the norm of its equally darkened block. Shadow robustness therefore rises from 0.75 without normalisation to 0.84 with $2\times2$ blocks and 0.88 with $4\times4$ (each step in at least 13 of 16 images). Larger blocks lose rotation robustness (1$\times$1 higher in all 16 images) and grow to 121,104 values. Unnormalised cells discriminate slides slightly better than any normalised block size ($d'$ 2.42): the strongest edges, the text, dominate, while normalisation lifts weak background cells and raises the different-slide similarity from 0.25 to 0.35. L2-Hys beats L2 on shift and rotation in all 16 images, as clipping limits single strong edges.
+
+\emph{Bins.} With 3 bins of $60^\circ$, the curved head outline becomes a chain of identical diagonal lines (Figure~\ref{fig:hog-params}, row 3), but a $10^\circ$ rotation is tolerated well (0.56). With 18 bins, a rotation of one bin width moves most votes (0.34, lower than 9 bins in all 16 images), while $d'$ grows only from 2.34 to 2.43 and the length doubles, in line with Dalal and Triggs.
+
+\emph{Summary.} Smaller cells and more bins buy detail and discrimination with length and shift/rotation robustness. Block normalisation buys illumination robustness, and larger blocks add more of it at the cost of rotation robustness and length. $1\times1$ blocks are more robust to shift and rotation than $2\times2$, but less robust to shadow (0.78 against 0.84, in 14 of 16 images) and less discriminative ($d'$ 2.06 against 2.34). The $2\times2$ baseline is therefore a sound compromise, and the right choice where lighting varies locally, as for Dalal and Triggs' pedestrians.
+
+\FloatBarrier

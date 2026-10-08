@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb} % For \mathbb
+\usepackage[margin=3cm]{geometry}
+\usepackage{graphicx} % Required for inserting images
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[section]{placeins} % floats stay inside their own section
+\usepackage{booktabs} % For tables (\toprule, \midrule, \bottomrule)
+\usepackage{array} % For ragged-right table columns
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{Assignment 2 - IT3212}
+\author{Group 50 \\ \\ Jesper Hagen, Synne Holmøy, Erlend Skogan, \\ Even Bøifot and Eira Stiksrud Sponheim \\ \\ \\ \\ Word count: 6,934 \\ {\small (body text, excluding captions, tables and code)}}
+\date{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+% Fewer half-empty pages: let floats share pages with text
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+% \paragraph as a bold run-in heading for each assignment bullet
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{0.8em}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+
+\input{sections/0_intro}
+
+\input{sections/1_fourier}
+
+\input{sections/2_pca}
+
+\section{Image processing}
+
+\input{sections/3_hog}
+
+\input{sections/4_lbp}
+
+\input{sections/5_blob}
+
+\input{sections/6_contour}
+
+\input{sections/7_conclusion}
+
+\input{sections/bib}
+
+\clearpage
+% The generated appendix uses [p] tables; let the first one share the page with
+% the appendix introduction; \small avoids an overfull line in its introduction.
+\begingroup
+\let\origtable\table \let\endorigtable\endtable
+\renewenvironment{table}[1][]{\origtable[!htbp]}{\endorigtable}
+\small
+\input{sections/8_appendix}
+\endgroup
+
+\end{document}

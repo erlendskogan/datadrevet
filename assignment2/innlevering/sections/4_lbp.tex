@@ -1,0 +1,148 @@
+\subsection{Local Binary Patterns (LBP)}
+
+\paragraph{1. LBP function.}
+We implement the basic 8-neighbour LBP in NumPy (\texttt{4\_lbp.py}). A neighbour greater than or equal to the centre gives bit 1, a smaller one 0, and the bits are read clockwise from the top-left (TL, T, TR, R, BR, B, BL, L), first bit most significant:
+\[
+\mathrm{LBP}(x_c) = \sum_{p=0}^{7} s(g_p - g_c)\, 2^{7-p}, \qquad s(z) = \begin{cases} 1 & z \ge 0 \\ 0 & z < 0 \end{cases}
+\]
+The script asserts that the lecture example (centre 149, neighbours $255, 253, 220, 118, 118, 113, 128, 220$) gives $11100001_2 = 225$, and a pixel-by-pixel loop gives identical LBP images. The function compares eight shifted copies of the padded image with the centre:
+
+\begin{verbatim}
+NEIGHBOURS = [(-1, -1), (-1, 0), (-1, 1), (0, 1),
+              (1, 1), (1, 0), (1, -1), (0, -1)]   # clockwise from top-left
+
+def lbp(img, pad_mode="edge"):
+    padded = np.pad(img, 1, mode=pad_mode)
+    h, w = img.shape
+    centre = padded[1:1 + h, 1:1 + w]
+    out = np.zeros((h, w), dtype=np.uint8)
+    for bit, (dy, dx) in enumerate(NEIGHBOURS):
+        neighbour = padded[1 + dy:1 + dy + h, 1 + dx:1 + dx + w]
+        out |= (neighbour >= centre).astype(np.uint8) << (7 - bit)
+    return out
+
+def lbp_hist(lbp_img):
+    return np.bincount(lbp_img.ravel(), minlength=256) / lbp_img.size
+\end{verbatim}
+
+Border pixels use edge padding. Compared with a histogram of interior pixels only, it moves 1.1--1.4\% of the histogram mass, about as much as zero or reflect padding, so the choice matters little.
+
+\paragraph{2. LBP image.}
+The function returns an 8-bit image of the same size, with each pixel replaced by its code (Figure~\ref{fig:lbp-overview}, middle row). Since similar code values can be very different patterns, the bottom row marks straight edges: they outline the brick joints, the horizon and the face, but are short and scattered in the grass.
+
+\paragraph{3. Histogram function.}
+\texttt{lbp\_hist} (listing above) counts each of the 256 codes and divides by the number of pixels, so the bins sum to 1.
+
+\paragraph{4. Histogram and texture.}
+The histogram (Figure~\ref{fig:lbp-hist}) tells how often each $3\times3$ micro-pattern occurs, regardless of where, so it describes local structure, not brightness. A pattern is \emph{uniform} if its bits change between 0 and 1 at most twice around the circle; these 58 codes form one arc of ones. For distinct grey values, the number of ones gives the shape: four ones is a straight edge, 1--3 a bright corner or line end, 5--7 a dark one, code 255 means no neighbour is darker and code 0 that all are. The 198 \emph{non-uniform} codes come mostly from noise and fine detail. Because $s(0)=1$, a neighbour equal to the centre (a \emph{tie}) counts as brighter. For example, a horizontal edge with 120 in the row above, 100 in the centre row and 80 below gives $11110001$: the three upper pixels plus the tied L and R pixels. With ties, a straight edge thus gains extra ones, so the number of ones alone does not determine the shape. Grouping the uniform codes by their number of ones, plus one bin for the rest, gives the 10-bin rotation-invariant uniform histogram (\emph{riu2}, $P+2$ bins \cite{ojala2002}).
+
+\paragraph{5. Images.}
+Our heatmap dataset has no texture, scene or face, so we use four $150\times150$ crops at native resolution, without resampling, so that no interpolation alters the texture (Figure~\ref{fig:lbp-overview}):
+\begin{itemize}
+    \item \textbf{Regular texture}: \texttt{skimage.data.brick()}, top-left corner.
+    \item \textbf{Irregular texture}: \texttt{skimage.data.grass()}, top-left corner.
+    \item \textbf{Natural scene}: \texttt{glacier/10011.jpg} from the Intel dataset on Canvas (mountains, lake, sky), chosen over a forest image because dense foliage is itself an irregular texture.
+    \item \textbf{Face}: \texttt{skimage.data.astronaut()}, rows 45--194 and columns 165--314.
+\end{itemize}
+All are converted to 8-bit greyscale. Uniform random noise serves as a reference without structure.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{lbp_overview.png}
+    \caption{Top: the four $150\times150$ images. Middle: LBP images (grey level = code). Bottom: pixels with a 4-ones code (straight edge, blue) or code 255 (black).}
+    \label{fig:lbp-overview}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{lbp_histograms.png}
+    \caption{Normalised 256-bin LBP histograms on a common axis, clipped at 7\% (red triangle; true value at top right). Blue: 58 uniform codes; grey: 198 non-uniform codes. The labelled codes are the most common ones discussed in the text.}
+    \label{fig:lbp-hist}
+\end{figure}
+
+\paragraph{6. Comparison of the histograms.}
+The brick stands clearly apart from the other images, while grass, glacier and face have similar histograms. Figure~\ref{fig:lbp-compare} compares all images on the riu2 axis, Table~\ref{tab:lbp-categories} summarises each histogram, and Table~\ref{tab:lbp-chi2} gives the distance $\chi^2(a,b) = \tfrac12 \sum_k (a_k - b_k)^2/(a_k + b_k)$ (0 if identical, 1 if disjoint). For noise, the centre is equally likely to have any rank among the nine pixels, so codes 0 and 255 each get about $1/9 \approx 11\%$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{lbp_comparison.png}
+    \caption{Rotation-invariant uniform (riu2) LBP histograms on common axes: uniform codes grouped by their number of ones (0 = code 0, 4 = straight edge, 8 = code 255), and one bin for all non-uniform codes.}
+    \label{fig:lbp-compare}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrrrrrr}
+        \toprule
+        Image & Code 255 & Code 0 & Non-uniform & $H$ (bits) & $H$ w/o 0, 255 & Tie pixels \\
+        \midrule
+        Brick (regular) & 20.6\% & 2.0\% & 16.3\% & 5.79 & 6.36 & 72\% \\
+        Grass (irregular) & 6.3\% & 5.4\% & 28.6\% & 6.97 & 7.17 & 16\% \\
+        Glacier (scene) & 11.9\% & 4.3\% & 23.8\% & 6.56 & 6.91 & 54\% \\
+        Astronaut (face) & 9.1\% & 3.2\% & 23.2\% & 6.73 & 6.95 & 42\% \\
+        \midrule
+        Noise (reference) & 11.3\% & 10.8\% & 44.3\% & 6.87 & 7.56 & 3.1\% \\
+        \bottomrule
+    \end{tabular}
+    \caption{Share of pixels with code 255, code 0 and a non-uniform code; entropy $H=-\sum_k p_k\log_2 p_k$ of the histogram (maximum 8 bits), also without bins 0 and 255; share of interior pixels with at least one neighbour equal to the centre (expected for uniform 8-bit noise: $1-(255/256)^8 = 3.1\%$).}
+    \label{tab:lbp-categories}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrrrrr}
+        \toprule
+         & Brick & Grass & Glacier & Face & Noise \\
+        \midrule
+        Brick & 0 & 0.164 & 0.172 & 0.129 & 0.291 \\
+        Grass & 0.164 & 0 & 0.072 & 0.029 & 0.165 \\
+        Glacier & 0.172 & 0.072 & 0 & 0.060 & 0.192 \\
+        Face & 0.129 & 0.029 & 0.060 & 0 & 0.218 \\
+        Noise & 0.291 & 0.165 & 0.192 & 0.218 & 0 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Chi-square distance between the 256-bin LBP histograms.}
+    \label{tab:lbp-chi2}
+\end{table}
+
+\paragraph{7. Discussion.}
+\emph{Brick (regular texture).} The brick repeats one pattern, so it has the lowest entropy (5.79 bits) and is far from all other images ($\chi^2 \ge 0.129$). Its two spikes come from the bright mortar joints, which lean slightly in this crop. In $00111100$ (6.8\%) the neighbours to the right and below (TR, R, BR, B) are brighter: the pixel lies just left of a joint. $11000011$ (5.4\%) is the mirror case, just right of a joint.
+
+\emph{Grass (irregular texture).} The grass has the most non-uniform codes (28.6\%), no code above 2.0\% except 0 and 255, and codes 0 and 255 nearly balanced, as for noise. Its most common codes ($11000011$, $00111100$, $11110000$, $00001111$, 1.7--2.0\% each) are straight edges in four orientations, the sides of blades and leaves, with no orientation dominating. Its entropy (6.97 bits) is even higher than that of noise (6.87), only because noise puts 22\% of its pixels in bins 0 and 255. Without these two bins, noise is clearly highest.
+
+\emph{Glacier (natural scene).} The top codes $11110001$, $11110000$ and $00011111$ are horizontal edges (bright above or below) from the horizon, shoreline and lake streaks. The 5-ones codes are edges with tied left and right neighbours, as in the example in subtask 4, not corners. The histogram thus also reveals orientation. Because LBP uses only the sign of each difference, the smooth lake and sky look as busy as the mountains in the LBP image: a 1-grey-level JPEG fluctuation gives the same bit as a strong edge.
+
+\emph{Face.} Like the brick, the face has many straight edges (18.6\% of pixels with a uniform 4-ones code), here in many orientations along the curved contours. Yet the closest pair overall is face and grass ($\chi^2 = 0.029$). Both consist of short edges in all directions mixed with fine texture. The histogram counts these micro-patterns but not where they are, so the arrangement that makes a face (eyes above nose above mouth) is invisible to it.
+
+\emph{What bin 255 means.} Bin 255 is driven mainly by partial ties (one or more neighbours equal to the centre), not by perfectly flat $3\times3$ windows (all nine values equal): at most 7.8\% of the code-255 pixels are flat (face; brick 4.2\%, glacier 1.2\%, grass 0\%). Its excess over bin 0 increases with the tie share in all five images, from 0.5 percentage points for noise (3\% tie pixels) to 18.6 for the brick (72\%).
+
+\emph{Invariance to illumination.} LBP is unchanged by any strictly increasing grey-level change, but only approximately so in 8-bit images (Table~\ref{tab:lbp-illum}, Figure~\ref{fig:lbp-illumination}). A gamma of 2.2 changes no code in floating point, but after rounding to 8 bits it changes 9.2\% of them, almost all in dark regions, where it merges grey levels into new ties. The LBP histogram still moves far less than the grey-level one. Light that varies within the window is a real problem. A linear light gradient breaks existing ties in smooth regions and moves the face histogram about as far as the face--glacier distance. A hard shadow creates false edges along its boundary. A small tolerance in $s(z)$, as in local ternary patterns \cite{tan2010}, is a common remedy.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        Transform of the face & Mean grey & $\chi^2$ grey hist. & Changed LBP codes & $\chi^2$ LBP hist. \\
+        \midrule
+        Gamma 2.2 & 91 & 0.372 & 9.2\% & 0.007 \\
+        Linear light gradient (100\% to 25\%) & 86 & 0.278 & 36.9\% & 0.062 \\
+        Hard shadow (35\% light) & 93 & 0.218 & 19.1\% & 0.011 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Effect of 8-bit illumination changes on the face (original mean grey 142). Gamma changes 45\% of the codes of pixels darker than 64 and 1.5\% of the others. Without rounding, gamma changes 0\% of the codes and the gradient 38.5\%.}
+    \label{tab:lbp-illum}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{lbp_illumination.png}
+    \caption{Top: the face under three 8-bit illumination changes. Bottom: pixels whose LBP code changed (red). Gamma changes codes mainly in the dark hair and jacket, the gradient in smooth regions, and the shadow inside the shadow and along its boundary (lit part: 0\% changed).}
+    \label{fig:lbp-illumination}
+\end{figure}
+
+\emph{Limitations.} Basic LBP is not rotation invariant (riu2 is, but loses orientation), depends on scale, ignores the size of differences, and discards where patterns occur; the lecture's remedy for the last is one histogram per grid cell.
+
+\emph{Summary.} Our LBP reproduces the lecture example. Its global histogram clearly separates the regular brick (few dominant edge codes, low entropy) from the other images, but it cannot tell the grass from the face, because it ignores layout. LBP is robust to global brightness changes apart from quantisation ties, but not to light that varies across the image.
