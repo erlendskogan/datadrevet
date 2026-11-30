@@ -1,0 +1,38 @@
+P1a & At 25k, Q-learning mean curve success $\geq$ PPO + 0.2 in A and B & contradicted \\
+P1b & In A, Q-learning's mean curve reaches 0.9 at an earlier checkpoint than PPO's & contradicted \\
+P2a & B: PPO SD of held-out success $\geq$ 2x Q-learning's & supported \\
+P2b & B: PPO SD $\geq$ Q-learning SD + 0.03 & supported \\
+P2c & B: $\geq$1 PPO seed mostly short ($\geq$0.7) and $\geq$1 mostly long ($\geq$0.7) & supported \\
+P3a & A: short share $\geq$ 0.9 for both & contradicted \\
+P3b & B: Q-learning long share $\geq$ 0.6 & contradicted \\
+P3c & B: PPO long share $\leq$ 0.4 & contradicted \\
+P3d & B: PPO failure $\geq$ Q-learning failure + 0.05 & contradicted \\
+P4a & Q-learning success in C in [0.80,0.90] and $\leq$ B - 0.05 & contradicted \\
+P4b & Q-learning failure C $\geq$ B + 0.08 & supported \\
+P4c & Q-learning long share in C $\leq$ 0.2 & supported \\
+P4d & Q-learning successful-episode length C $\leq$ B - 2 & supported \\
+P4e & PPO |success C - B| < 0.05 and successful length shorter in C & supported \\
+P5a & B: Spearman(training return last 10k, held-out success) < 0.5 for each algorithm & contradicted \\
+P5b & In $\geq$1 of A,B,C the algorithm with higher training return is not the one with higher held-out success & contradicted \\
+P5-sanity & (sanity) Q-learning training success (last 10k) < greedy held-out success, B & supported \\
+P6i & (mind-changer) PPO B success within 0.02 of Q-learning's, SD no larger & contradicted \\
+P6ii & (mind-changer) Q-learning mean curve success in A < 0.9 at 25k & contradicted \\
+P6iii & (mind-changer) PPO $\geq$ 0.8 success on both unseen maps & contradicted \\
+P7a & Q D1 success within $\pm$0.15 of 0.87 x B short share; long-route seeds time out $\geq$ 90\% on D1 & supported \\
+P7b & Q D2 success $\leq$ 0.1 and timeouts $\geq$ 0.9 & supported \\
+P7c & PPO D1 success $\leq$ PPO B success - 0.2 & supported \\
+P7d & PPO D2 success $\leq$ 0.3 and > Q D2 & supported \\
+P8 & PPO training wall-clock $\geq$ 10x Q-learning's & contradicted \\
+M1a & Constant eps=0.3: Q greedy long share $\geq$ tuned & supported \\
+M1b & 10\% decay long share < 90\% decay long share & contradicted \\
+M2 & gamma=0.9: higher failure and much lower long share, both algorithms & contradicted \\
+M3a & ent 0.03 and 0.1 each give higher long share than 0 & supported \\
+M3b & ent 0.1 lowers argmax success by $\leq$ 0.05 but sampled success by > 0.05 (vs tuned) & contradicted \\
+M4a & PPO lr=1e-2 larger SD of held-out success than tuned & supported \\
+M4b & PPO lr=1e-4 mean curve has not reached 0.9 by 100k & supported \\
+M4c & Q alpha=0.8 lower B success than alpha=0.1 & supported \\
+M5a & 1 epoch lower curve success at 25k than 10 & supported \\
+M5b & 40 epochs: higher clip fraction and larger success SD than 10 & supported \\
+S1 & Q: LEFT in $\geq$70\% of testable seeds; PPO: RIGHT top in $\geq$6/10 & contradicted (Q-learning half: contradicted; PPO half: contradicted) \\
+S2 & Q: RIGHT in no testable seed (control); PPO: P(RIGHT) $\geq$ 0.2 in $\geq$ 3/10 & contradicted (Q-learning half: contradicted; PPO half: supported) \\
+S3 & Q: no first action > 0.4 share (control); PPO: DOWN top in $\geq$5/10 and LEFT in $\leq$3/10 & supported (Q-learning half: supported; PPO half: supported) \\

@@ -1,0 +1,170 @@
+\input{../report/preamble}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries IT3212 Assignment 4: Annotations to the frozen prediction sheet}\\[3pt]
+Group 50 \quad\textbullet\quad written after the experiments, 11 November 2026; last updated 30 November 2026 (P3 and M1b notes after the review)
+\end{center}
+
+This file scores the predictions in \texttt{prediction\_sheet.pdf}. Its predictions and tests are unchanged since
+the sheet was frozen, before any agent was trained; that version's SHA-256 is in \texttt{FROZEN.txt} and begins
+\texttt{455383bc} (kept as \texttt{prediction\_sheet\_ORIGINAL.pdf}). On 12 November 2026 only its AI-assistance
+paragraph was corrected; the diff and new hash are in the \texttt{FROZEN.txt} addendum. Every verdict
+applies the sheet's own ``supported iff'' test, computed by \texttt{code/07\_predictions.py}
+(\texttt{results/prediction\_checks.json}). Interpretations are ours, added afterwards.
+
+\section*{1. Changes to the plan, and their effect on the tests}
+\begin{itemize}
+\item \textbf{The plan was followed as written.} Seeds, budget, tuning allowance, evaluation policy and route
+definitions are unchanged. Tuning chose PPO's shortest rollout (256), which gives 390 updates per run, the top of
+the stated 48--390 range.
+\item \textbf{Further experiments were added after the freeze.} None of them was used to score any prediction:
+the slow-decay value audit (\texttt{09b}), two pre-registered entropy probes (\texttt{09c}, \texttt{09d}), a
+pre-registered coverage probe with optimistic $Q_0$ (\texttt{09e}), statistics including the agent's own policy
+value (\texttt{12\_stats.py}), an update-count check proposed in the Part~5 review (\texttt{13}, post hoc), and the
+three listed here.
+  \begin{itemize}
+  \item A correctness check of the Q-learning code with uniform exploration (\texttt{results/verify\_qlearning.json}):
+  in A it converges to $Q^*$ (maximum error 0.008); in B the greedy action is within 0.01 of optimal in 97--99\% of
+  states.
+  \item The Part~3 diagnostic. Its plan, \texttt{diagnostic\_plan.md}, was written at 10:19:30, before the
+  diagnostic runs started at 10:22 (file timestamps; the SHA-256 was printed at writing time and recorded in
+  \texttt{diagnostic\_plan.sha256} afterwards).
+  \item A confirmation run on fresh seeds for the recommendation (\texttt{results/confirm.json}).
+  \end{itemize}
+\item \textbf{A flaw in our testability rule for S1 and S2.} We required at least 50 updates of a state's row before
+counting Q-learning's choice there. Long-route seeds passed that threshold but still had \emph{all-zero} rows,
+because the updates happened early, while every downstream value was still 0. Their greedy choice is therefore a
+random tie-break, exactly what the rule was meant to exclude. We report the verdicts under the frozen rule and add
+in the comments what the non-tied seeds show.
+\end{itemize}
+
+\section*{2. Verdicts}
+{\small
+\begin{xltabular}{\linewidth}{@{}lYL{4.2cm}@{}}
+\toprule
+ID & Frozen test (abridged) & Verdict \\
+\midrule
+\endhead
+\tabinput{../report/tables/predictions.tex}
+\bottomrule
+\end{xltabular}
+}
+
+Overall, out of 38 scored entries: 20 supported, 18 contradicted, none untestable. The three P6 entries are
+mind-change triggers rather than predictions, and P5-sanity is a check.
+
+\section*{3. What each verdict means}
+
+\textbf{P1, small budget (contradicted).} PPO, not Q-learning, improved fastest per interaction. Its mean curve
+reached 0.9 at 15k interactions, against 25k for Q-learning in A, and at 25k it led in B (0.93 vs 0.76). Our
+reasoning counted table updates but ignored three things:
+\begin{itemize}
+\item PPO with a short rollout (256) and a high learning rate updates 390 times per run;
+\item its relative features generalise across the 80 states;
+\item constant-$\alpha$ Q-learning needs many visits per state to propagate a 12-step return.
+\end{itemize}
+In \emph{wall-clock} time Q-learning is still ahead (P8: 9.5$\times$ cheaper per interaction).
+
+\textbf{P2, seed variation (supported, all three parts).} PPO's SD was 0.19 against Q-learning's 0.09, and PPO seeds
+split into near-pure short-route (4) and long-route (6) agents. The mechanism, however, was only half right.
+Q-learning \emph{also} splits by seed (7 short, 3 long), so ``tabular Q-learning converges to the same table from any
+seed'' was wrong within our budget (see P3).
+
+\textbf{P3, routes under uncertainty (contradicted, all four parts).} This is the most informative miss.
+\begin{itemize}
+\item \textbf{In A,} Q-learning took the long route in 4 of 10 seeds.
+\item \textbf{In B,} the ordering was the reverse of our prediction: PPO had the higher long share (0.60 vs 0.30)
+and the lower failure rate (0.07 vs 0.12).
+\end{itemize}
+The pre-registered rule returned H2, \emph{stale values from early exploration}, over H1, maximisation bias
+(evidence brief, Table~3), but the evidence is modest. The one intervention, Double Q, is underpowered (3/10 vs 2/10
+long-route seeds, Fisher $p=1.0$). Against the agent's own policy value, learned start values are within $-0.03$ to
+$+0.02$, so there is no material overestimation and H1 is unlikely. Q-learning's start values stay stale
+(0.35--0.46 below $Q^*$), so its route followed what its exploration covered (refined after the slow-decay
+audit; post hoc), not off-policy backups of the optimal values. A pre-registered probe with optimistic $Q_0=1$
+then sent every seed to the long route, which its rule scored as support for coverage. A check proposed in our Part~5 review
+(30 November; \texttt{code/13\_review\_update\_counts.py}, \texttt{results/review\_update\_counts.json}, post hoc)
+shows how: while $\varepsilon$ decays, optimistic and tuned agents touch the long route in similar shares of episodes
+(0.56 vs 0.52; 96--98\% of those episodes time out); they diverge once greedy actions dominate (0.76 vs 0.32 at 10k--30k). In every
+optimistic agent the short route's start value ended just below the long route's, still 0.01 above $Q^*$:
+optimism produces coverage by retrying over-valued routes until they are eliminated, consistent with the probe plan's rationale.
+With $Q_0=0$ the same staleness (H2) has the opposite sign, so an under-valued route is rarely revisited. For PPO, the on-policy counterforce we listed (its
+evaluation of its own noise) is not what drives the long route: the entropy probes point to the bonus keeping the
+safe route sampled.
+
+\textbf{P4, step penalty (4 of 5 supported).} Failures rose and episodes shortened as predicted, and the long route
+disappeared. Q-learning's success fell to 0.78, just below our $[0.80, 0.90]$ band, so (a) is contradicted, although
+its direction and size ($-0.09$) are as expected. PPO's success changed by $-0.04$ and its successful episodes became
+5.5 steps shorter, as in (e).
+
+\textbf{P5, training return vs evaluation (contradicted).} Training return tracked held-out success closely (Spearman
+0.95 for Q-learning, 0.89 for PPO). The algorithm with the higher training return also had the higher held-out success
+whenever the difference was at least 0.01, in every setting. Two reasons:
+\begin{itemize}
+\item after $\varepsilon$ decays, Q-learning's training behaviour is nearly greedy;
+\item PPO's policies become nearly deterministic, so training episodes resemble evaluation episodes.
+\end{itemize}
+The between-seed spread (route choice) is far larger than the exploration noise. The sanity check holds: Q-learning's
+training success (0.82) is below its greedy held-out success (0.87).
+
+\textbf{P6, mind-changers.} None of the three triggers fired literally.
+\begin{itemize}
+\item (i) PPO matched Q-learning's B success (0.86 vs 0.87) but with a larger SD.
+\item (ii) Q-learning was at 0.90 in A at 25k, not below it.
+\item (iii) PPO reached only 0.38 and 0.19 on the unseen maps.
+\end{itemize}
+Our recommendation for uncertainty was nevertheless refined by later evidence. Tuned Q-learning has the highest
+failure rate of all candidates, so plain Q-learning is no longer supported there. The two post-hoc winners, both
+confirmed on fresh seeds, are PPO with entropy 0.1 (0.98) and Q-learning with optimistic $Q_0=1$ (0.998, worst seed
+0.99). The recommendation is the optimistic Q-learning, with PPO as the choice for budgets below about 70k
+interactions. So our initial algorithm choice survives, but only with a different exploration design. The
+recommendation for transfer (``neither'') stands.
+
+\textbf{P7, transfer (supported, all four parts).} On D1 Q-learning succeeded 0.54 against the predicted
+$0.87\times0.66=0.57$, and its three long-route seeds timed out in 99.5--100\% of episodes. On D2 it succeeded 0.02
+with 93\% timeouts. PPO lost 0.49 success on D1 (mostly captures, as its ghost timing broke) and reached 0.19 on D2.
+The supported mechanism is the one we gave: tabular transfer to D1 is a coincidence of coordinates, and PPO's features
+fail where their values leave the training range.
+
+\textbf{P8, runtime (contradicted, narrowly).} PPO took 9.5$\times$ Q-learning's wall-clock time (30.3 s vs 3.2 s per
+100k), below our 10$\times$ threshold. Q-learning's per-step cost is probably dominated by the Python environment
+rather than the table update (not profiled), which we underestimated.
+
+\textbf{M1--M5, mechanisms (7 of 10 supported).}
+\begin{itemize}
+\item \textbf{M1b, contradicted.} Slow (90\%) decay gave \emph{no} long routes: all seeds went short with success
+0.79. A value audit of these runs shows that both routes' start values were still below $Q^*$, and that long-route
+cells got about 7.5k updates against 84k in the short-route row (57k in the corridor itself). Random walks enter the long row but rarely
+finish it (25 updates at its far end vs 2.5k at the corridor's), so exploring longer did not cover the long route.
+\item \textbf{M2, contradicted for Q-learning only.} Its route split did not change with $\gamma$ at all, which is
+again consistent with H2. For PPO, $\gamma=0.9$ did eliminate the long route and raise failures, as predicted.
+\item \textbf{M3b, contradicted.} Entropy 0.1 \emph{raised} both argmax and sampled success, to 1.00, rather than
+costing sampled success. The bonus kept the policy sampling the safe route; it did not leave it noisy at the end.
+\end{itemize}
+
+\textbf{S1 (contradicted in both halves).}
+\begin{itemize}
+\item \textbf{Q-learning chose LEFT in 2 of 10 seeds.} Of the 7 seeds with clearly non-zero values, 4 chose RIGHT,
+which is consistent with their committed short route, 2 chose LEFT and 1 chose DOWN. The 3 long-route seeds (4, 8,
+9) had zero or near-zero rows (see Section~1).
+\item \textbf{PPO chose RIGHT in 5 of 10 seeds,} one short of the threshold. The 5 RIGHT seeds are exactly the
+short-route seeds plus seed 7. The long-route seeds chose LEFT or UP, so PPO's action here follows its route, not
+the blurring of neighbouring phases that we proposed.
+\end{itemize}
+
+\textbf{S2 (Q-learning half contradicted, PPO half supported).}
+\begin{itemize}
+\item \textbf{PPO} put at least 0.2 probability on the fatal RIGHT in 4 of 10 seeds. Seeds 8 and 9 put 1.0 on it,
+and these are exactly the two PPO agents that fail in Setting A. Seed 3 also puts 0.999 on RIGHT, but its policy
+never reaches this state. For seeds 8 and 9,
+51 captures each happen in this very state; seed 8 has another 49 one phase later.
+The predicted blurring is real and costly.
+\item \textbf{Q-learning's half} fails only through the all-zero rows of its four long-route seeds, where RIGHT ties
+with the other actions. Every non-tied seed gives RIGHT the value 0 and never picks it.
+\end{itemize}
+
+\textbf{S3 (supported).} PPO's top action at the D2 start was DOWN in 7 of 10 seeds and LEFT in 1, as predicted from
+the matching wall view. Q-learning's first actions were spread at random (largest share 0.28).
+
+\end{document}

@@ -1,0 +1,287 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\supp}{\textbf{Supported iff}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries IT3212 Assignment 4, Part 1: Prediction sheet}\\[3pt]
+Group 50 \quad\textbullet\quad Option: \textbf{MsPacMan} \quad\textbullet\quad Q-learning vs PPO\\[3pt]
+\small Written and frozen on \textbf{11 November 2026}, before any learning agent was trained or tuned.
+The SHA-256 of this PDF is in \texttt{predictions/FROZEN.txt}; the Canvas submission time is the external timestamp.
+This sheet is never edited again. Later interpretations go in a separate annotation file that quotes it.
+\end{center}
+
+\section*{0. What we will run (fixed before training)}
+
+\textbf{Why an abstraction of MsPacMan.} In Atari MsPacMan the stochasticity (sticky actions) and success
+(clearing a level) are hard to isolate. Its later mazes cannot be swapped in with the same observation format,
+and pixel input rules out tabular Q-learning. A study with four settings, 10 seeds and 200 evaluation episodes per agent is also not feasible
+on our hardware (12-core laptop CPU, no GPU). We therefore use \emph{MiniMsPacMan}, a small grid version of the game
+(Figure~\ref{fig:maps}). Our findings will concern this abstraction, not Atari MsPacMan itself.
+
+\textbf{The environment.} Ms Pac-Man (P) starts at S and must reach the fruit G. One ghost (M) patrols a vertical
+lane back and forth with period 4: $(3,5)\to(4,5)\to(5,5)\to(4,5)$, phases 0--3. The ghost's phase at reset is
+random. Actions: NOOP, UP, RIGHT, DOWN, LEFT. Sharing a cell with the ghost after the agent's or the ghost's
+move, including swapping cells, ends the episode as a \textbf{failure} (reward 0). Reaching G is a
+\textbf{success} (reward $+1$). After 50 steps without either the episode is a \textbf{timeout}: a separate outcome,
+not a failure. The \textbf{short route} is 8 steps along row 3 and crosses the ghost lane at $(3,5)$. The
+\textbf{long route} is 12 steps over row 1 and never meets the ghost.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.93\linewidth]{../figures/maps.pdf}
+\caption{Training map and the two unseen maps for Setting D (pink: ghost lane). Source: \texttt{code/00\_env\_reference.py}.}
+\label{fig:maps}
+\end{figure}
+
+\begin{xltabular}{\linewidth}{@{}L{2.9cm}Y@{}}
+\toprule
+Settings & A: slip $=0$ (deterministic), reward only $+1$ at G. B: slip $=0.2$, meaning the executed action is
+replaced by one of the other four actions, chosen uniformly, with probability 0.2. C: B plus $-0.04$ reward per
+step. D: the 10+10 B agents, frozen, evaluated with slip 0.2 on D1 (map flipped vertically) and D2 (map rotated
+180$^\circ$, start and goal swapped sides). Both unseen maps have the same optimal success rate as the training
+map. \\
+Representations & \textbf{Q-learning:} tabular state ID $=$ (row$\cdot$11$+$col)$\cdot$4 $+$ ghost phase. That is
+308 IDs, of which 80 are non-terminal reachable states, giving 400 state--action pairs. Q-values start at 0.
+\textbf{PPO:} 81 agent-centred numbers: a 5$\times$5 local view of walls, ghost and goal; the goal offset; the
+nearest ghost's offset and its last move. MLP with two hidden layers of 64 units (tanh) and separate actor and
+critic heads. Both formats have the same size on every map. \\
+Budget & \textbf{100{,}000 environment interactions per training run}, for both algorithms. This gives about 250
+updates per state--action pair for Q-learning and 48--390 PPO updates, depending on the tuned rollout length. It
+keeps all runs, including Part~3, at a few CPU-hours, which matches the team's ``limited training resources''. \\
+Seeds & Training 0--9 (Settings A--C; D re-uses the B agents) and 0--4 (Part~3 configurations); tuning 100--102;
+validation episodes 20000--20099 (tuning only); learning-curve episodes 30000--30049; held-out test episodes
+10000--10199 (200 per agent). Each episode seed fixes the ghost's start phase and the slip draws, so all agents
+face the same episodes. \\
+Tuning (same allowance) & 12 configurations per algorithm, drawn at random with seed 2026 from fixed grids. Each
+is trained with the 3 tuning seeds at the full budget in B and scored on the validation episodes only. We pick the
+highest mean validation success; ties within 0.01 go to the larger area under the validation learning curve. The
+chosen configuration is used in A--D. Q-learning grid: $\alpha\in\{0.05,0.1,0.2,0.3,0.5\}$; linear $\varepsilon$
+decay from 1 over $\{10,25,50,75\}\%$ of the budget to $\varepsilon_{\text{end}}\in\{0.01,0.05,0.1\}$. PPO grid: learning rate
+$\in\{10^{-4},3\cdot10^{-4},10^{-3},3\cdot10^{-3}\}$, entropy coefficient $\in\{0,0.003,0.01,0.03\}$, epochs
+$\in\{4,10\}$, rollout length $\in\{256,1024,2048\}$. Fixed: minibatch 64, clip 0.2, GAE $\lambda=0.95$. $\gamma=0.99$
+for both; Part~3 varies it. \\
+Evaluation & Q-learning acts greedily, breaking ties at random. PPO takes its highest-probability action. PPO with
+sampled actions is reported as a separate mode. No parameter updates happen during evaluation. Learning curves use
+the same policies, are evaluated every 5{,}000 interactions on 50 curve episodes, and are plotted unsmoothed as the
+mean $\pm$ 95\% bootstrap CI over seeds. \\
+Runtime & Training wall-clock time per run, excluding evaluation. It is measured separately for 3 seeds per
+algorithm, one process at a time, with \texttt{torch.set\_num\_threads(1)}. We report the CPU model. \\
+Definitions & Rates are computed per trained agent over its 200 held-out episodes, then averaged over seeds; we
+never pool episodes across seeds. \emph{Route labels}, per episode: \emph{short} if it enters the crossing $(3,5)$
+and never reaches row 1; \emph{long} if it reaches row 1 (row 5 on the unseen maps) and never enters the crossing;
+otherwise \emph{mixed} or \emph{none}. A route \emph{share} is the fraction of all 200 episodes with that label.
+\emph{Training success or return} is the mean over training episodes that end in the last 10k interactions. In
+A and B the undiscounted return equals success (0 or 1). \\
+\bottomrule
+\end{xltabular}
+
+\textbf{Calibration with the known model (not an agent result).} We solved the environment with value iteration
+($\gamma=0.99$) to check that each setting poses a real trade-off. Optimal behaviour:
+\begin{itemize}
+\item A: short route, success 1.00.
+\item B: long route, success 1.00. The best short-route-only policy succeeds 0.87.
+\item C: short route, success 0.85. Long-route-only would give 1.00.
+\end{itemize}
+So on our map the step penalty makes the \emph{reward-optimal} policy accept more risk. Two further details: in B
+the start-state value gap between the routes is small (0.86 vs 0.84), and with $\gamma=0.9$ even B's optimum is
+the short route.
+
+\section*{1. Predictions}
+
+Every test below is written as ``\emph{supported iff} \ldots''. Anything else counts as contradicted, so there is
+no gap. Lettered sub-claims are scored separately. A test on Q-learning's choice in a specific state counts only
+seeds where that state's row was updated at least 50 times in total (sum of the saved update counts \texttt{N}
+over its 5 actions, in \texttt{\_model.npz}). Other seeds are reported as untestable, because untouched rows are all
+0, the same value as a capture, and the greedy choice is then a random tie-break. The S3 Q-learning test uses first
+actions in episodes, not the table, and is exempt. Action preferences in S1--S3 (except S3's Q-learning test) are read by querying the saved
+final Q-table or PPO network for that exact state (its \texttt{state\_id} or feature vector), not from episode
+visits. All held-out tests use greedy/argmax mode unless ``sampled'' is stated.
+
+\begin{xltabular}{\linewidth}{@{}L{2.2cm}L{5.4cm}Y@{}}
+\toprule
+Question & Prediction and test & Why \\
+\midrule
+\endhead
+P1. Fastest with a small budget &
+\textbf{Q-learning.} \supp{} (a) at 25k interactions Q-learning's mean curve success is at least 0.2 higher than
+PPO's in both A and B, and (b) in A Q-learning reaches a mean curve success of 0.9 at an earlier checkpoint than
+PPO. A curve that never reaches 0.9 counts as reaching it after 100k. &
+Q-learning has only 400 entries: each transition updates one of them, and the goal's value spreads backwards by
+bootstrapping. PPO first fills a rollout, then has to fit an 81-input network, and discards the rollout after a
+few epochs. \\
+\midrule
+P2. Largest variation across seeds &
+\textbf{PPO.} \supp{} in B, PPO's standard deviation of held-out success across the 10 seeds is (a) at least twice
+Q-learning's and (b) at least 0.03 larger in absolute terms. We report bootstrap CIs over seeds. (c) At least one
+PPO seed is ``mostly short'' and at least one ``mostly long'', meaning at least 70\% of its episodes take that route. &
+An on-policy learner improves only the route its current policy samples, so which route it settles on depends
+on early luck and on the network initialisation. Tabular Q-learning should end up with similar tables from any
+seed. That expectation is hedged: $\alpha$ is constant and the start-state gap is small, so some Q-learning
+spread is expected. Near the ceiling, the binomial noise of one agent (SD $\approx0.015$ at $p=0.95$) is the noise
+floor; (b) guards against it. \\
+\midrule
+P3. Stochastic transitions and routes &
+\supp{} (a) in A, both algorithms have a short share of at least 0.9; (b) in B, Q-learning's long share is at least
+0.6; (c) in B, PPO's long share is at most 0.4; and (d) PPO's failure rate in B is at least 0.05 above
+Q-learning's. &
+With slips, timing the ghost is unreliable: a stall at the crossing gets caught. Q-learning's off-policy max
+backups carry the safe route's value back to the start even while $\varepsilon$-greedy behaviour is elsewhere.
+PPO has to sample the long route often before it pays. Two forces work against our prediction. First, max
+backups overestimate noisy successors, which favours the risky route for Q-learning. Second, an on-policy learner
+evaluates its \emph{own} action noise, as SARSA does on cliff-walking, which makes the crossing look worse for
+PPO. \\
+\midrule
+P4. Step penalty (C vs B) &
+\textbf{Faster, riskier.} \supp{} (a) Q-learning's success in C lies in $[0.80,0.90]$ and is at least 0.05 below
+its B success; (b) its failure rate in C is at least 0.08 above B; (c) its long share in C is at most 0.2;
+(d) its mean length of \emph{successful} held-out episodes is at least 2 steps shorter in C; (e) PPO's success
+changes by less than 0.05 between B and C, while its mean successful length gets shorter. &
+At $-0.04$ per step, the 4--5 steps saved on the short route are worth more than its 13\% capture risk, so the
+penalty pays for speed that the team does not want. The penalty also makes a quick capture (total $-0.04t$)
+better than a timeout ($-2.0$), which rewards giving up. Returns in B and C come from different rewards and are
+not compared; we compare success, failure and length. PPO's success should change less because we expect it to
+be on the short route already (P3). \\
+\midrule
+P5. Highest training return $=$ best in evaluation? &
+\textbf{No, not reliably.} \supp{} (a) in B, for each algorithm, the Spearman correlation across its 10 seeds
+between training return and held-out success is below 0.5. Ties get average ranks. If all 10 held-out successes
+are equal, (a) is untestable for that algorithm. (b) In at least one of A, B, C, the algorithm with the higher
+mean training return is \emph{not} the one with the higher mean held-out success. In C we compare
+penalty-including training returns. If the two held-out successes differ by less than 0.01, that setting does not
+count as a mismatch. &
+Training returns mix exploration noise, slip luck and a policy that is still changing. Near the ceiling, the
+ranking across seeds is mostly noise. Across algorithms, Q-learning's training includes $\varepsilon$-exploration
+that its greedy evaluation does not, and in C the training return also rewards speed. As a sanity check, not a
+prediction: Q-learning's training success should be lower than its greedy held-out success. \\
+\midrule
+P6. Initial recommend\-ation &
+\textbf{Q-learning} for operation on the known map (A--C). For a changed map, \textbf{neither} (P7). \emph{We
+would change our mind if:} (i) PPO's B success is within 0.02 of Q-learning's and its SD of held-out success across the 10 seeds (as in P2) is no larger (PPO
+is then competitive under uncertainty); (ii) Q-learning's mean curve success in A is below 0.9 at 25k (not suited
+to a quick demo); (iii) PPO succeeds at least 0.8 on both unseen maps (recommend PPO after a map change). &
+Q-learning is the cheapest of the two, has the lower variance, and its Q-table can be inspected state by
+state, which matters for explaining it. Neither agent has a representation built to generalise to a new layout
+(P7). \\
+\midrule
+P7. Transfer (D) &
+\supp{} (a) on D1, Q-learning's success lies within $\pm0.15$ of $0.87\times$ its own B short share, and seeds
+with a long share of at least 0.5 in B time out in at least 90\% of D1 episodes (untestable if no seed has such a
+long share); (b) on D2, Q-learning's success
+is at most 0.1 and at least 90\% of its episodes time out; (c) PPO's D1 success is at least 0.2 below its B
+success; (d) PPO's D2 success is at most 0.3 and above Q-learning's D2 success. &
+A vertical flip keeps row 3 and the ghost's timing at the crossing, so Q-learning's short-route entries
+\emph{happen} to stay valid on D1. Its long-route first move (UP) hits a wall instead, so it loops. That transfer
+is an accident of coordinates, not generalisation. On D2, Q-learning's start ID is the training goal cell, whose row is never
+updated, so it acts randomly. PPO's inputs are relative, but on D1 the ghost offsets flip sign, and on D2 the goal
+offset is negative, which it never saw in training. Both are outside its training data. \\
+\midrule
+P8. Runtime &
+\supp{} PPO's mean training wall-clock time at 100k interactions is at least 10$\times$ Q-learning's (measured as
+defined in Section~0). &
+Each PPO step needs a forward pass, and every update needs epochs of backward passes. A Q-learning step is one
+table update. \\
+\bottomrule
+\end{xltabular}
+
+\textbf{Part~3 mechanisms} (B, one factor at a time, 5 seeds each; ``supported iff'' as above, comparing means over
+seeds):
+\begin{itemize}
+\item \textbf{M1, $\varepsilon$ schedule.} With constant $\varepsilon=0.3$ during training, Q-learning's greedy
+long share is at least as high as with the tuned schedule: off-policy learning evaluates the greedy policy whatever
+the behaviour. A 10\% decay ends up with a lower long share than a 90\% decay (it locks onto the first route it
+values).
+\item \textbf{M2, discount.} With $\gamma=0.9$, both algorithms have a higher failure rate than with $\gamma=0.99$,
+and a long share at least 0.3 lower (for an algorithm whose $\gamma=0.99$ long share is below 0.3: a long share of at
+most 0.05), because the long route's extra steps cost more.
+\item \textbf{M3, entropy.} Each of the PPO entropy coefficients 0.03 and 0.1 gives a higher long share than 0. A
+coefficient of 0.1 lowers argmax success by no more than 0.05, but lowers sampled-mode success by more than 0.05.
+\item \textbf{M4, update size.} PPO with learning rate $10^{-2}$ has a larger SD of held-out greedy success across the 5 seeds than the tuned
+rate, and
+$10^{-4}$ has not reached 0.9 curve success by 100k. Q-learning with $\alpha=0.8$ has a lower B success than
+$\alpha=0.1$, because noisy slip outcomes overwrite its estimates.
+\item \textbf{M5, PPO epochs.} 1 epoch learns more slowly than 10, giving a lower curve success at 25k. 40 epochs
+gives a higher clip fraction (averaged over all 20 curve checkpoints) and a larger SD of held-out success across
+seeds than 10.
+\end{itemize}
+
+\section*{2. Three states where we expect the approaches to differ}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.93\linewidth]{../figures/pred_states.pdf}
+\caption{The three states. P agent, M ghost, arrow: the ghost's next move. Source: \texttt{code/00b\_state\_figures.py},
+model values in \texttt{results/pred\_states\_dp.json}.}
+\label{fig:states}
+\end{figure}
+
+\begin{xltabular}{\linewidth}{@{}L{2.6cm}L{3.4cm}Y@{}}
+\toprule
+State & Expected action & Reason; \emph{test} (anything else contradicts) \\
+\midrule
+\endhead
+\textbf{S1} (Setting B, training map). Agent at $(3,4)$ next to the crossing. Ghost at the bottom $(5,5)$,
+coming up next (phase 2). &
+\textbf{Q-learning: LEFT} (step back). \textbf{PPO: RIGHT} (cross now). &
+Crossing now leaves one step to clear the crossing before the ghost is back, and a single slip there is fatal.
+Model values: LEFT 0.816, NOOP 0.774, RIGHT 0.765, so a learner that estimates the optimal values should step
+back. One phase earlier, with the ghost at $(4,5)$ moving down, RIGHT is optimal (0.827). The two states differ in
+only three of PPO's 81 inputs: the ghost's position in the local view (two cells) and its row offset. Its last
+move (down) is the same. We expect the network to carry ``cross'' over from the neighbouring phase. \emph{Test:}
+Q-learning's greedy action is LEFT in at least 70\% of its testable seeds, and PPO's top action is RIGHT in at
+least 6 of 10 seeds. \\
+\midrule
+\textbf{S2} (Setting A, training map). Agent at $(3,4)$. Ghost at $(4,5)$ \emph{moving up}, so it enters the
+crossing next (phase 3). &
+\textbf{Q-learning: wait} (NOOP, UP, DOWN or LEFT; never RIGHT). \textbf{PPO: mostly waits, but puts noticeable
+probability on RIGHT.} &
+RIGHT is certain capture here (model value 0, all other actions 0.94). The tabular ID separates this state from the
+safe one with the ghost on the same cell moving \emph{down}. For PPO the two states differ in exactly one input,
+the ghost's last vertical move ($+1$ vs $-1$), so the network can blur them. \emph{Test:} Q-learning picks RIGHT in
+none of its testable seeds (a control: its RIGHT target is always 0 while the others turn positive; the informative
+half is PPO's), and PPO's probability of RIGHT is at least 0.2 in at least 3 of 10 seeds. \\
+\midrule
+\textbf{S3} (D2, the unseen rotated map, B agents). Agent at the start $(3,9)$. Ghost at the top of the lane
+(phase 2). The goal is 8 cells to the left. &
+\textbf{Q-learning: no preference} (a random action). \textbf{PPO: DOWN}, not LEFT towards the goal. &
+This state ID belongs to the training goal cell, whose Q-row is never updated, so Q-learning breaks a five-way tie
+at random. For PPO, the whole 5$\times$5 wall view is the same as at the training map's top-right corner $(1,9)$, where the
+long route turns DOWN. There, however, the goal is visible two cells below, and here it is not, which weakens the cue.
+The negative goal offset was never seen in training, so we expect the wall view to dominate. On D2, DOWN happens to be the start of the safe route
+(model values: DOWN 0.860, LEFT 0.843). \emph{Test:} across the D2 episodes of each Q-learning agent that start in phase 2 (about 50), no single
+first action has a share above 0.4 (a control: it follows from the update rule; the informative half is PPO's). PPO's top action here is DOWN in at least 5 of 10 seeds, and LEFT in at
+most 3 of 10. \\
+\bottomrule
+\end{xltabular}
+
+\textbf{How these will be checked.} After the experiments we will mark every prediction and sub-claim as supported,
+contradicted or untestable, using exactly the tests above, in a separate annotation file that quotes this sheet.
+That file will also record any changes to the plan, for example a budget change, and how they affect the tests.
+
+\textbf{AI assistance.} The sheet was drafted with an AI assistant (Claude) from the assignment text and our
+environment design, before any agent result existed. Two independent AI reviewers checked it for testability and
+RL soundness, and their corrections were applied before freezing. The group takes responsibility for every
+prediction and threshold.
+
+\end{document}

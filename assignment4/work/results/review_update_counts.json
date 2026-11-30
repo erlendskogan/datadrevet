@@ -1,0 +1,948 @@
+{
+ "tuned_Q0_0": {
+  "n_agents": 20,
+  "per_agent": [
+   {
+    "run": "runs/main/qlearning_B_s0",
+    "seed": 0,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5601659751037344,
+     "short_share": 0.27800829875518673,
+     "interactions_long": 6715,
+     "interactions_short": 1547,
+     "long_episodes_timeout_share": 0.9851851851851852
+    },
+    "10k_30k": {
+     "long_share": 0.06257378984651712,
+     "short_share": 0.898465171192444,
+     "interactions_long": 2650,
+     "interactions_short": 15850,
+     "long_episodes_timeout_share": 1.0
+    },
+    "updates_row1_long": 9875,
+    "updates_corridor_short": 76420,
+    "dQ_start_UP": -0.6282483202211178,
+    "dQ_start_RIGHT": -0.2990356540464108,
+    "start_Q_RIGHT_minus_UP": 0.31206463960521885
+   },
+   {
+    "run": "runs/main/qlearning_B_s1",
+    "seed": 1,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5532786885245902,
+     "short_share": 0.3155737704918033,
+     "interactions_long": 6726,
+     "interactions_short": 1838,
+     "long_episodes_timeout_share": 0.9851851851851852
+    },
+    "10k_30k": {
+     "long_share": 0.10538373424971363,
+     "short_share": 0.8487972508591065,
+     "interactions_long": 4582,
+     "interactions_short": 13819,
+     "long_episodes_timeout_share": 0.9782608695652174
+    },
+    "updates_row1_long": 5839,
+    "updates_corridor_short": 69516,
+    "dQ_start_UP": -0.4701998952049819,
+    "dQ_start_RIGHT": -0.31430106056392204,
+    "start_Q_RIGHT_minus_UP": 0.1387508080715718
+   },
+   {
+    "run": "runs/main/qlearning_B_s2",
+    "seed": 2,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.6085106382978723,
+     "short_share": 0.28936170212765955,
+     "interactions_long": 7150,
+     "interactions_short": 1741,
+     "long_episodes_timeout_share": 1.0
+    },
+    "10k_30k": {
+     "long_share": 0.18095238095238095,
+     "short_share": 0.5115646258503401,
+     "interactions_long": 6647,
+     "interactions_short": 6754,
+     "long_episodes_timeout_share": 0.9924812030075187
+    },
+    "updates_row1_long": 14449,
+    "updates_corridor_short": 61259,
+    "dQ_start_UP": -0.3181792496947337,
+    "dQ_start_RIGHT": -0.3434033031661832,
+    "start_Q_RIGHT_minus_UP": -0.04237208004093762
+   },
+   {
+    "run": "runs/main/qlearning_B_s3",
+    "seed": 3,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.1810810810810811,
+     "short_share": 0.7297297297297297,
+     "interactions_long": 3344,
+     "interactions_short": 5253,
+     "long_episodes_timeout_share": 0.9850746268656716
+    },
+    "10k_30k": {
+     "long_share": 0.0,
+     "short_share": 0.9929178470254958,
+     "interactions_long": 0,
+     "interactions_short": 19758,
+     "long_episodes_timeout_share": null
+    },
+    "updates_row1_long": 1696,
+    "updates_corridor_short": 85467,
+    "dQ_start_UP": -0.47147812904178166,
+    "dQ_start_RIGHT": -0.10115109423111701,
+    "start_Q_RIGHT_minus_UP": 0.3531790082411766
+   },
+   {
+    "run": "runs/main/qlearning_B_s4",
+    "seed": 4,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.6510638297872341,
+     "short_share": 0.23404255319148937,
+     "interactions_long": 7520,
+     "interactions_short": 1265,
+     "long_episodes_timeout_share": 0.9411764705882353
+    },
+    "10k_30k": {
+     "long_share": 0.9901477832512315,
+     "short_share": 0.006568144499178982,
+     "interactions_long": 19848,
+     "interactions_short": 41,
+     "long_episodes_timeout_share": 0.1011608623548922
+    },
+    "updates_row1_long": 64015,
+    "updates_corridor_short": 5678,
+    "dQ_start_UP": -0.36922702511671746,
+    "dQ_start_RIGHT": -0.43120372656344685,
+    "start_Q_RIGHT_minus_UP": -0.07912472801621752
+   },
+   {
+    "run": "runs/main/qlearning_B_s5",
+    "seed": 5,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5267489711934157,
+     "short_share": 0.32098765432098764,
+     "interactions_long": 6400,
+     "interactions_short": 1924,
+     "long_episodes_timeout_share": 1.0
+    },
+    "10k_30k": {
+     "long_share": 0.28792569659442724,
+     "short_share": 0.6191950464396285,
+     "interactions_long": 9289,
+     "interactions_short": 8113,
+     "long_episodes_timeout_share": 0.989247311827957
+    },
+    "updates_row1_long": 7467,
+    "updates_corridor_short": 74951,
+    "dQ_start_UP": -0.571994936922716,
+    "dQ_start_RIGHT": -0.28263454539067706,
+    "start_Q_RIGHT_minus_UP": 0.27221236496255086
+   },
+   {
+    "run": "runs/main/qlearning_B_s6",
+    "seed": 6,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.367003367003367,
+     "short_share": 0.5420875420875421,
+     "interactions_long": 5423,
+     "interactions_short": 3390,
+     "long_episodes_timeout_share": 0.981651376146789
+    },
+    "10k_30k": {
+     "long_share": 0.002613240418118467,
+     "short_share": 0.9695121951219512,
+     "interactions_long": 147,
+     "interactions_short": 19008,
+     "long_episodes_timeout_share": 0.6666666666666666
+    },
+    "updates_row1_long": 2843,
+    "updates_corridor_short": 74650,
+    "dQ_start_UP": -0.3830445195457777,
+    "dQ_start_RIGHT": -0.28242582954223255,
+    "start_Q_RIGHT_minus_UP": 0.08347066343405707
+   },
+   {
+    "run": "runs/main/qlearning_B_s7",
+    "seed": 7,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5641025641025641,
+     "short_share": 0.2264957264957265,
+     "interactions_long": 6600,
+     "interactions_short": 1164,
+     "long_episodes_timeout_share": 1.0
+    },
+    "10k_30k": {
+     "long_share": 0.433392539964476,
+     "short_share": 0.458259325044405,
+     "interactions_long": 12168,
+     "interactions_short": 5393,
+     "long_episodes_timeout_share": 0.9877049180327869
+    },
+    "updates_row1_long": 10248,
+    "updates_corridor_short": 65097,
+    "dQ_start_UP": -0.3557069496138615,
+    "dQ_start_RIGHT": -0.29205686927451185,
+    "start_Q_RIGHT_minus_UP": 0.04650205376986165
+   },
+   {
+    "run": "runs/main/qlearning_B_s8",
+    "seed": 8,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5714285714285714,
+     "short_share": 0.2815126050420168,
+     "interactions_long": 6768,
+     "interactions_short": 1666,
+     "long_episodes_timeout_share": 0.9705882352941176
+    },
+    "10k_30k": {
+     "long_share": 0.9705014749262537,
+     "short_share": 0.022123893805309734,
+     "interactions_long": 19543,
+     "interactions_short": 270,
+     "long_episodes_timeout_share": 0.09270516717325228
+    },
+    "updates_row1_long": 73275,
+    "updates_corridor_short": 4258,
+    "dQ_start_UP": -0.23640133526436594,
+    "dQ_start_RIGHT": -0.5985935050972484,
+    "start_Q_RIGHT_minus_UP": -0.37934019640237054
+   },
+   {
+    "run": "runs/main/qlearning_B_s9",
+    "seed": 9,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5914893617021276,
+     "short_share": 0.26382978723404255,
+     "interactions_long": 6944,
+     "interactions_short": 1540,
+     "long_episodes_timeout_share": 0.9928057553956835
+    },
+    "10k_30k": {
+     "long_share": 0.7625649913344887,
+     "short_share": 0.16291161178509533,
+     "interactions_long": 15722,
+     "interactions_short": 2392,
+     "long_episodes_timeout_share": 0.4022727272727273
+    },
+    "updates_row1_long": 67088,
+    "updates_corridor_short": 8445,
+    "dQ_start_UP": -0.30249775667375545,
+    "dQ_start_RIGHT": -0.5885616828860033,
+    "start_Q_RIGHT_minus_UP": -0.3032119527817359
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s10_q-tuned",
+    "seed": 10,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5726141078838174,
+     "short_share": 0.2987551867219917,
+     "interactions_long": 6893,
+     "interactions_short": 1785,
+     "long_episodes_timeout_share": 0.9855072463768116
+    },
+    "10k_30k": {
+     "long_share": 0.06805708013172337,
+     "short_share": 0.8880351262349067,
+     "interactions_long": 3098,
+     "interactions_short": 15440,
+     "long_episodes_timeout_share": 0.9838709677419355
+    },
+    "updates_row1_long": 5133,
+    "updates_corridor_short": 65974,
+    "dQ_start_UP": -0.3693274717965258,
+    "dQ_start_RIGHT": -0.2753311439520649,
+    "start_Q_RIGHT_minus_UP": 0.07684830127497289
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s11_q-tuned",
+    "seed": 11,
+    "heldout_long": 0.055,
+    "first_10k": {
+     "long_share": 0.5201612903225806,
+     "short_share": 0.3346774193548387,
+     "interactions_long": 6360,
+     "interactions_short": 2142,
+     "long_episodes_timeout_share": 0.9147286821705426
+    },
+    "10k_30k": {
+     "long_share": 0.15200868621064062,
+     "short_share": 0.8175895765472313,
+     "interactions_long": 4613,
+     "interactions_short": 14547,
+     "long_episodes_timeout_share": 0.10714285714285714
+    },
+    "updates_row1_long": 13269,
+    "updates_corridor_short": 64934,
+    "dQ_start_UP": -0.5197889432756158,
+    "dQ_start_RIGHT": -0.3676281193046708,
+    "start_Q_RIGHT_minus_UP": 0.13501279740145683
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s12_q-tuned",
+    "seed": 12,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5397489539748954,
+     "short_share": 0.28451882845188287,
+     "interactions_long": 6437,
+     "interactions_short": 1652,
+     "long_episodes_timeout_share": 0.9922480620155039
+    },
+    "10k_30k": {
+     "long_share": 0.06594488188976377,
+     "short_share": 0.8818897637795275,
+     "interactions_long": 3334,
+     "interactions_short": 14984,
+     "long_episodes_timeout_share": 0.9701492537313433
+    },
+    "updates_row1_long": 6098,
+    "updates_corridor_short": 65125,
+    "dQ_start_UP": -0.33455240898487504,
+    "dQ_start_RIGHT": -0.3001475453727689,
+    "start_Q_RIGHT_minus_UP": 0.017256837042617962
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s13_q-tuned",
+    "seed": 13,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5958333333333333,
+     "short_share": 0.2916666666666667,
+     "interactions_long": 7109,
+     "interactions_short": 1724,
+     "long_episodes_timeout_share": 0.9790209790209791
+    },
+    "10k_30k": {
+     "long_share": 0.986644407345576,
+     "short_share": 0.011686143572621035,
+     "interactions_long": 19770,
+     "interactions_short": 165,
+     "long_episodes_timeout_share": 0.1353637901861252
+    },
+    "updates_row1_long": 70651,
+    "updates_corridor_short": 3901,
+    "dQ_start_UP": -0.37911133838016126,
+    "dQ_start_RIGHT": -0.6034861737522046,
+    "start_Q_RIGHT_minus_UP": -0.2415228619415315
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s14_q-tuned",
+    "seed": 14,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5659574468085107,
+     "short_share": 0.2936170212765957,
+     "interactions_long": 6628,
+     "interactions_short": 1827,
+     "long_episodes_timeout_share": 0.9849624060150376
+    },
+    "10k_30k": {
+     "long_share": 0.07551487414187644,
+     "short_share": 0.8913043478260869,
+     "interactions_long": 3244,
+     "interactions_short": 15568,
+     "long_episodes_timeout_share": 0.9242424242424242
+    },
+    "updates_row1_long": 5146,
+    "updates_corridor_short": 76441,
+    "dQ_start_UP": -0.455434817164276,
+    "dQ_start_RIGHT": -0.3316497718907998,
+    "start_Q_RIGHT_minus_UP": 0.10663701870398816
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s15_q-tuned",
+    "seed": 15,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5477178423236515,
+     "short_share": 0.3029045643153527,
+     "interactions_long": 6585,
+     "interactions_short": 1793,
+     "long_episodes_timeout_share": 0.9848484848484849
+    },
+    "10k_30k": {
+     "long_share": 0.06621773288439955,
+     "short_share": 0.9079685746352413,
+     "interactions_long": 2945,
+     "interactions_short": 16260,
+     "long_episodes_timeout_share": 0.9830508474576272
+    },
+    "updates_row1_long": 4807,
+    "updates_corridor_short": 68050,
+    "dQ_start_UP": -0.3733147478510621,
+    "dQ_start_RIGHT": -0.2901042838475447,
+    "start_Q_RIGHT_minus_UP": 0.06606243743402937
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s16_q-tuned",
+    "seed": 16,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5809128630705395,
+     "short_share": 0.2946058091286307,
+     "interactions_long": 6963,
+     "interactions_short": 1779,
+     "long_episodes_timeout_share": 0.9785714285714285
+    },
+    "10k_30k": {
+     "long_share": 0.2057142857142857,
+     "short_share": 0.7114285714285714,
+     "interactions_long": 7100,
+     "interactions_short": 10307,
+     "long_episodes_timeout_share": 0.9375
+    },
+    "updates_row1_long": 6869,
+    "updates_corridor_short": 68841,
+    "dQ_start_UP": -0.44765304036273246,
+    "dQ_start_RIGHT": -0.35856081689980457,
+    "start_Q_RIGHT_minus_UP": 0.07194419689343981
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s17_q-tuned",
+    "seed": 17,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.6134453781512605,
+     "short_share": 0.2857142857142857,
+     "interactions_long": 7255,
+     "interactions_short": 1701,
+     "long_episodes_timeout_share": 0.9794520547945206
+    },
+    "10k_30k": {
+     "long_share": 0.8756567425569177,
+     "short_share": 0.08756567425569177,
+     "interactions_long": 17898,
+     "interactions_short": 1221,
+     "long_episodes_timeout_share": 0.284
+    },
+    "updates_row1_long": 63885,
+    "updates_corridor_short": 6970,
+    "dQ_start_UP": -0.38341325442332086,
+    "dQ_start_RIGHT": -0.49795136384189936,
+    "start_Q_RIGHT_minus_UP": -0.13168613598806658
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s18_q-tuned",
+    "seed": 18,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.5635593220338984,
+     "short_share": 0.2796610169491525,
+     "interactions_long": 6635,
+     "interactions_short": 1722,
+     "long_episodes_timeout_share": 0.9924812030075187
+    },
+    "10k_30k": {
+     "long_share": 0.03964321110009911,
+     "short_share": 0.9345887016848364,
+     "interactions_long": 1995,
+     "interactions_short": 16928,
+     "long_episodes_timeout_share": 0.975
+    },
+    "updates_row1_long": 4670,
+    "updates_corridor_short": 75423,
+    "dQ_start_UP": -0.462718153058063,
+    "dQ_start_RIGHT": -0.31881208972071684,
+    "start_Q_RIGHT_minus_UP": 0.12675803676785818
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s19_q-tuned",
+    "seed": 19,
+    "heldout_long": 0.0,
+    "first_10k": {
+     "long_share": 0.1710843373493976,
+     "short_share": 0.7710843373493976,
+     "interactions_long": 3550,
+     "interactions_short": 5460,
+     "long_episodes_timeout_share": 1.0
+    },
+    "10k_30k": {
+     "long_share": 0.0,
+     "short_share": 0.9873497786211258,
+     "interactions_long": 0,
+     "interactions_short": 19581,
+     "long_episodes_timeout_share": null
+    },
+    "updates_row1_long": 2059,
+    "updates_corridor_short": 81596,
+    "dQ_start_UP": -0.384613043996556,
+    "dQ_start_RIGHT": -0.1759048317730367,
+    "start_Q_RIGHT_minus_UP": 0.19156018565403124
+   }
+  ],
+  "mean": {
+   "heldout_long": 0.25275,
+   "first_10k_long_share": 0.522295396173822,
+   "first_10k_short_share": 0.3459417252702489,
+   "first_10k_interactions_long": 6400.25,
+   "first_10k_interactions_short": 2145.65,
+   "first_10k_long_episodes_timeout_share": 0.9816743690740847,
+   "10k_30k_long_share": 0.3165728766756445,
+   "updates_row1_long": 21969.1,
+   "updates_corridor_short": 55149.8,
+   "dQ_start_UP": -0.4108452668296498,
+   "dQ_start_RIGHT": -0.35264717055586314,
+   "start_Q_RIGHT_minus_UP": 0.04105006970429857
+  },
+  "range": {
+   "dQ_start_UP": [
+    -0.6282483202211178,
+    -0.23640133526436594
+   ],
+   "dQ_start_RIGHT": [
+    -0.6034861737522046,
+    -0.10115109423111701
+   ],
+   "start_Q_RIGHT_minus_UP": [
+    -0.37934019640237054,
+    0.3531790082411766
+   ]
+  }
+ },
+ "optimistic_Q0_1": {
+  "n_agents": 15,
+  "per_agent": [
+   {
+    "run": "runs/coverage/qlearning_B_s0_q0opt",
+    "seed": 0,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5518672199170125,
+     "short_share": 0.2946058091286307,
+     "interactions_long": 6554,
+     "interactions_short": 1852,
+     "long_episodes_timeout_share": 0.9398496240601504
+    },
+    "10k_30k": {
+     "long_share": 0.7765237020316027,
+     "short_share": 0.14221218961625282,
+     "interactions_long": 16394,
+     "interactions_short": 1950,
+     "long_episodes_timeout_share": 0.7819767441860465
+    },
+    "updates_row1_long": 60624,
+    "updates_corridor_short": 15319,
+    "dQ_start_UP": -0.0013308719963709137,
+    "dQ_start_RIGHT": 0.011271169002481235,
+    "start_Q_RIGHT_minus_UP": -0.004545985570635902
+   },
+   {
+    "run": "runs/coverage/qlearning_B_s1_q0opt",
+    "seed": 1,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5311203319502075,
+     "short_share": 0.3278008298755187,
+     "interactions_long": 6317,
+     "interactions_short": 2094,
+     "long_episodes_timeout_share": 0.953125
+    },
+    "10k_30k": {
+     "long_share": 0.7941176470588235,
+     "short_share": 0.12669683257918551,
+     "interactions_long": 16509,
+     "interactions_short": 1788,
+     "long_episodes_timeout_share": 0.7435897435897436
+    },
+    "updates_row1_long": 60348,
+    "updates_corridor_short": 15824,
+    "dQ_start_UP": 0.0005847308181468891,
+    "dQ_start_RIGHT": 0.012135667429226504,
+    "start_Q_RIGHT_minus_UP": -0.0055970899584084355
+   },
+   {
+    "run": "runs/coverage/qlearning_B_s2_q0opt",
+    "seed": 2,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5683760683760684,
+     "short_share": 0.3247863247863248,
+     "interactions_long": 6636,
+     "interactions_short": 2234,
+     "long_episodes_timeout_share": 0.9849624060150376
+    },
+    "10k_30k": {
+     "long_share": 0.748314606741573,
+     "short_share": 0.15056179775280898,
+     "interactions_long": 15845,
+     "interactions_short": 2035,
+     "long_episodes_timeout_share": 0.7657657657657657
+    },
+    "updates_row1_long": 59911,
+    "updates_corridor_short": 16290,
+    "dQ_start_UP": -0.0003337693788461604,
+    "dQ_start_RIGHT": 0.011812272006914898,
+    "start_Q_RIGHT_minus_UP": -0.005001985183726992
+   },
+   {
+    "run": "runs/coverage/qlearning_B_s3_q0opt",
+    "seed": 3,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5991189427312775,
+     "short_share": 0.30837004405286345,
+     "interactions_long": 6784,
+     "interactions_short": 2252,
+     "long_episodes_timeout_share": 0.9779411764705882
+    },
+    "10k_30k": {
+     "long_share": 0.759009009009009,
+     "short_share": 0.14414414414414414,
+     "interactions_long": 15988,
+     "interactions_short": 1939,
+     "long_episodes_timeout_share": 0.7596439169139466
+    },
+    "updates_row1_long": 60363,
+    "updates_corridor_short": 15825,
+    "dQ_start_UP": 0.0013745345421700694,
+    "dQ_start_RIGHT": 0.010025023491599616,
+    "start_Q_RIGHT_minus_UP": -0.008497537620058504
+   },
+   {
+    "run": "runs/coverage/qlearning_B_s4_q0opt",
+    "seed": 4,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5844155844155844,
+     "short_share": 0.2943722943722944,
+     "interactions_long": 6735,
+     "interactions_short": 2030,
+     "long_episodes_timeout_share": 0.9851851851851852
+    },
+    "10k_30k": {
+     "long_share": 0.7318181818181818,
+     "short_share": 0.17045454545454544,
+     "interactions_long": 15355,
+     "interactions_short": 2563,
+     "long_episodes_timeout_share": 0.7732919254658385
+    },
+    "updates_row1_long": 59482,
+    "updates_corridor_short": 16695,
+    "dQ_start_UP": 0.0005166412908945706,
+    "dQ_start_RIGHT": 0.012246756323173458,
+    "start_Q_RIGHT_minus_UP": -0.0054179115372091635
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s10_q-q0opt",
+    "seed": 10,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5583333333333333,
+     "short_share": 0.30833333333333335,
+     "interactions_long": 6642,
+     "interactions_short": 2008,
+     "long_episodes_timeout_share": 0.9477611940298507
+    },
+    "10k_30k": {
+     "long_share": 0.8101851851851852,
+     "short_share": 0.11574074074074074,
+     "interactions_long": 16932,
+     "interactions_short": 1548,
+     "long_episodes_timeout_share": 0.8171428571428572
+    },
+    "updates_row1_long": 60161,
+    "updates_corridor_short": 16207,
+    "dQ_start_UP": 0.000481425772700772,
+    "dQ_start_RIGHT": 0.012324727593862078,
+    "start_Q_RIGHT_minus_UP": -0.0053047247483267446
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s11_q-q0opt",
+    "seed": 11,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5311203319502075,
+     "short_share": 0.35269709543568467,
+     "interactions_long": 6320,
+     "interactions_short": 2358,
+     "long_episodes_timeout_share": 0.953125
+    },
+    "10k_30k": {
+     "long_share": 0.7438752783964365,
+     "short_share": 0.18485523385300667,
+     "interactions_long": 15995,
+     "interactions_short": 2545,
+     "long_episodes_timeout_share": 0.7904191616766467
+    },
+    "updates_row1_long": 59324,
+    "updates_corridor_short": 17146,
+    "dQ_start_UP": -9.809618661510422e-06,
+    "dQ_start_RIGHT": 0.011187129918177802,
+    "start_Q_RIGHT_minus_UP": -0.005951087032648739
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s12_q-q0opt",
+    "seed": 12,
+    "heldout_long": 0.995,
+    "first_10k": {
+     "long_share": 0.594017094017094,
+     "short_share": 0.3076923076923077,
+     "interactions_long": 6884,
+     "interactions_short": 2055,
+     "long_episodes_timeout_share": 0.9640287769784173
+    },
+    "10k_30k": {
+     "long_share": 0.7030567685589519,
+     "short_share": 0.20305676855895197,
+     "interactions_long": 15267,
+     "interactions_short": 2755,
+     "long_episodes_timeout_share": 0.7515527950310559
+    },
+    "updates_row1_long": 59429,
+    "updates_corridor_short": 16890,
+    "dQ_start_UP": 0.0007043410303934905,
+    "dQ_start_RIGHT": 0.010399352628450459,
+    "start_Q_RIGHT_minus_UP": -0.007453014971431082
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s13_q-q0opt",
+    "seed": 13,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5643153526970954,
+     "short_share": 0.36929460580912865,
+     "interactions_long": 6719,
+     "interactions_short": 2540,
+     "long_episodes_timeout_share": 0.9191176470588235
+    },
+    "10k_30k": {
+     "long_share": 0.7240618101545254,
+     "short_share": 0.18322295805739514,
+     "interactions_long": 15641,
+     "interactions_short": 2384,
+     "long_episodes_timeout_share": 0.7957317073170732
+    },
+    "updates_row1_long": 59550,
+    "updates_corridor_short": 16743,
+    "dQ_start_UP": 0.00037368363515591363,
+    "dQ_start_RIGHT": 0.010913065249006176,
+    "start_Q_RIGHT_minus_UP": -0.006608644955637788
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s14_q-q0opt",
+    "seed": 14,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5774058577405857,
+     "short_share": 0.3263598326359833,
+     "interactions_long": 6844,
+     "interactions_short": 2046,
+     "long_episodes_timeout_share": 0.9782608695652174
+    },
+    "10k_30k": {
+     "long_share": 0.7596371882086168,
+     "short_share": 0.1564625850340136,
+     "interactions_long": 16008,
+     "interactions_short": 2307,
+     "long_episodes_timeout_share": 0.7970149253731343
+    },
+    "updates_row1_long": 60058,
+    "updates_corridor_short": 16225,
+    "dQ_start_UP": 0.0007126018393715239,
+    "dQ_start_RIGHT": 0.012315645329211783,
+    "start_Q_RIGHT_minus_UP": -0.005544983079647792
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s15_q-q0opt",
+    "seed": 15,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5560165975103735,
+     "short_share": 0.3236514522821577,
+     "interactions_long": 6679,
+     "interactions_short": 2097,
+     "long_episodes_timeout_share": 0.9776119402985075
+    },
+    "10k_30k": {
+     "long_share": 0.7528089887640449,
+     "short_share": 0.16404494382022472,
+     "interactions_long": 15948,
+     "interactions_short": 2299,
+     "long_episodes_timeout_share": 0.8029850746268656
+    },
+    "updates_row1_long": 59816,
+    "updates_corridor_short": 16436,
+    "dQ_start_UP": -0.002873374437548676,
+    "dQ_start_RIGHT": 0.009637659792508746,
+    "start_Q_RIGHT_minus_UP": -0.004636992339430629
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s16_q-q0opt",
+    "seed": 16,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5578512396694215,
+     "short_share": 0.36363636363636365,
+     "interactions_long": 6695,
+     "interactions_short": 2473,
+     "long_episodes_timeout_share": 0.9555555555555556
+    },
+    "10k_30k": {
+     "long_share": 0.7460674157303371,
+     "short_share": 0.16404494382022472,
+     "interactions_long": 15958,
+     "interactions_short": 2198,
+     "long_episodes_timeout_share": 0.8042168674698795
+    },
+    "updates_row1_long": 60032,
+    "updates_corridor_short": 16172,
+    "dQ_start_UP": 0.0001047967648978021,
+    "dQ_start_RIGHT": 0.011816849468978902,
+    "start_Q_RIGHT_minus_UP": -0.005435973865406951
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s17_q-q0opt",
+    "seed": 17,
+    "heldout_long": 0.99,
+    "first_10k": {
+     "long_share": 0.5601659751037344,
+     "short_share": 0.3070539419087137,
+     "interactions_long": 6697,
+     "interactions_short": 1825,
+     "long_episodes_timeout_share": 0.9333333333333333
+    },
+    "10k_30k": {
+     "long_share": 0.7816091954022989,
+     "short_share": 0.12873563218390804,
+     "interactions_long": 16324,
+     "interactions_short": 1859,
+     "long_episodes_timeout_share": 0.7970588235294118
+    },
+    "updates_row1_long": 60082,
+    "updates_corridor_short": 16175,
+    "dQ_start_UP": -0.00038781755900391124,
+    "dQ_start_RIGHT": 0.011618807427491773,
+    "start_Q_RIGHT_minus_UP": -0.0051414015829923665
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s18_q-q0opt",
+    "seed": 18,
+    "heldout_long": 1.0,
+    "first_10k": {
+     "long_share": 0.5224489795918368,
+     "short_share": 0.3795918367346939,
+     "interactions_long": 6390,
+     "interactions_short": 2520,
+     "long_episodes_timeout_share": 0.9765625
+    },
+    "10k_30k": {
+     "long_share": 0.7539863325740319,
+     "short_share": 0.1662870159453303,
+     "interactions_long": 15913,
+     "interactions_short": 2394,
+     "long_episodes_timeout_share": 0.8126888217522659
+    },
+    "updates_row1_long": 60030,
+    "updates_corridor_short": 16313,
+    "dQ_start_UP": 0.0013394558458386108,
+    "dQ_start_RIGHT": 0.012773649855427532,
+    "start_Q_RIGHT_minus_UP": -0.005713832559899129
+   },
+   {
+    "run": "runs/confirm/qlearning_B_s19_q-q0opt",
+    "seed": 19,
+    "heldout_long": 0.99,
+    "first_10k": {
+     "long_share": 0.5611814345991561,
+     "short_share": 0.2911392405063291,
+     "interactions_long": 6620,
+     "interactions_short": 1733,
+     "long_episodes_timeout_share": 0.9624060150375939
+    },
+    "10k_30k": {
+     "long_share": 0.742152466367713,
+     "short_share": 0.1681614349775785,
+     "interactions_long": 15843,
+     "interactions_short": 2241,
+     "long_episodes_timeout_share": 0.7885196374622356
+    },
+    "updates_row1_long": 59651,
+    "updates_corridor_short": 16673,
+    "dQ_start_UP": -0.0012701752437063174,
+    "dQ_start_RIGHT": 0.011449869945019425,
+    "start_Q_RIGHT_minus_UP": -0.004427981380762308
+   }
+  ],
+  "mean": {
+   "heldout_long": 0.9983333333333334,
+   "first_10k_long_share": 0.5611836229068659,
+   "first_10k_short_share": 0.32529235414602187,
+   "first_10k_interactions_long": 6634.4,
+   "first_10k_interactions_short": 2141.133333333333,
+   "first_10k_long_episodes_timeout_share": 0.960588414905884,
+   "10k_30k_long_share": 0.755148251733422,
+   "updates_row1_long": 59924.066666666666,
+   "updates_corridor_short": 16328.866666666667,
+   "dQ_start_UP": -9.071129711898015e-07,
+   "dQ_start_RIGHT": 0.011461843030768692,
+   "start_Q_RIGHT_minus_UP": -0.005685276425748168
+  },
+  "range": {
+   "dQ_start_UP": [
+    -0.002873374437548676,
+    0.0013745345421700694
+   ],
+   "dQ_start_RIGHT": [
+    0.009637659792508746,
+    0.012773649855427532
+   ],
+   "start_Q_RIGHT_minus_UP": [
+    -0.008497537620058504,
+    -0.004427981380762308
+   ]
+  }
+ },
+ "slow_decay_m01_route_ends": {
+  "per_seed": [
+   {
+    "seed": 0,
+    "updates_1_1": 3567,
+    "updates_1_9_long_far_end": 30,
+    "updates_3_8": 2231
+   },
+   {
+    "seed": 1,
+    "updates_1_1": 3463,
+    "updates_1_9_long_far_end": 22,
+    "updates_3_8": 2403
+   },
+   {
+    "seed": 2,
+    "updates_1_1": 3564,
+    "updates_1_9_long_far_end": 28,
+    "updates_3_8": 2819
+   },
+   {
+    "seed": 3,
+    "updates_1_1": 3035,
+    "updates_1_9_long_far_end": 21,
+    "updates_3_8": 2691
+   },
+   {
+    "seed": 4,
+    "updates_1_1": 3273,
+    "updates_1_9_long_far_end": 24,
+    "updates_3_8": 2310
+   }
+  ],
+  "mean": {
+   "updates_1_1": 3380.4,
+   "updates_1_9_long_far_end": 25.0,
+   "updates_3_8": 2490.8
+  }
+ },
+ "_note": "Post hoc check proposed in the Part 5 review; no decision rule was fixed in advance. The \u03b5-decay window is the first 10k interactions for both groups (asserted from each run's config). heldout_long uses test episodes 10000-10199 (runs/main, runs/coverage) or 40000-40199 (runs/confirm)."
+}

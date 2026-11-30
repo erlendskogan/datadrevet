@@ -1,0 +1,61 @@
+{
+ "versions": {
+  "python": "3.13.7",
+  "numpy": "2.4.3",
+  "torch": "2.10.0+cu128",
+  "platform": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+  "processor": "x86_64",
+  "cpu_count": 12,
+  "cpu_model": "AMD Ryzen 5 7535U with Radeon Graphics"
+ },
+ "note": "single process, torch.set_num_threads(1), no learning-curve evaluation; train_wall_s excludes the final evaluation",
+ "qlearning": {
+  "runs": [
+   {
+    "seed": 0,
+    "train_wall_s": 3.3330307500000345,
+    "cpu_s_total": 3.332396602,
+    "final_eval_wall_s_200eps": 0.09737085000961088
+   },
+   {
+    "seed": 1,
+    "train_wall_s": 3.194371952995425,
+    "cpu_s_total": 3.1928523440000003,
+    "final_eval_wall_s_200eps": 0.09516944400093053
+   },
+   {
+    "seed": 2,
+    "train_wall_s": 3.0462337019998813,
+    "cpu_s_total": 3.045742957,
+    "final_eval_wall_s_200eps": 0.10516013800224755
+   }
+  ],
+  "mean_train_wall_s": 3.191212134998447,
+  "us_per_interaction": 31.912121349984467
+ },
+ "ppo": {
+  "runs": [
+   {
+    "seed": 0,
+    "train_wall_s": 30.190775274008047,
+    "cpu_s_total": 30.172958497000003,
+    "final_eval_wall_s_200eps": 2.1423842109943507
+   },
+   {
+    "seed": 1,
+    "train_wall_s": 29.827860645993496,
+    "cpu_s_total": 29.823198575000006,
+    "final_eval_wall_s_200eps": 0.6693913469935069
+   },
+   {
+    "seed": 2,
+    "train_wall_s": 31.016456356999697,
+    "cpu_s_total": 31.002634887,
+    "final_eval_wall_s_200eps": 0.6527817010064609
+   }
+  ],
+  "mean_train_wall_s": 30.345030759000412,
+  "us_per_interaction": 303.4503075900041
+ },
+ "ratio_ppo_over_q": 9.508935625495539
+}

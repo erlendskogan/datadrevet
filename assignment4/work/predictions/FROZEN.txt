@@ -1,0 +1,14 @@
+Prediction sheet frozen 2026-11-11T09:48:42+01:00 before any agent training/tuning (runs/ empty).
+455383bcd1c046fecd62679c88b8819c1552cebc96a7635e6aca2cd7ec4bb8e2  prediction_sheet.pdf
+cf19e583f96875ebdedfec6be02eda4e8c0cc8583917cd56068ae8b75e8cc5fd  prediction_sheet.tex
+f5a3f81ac941a6b2e5311eeade726b3eec83e684f5f9e7aa1f9cb1948fc242cf  ../figures/maps.pdf
+4797ee893d35e89383c91a61144aa9829d61bf5bdc2c18dd579a160af3e5c8f6  ../figures/pred_states.pdf
+8891af4bc3464ced7f4e0c0727227d2c5c25804695825ed0a82f0e78b53ab687  ../code/mazeenv.py
+
+Addendum 2026-11-12: the AI-assistance paragraph was corrected to describe the group's process accurately
+(group draft first, Claude formalised it and proposed the numeric thresholds, group agreed). The header sentence
+now notes this exception. No prediction, threshold, test, figure or code changed; the full source diff is in
+tex_diff_2026-11-12.txt. The original files are kept unchanged as prediction_sheet_ORIGINAL.{tex,pdf} and match
+the hashes above.
+dba453a77568e37db82dec28d452dcdb34c64523198f492729a4986fb5b63c89  prediction_sheet.pdf (corrected)
+bbd690fbfecf6d3dc4bfab77b48d9b63a717768f796f7e826b2af2cb032474ac  prediction_sheet.tex (corrected)

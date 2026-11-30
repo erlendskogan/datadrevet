@@ -1,0 +1,59 @@
+{
+ "mechanics": {
+  "swap_collision": true,
+  "slip_rate_check": 0.20065
+ },
+ "settings": {
+  "A/train": {
+   "optimal_success": 1.0,
+   "optimal_routes_by_phase": [
+    "short",
+    "short",
+    "short",
+    "short"
+   ],
+   "short_only_success": 1.0,
+   "long_only_success": 1.0
+  },
+  "B/train": {
+   "optimal_success": 0.9999845454553972,
+   "optimal_routes_by_phase": [
+    "long",
+    "long",
+    "long",
+    "long"
+   ],
+   "short_only_success": 0.8666279842316151,
+   "long_only_success": 1.0
+  },
+  "B/unseen_flip": {
+   "optimal_success": 0.9999845454553972,
+   "optimal_routes_by_phase": [
+    "long",
+    "long",
+    "long",
+    "long"
+   ]
+  },
+  "B/unseen_rot": {
+   "optimal_success": 0.999984545455488,
+   "optimal_routes_by_phase": [
+    "long",
+    "long",
+    "long",
+    "long"
+   ]
+  },
+  "C/train": {
+   "optimal_success": 0.8493198038724634,
+   "optimal_routes_by_phase": [
+    "short",
+    "short",
+    "short",
+    "short"
+   ],
+   "short_only_success": 0.8398703859333321,
+   "long_only_success": 0.999999999999998
+  }
+ }
+}

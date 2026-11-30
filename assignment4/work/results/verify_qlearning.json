@@ -1,0 +1,44 @@
+{
+ "A/900": {
+  "n_visited_states": 74,
+  "n_states": 80,
+  "max_abs_err": 0.008220068128207414,
+  "mean_abs_err": 0.002669170393514958,
+  "greedy_within_0.01_of_optimal": 1.0
+ },
+ "A/901": {
+  "n_visited_states": 74,
+  "n_states": 80,
+  "max_abs_err": 0.0041307466969464635,
+  "mean_abs_err": 0.001513211723486111,
+  "greedy_within_0.01_of_optimal": 1.0
+ },
+ "A/902": {
+  "n_visited_states": 74,
+  "n_states": 80,
+  "max_abs_err": 0.0030101648986979868,
+  "mean_abs_err": 0.0010906132305624236,
+  "greedy_within_0.01_of_optimal": 1.0
+ },
+ "B/900": {
+  "n_visited_states": 74,
+  "n_states": 80,
+  "max_abs_err": 0.06833036085802682,
+  "mean_abs_err": 0.014510994844830089,
+  "greedy_within_0.01_of_optimal": 0.9864864864864865
+ },
+ "B/901": {
+  "n_visited_states": 74,
+  "n_states": 80,
+  "max_abs_err": 0.1435762256061997,
+  "mean_abs_err": 0.018689953502634544,
+  "greedy_within_0.01_of_optimal": 0.972972972972973
+ },
+ "B/902": {
+  "n_visited_states": 74,
+  "n_states": 80,
+  "max_abs_err": 0.06800419805687918,
+  "mean_abs_err": 0.022575632346457174,
+  "greedy_within_0.01_of_optimal": 0.972972972972973
+ }
+}

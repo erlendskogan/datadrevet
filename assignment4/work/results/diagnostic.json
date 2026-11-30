@@ -1,0 +1,194 @@
+{
+ "q_long_mean": 0.3,
+ "doubleq_long_mean": 0.2,
+ "q_success_mean": 0.8705,
+ "doubleq_success_mean": 0.8314999999999999,
+ "doubleq_per_seed": [
+  {
+   "seed": 0,
+   "success": 1.0,
+   "long": 1.0,
+   "failure": 0.0,
+   "timeout": 0.0,
+   "source": "runs/diag/qlearning_B_s0_double.json.gz"
+  },
+  {
+   "seed": 1,
+   "success": 0.875,
+   "long": 0.0,
+   "failure": 0.12,
+   "timeout": 0.005,
+   "source": "runs/diag/qlearning_B_s1_double.json.gz"
+  },
+  {
+   "seed": 2,
+   "success": 0.76,
+   "long": 0.0,
+   "failure": 0.235,
+   "timeout": 0.005,
+   "source": "runs/diag/qlearning_B_s2_double.json.gz"
+  },
+  {
+   "seed": 3,
+   "success": 0.73,
+   "long": 0.0,
+   "failure": 0.27,
+   "timeout": 0.0,
+   "source": "runs/diag/qlearning_B_s3_double.json.gz"
+  },
+  {
+   "seed": 4,
+   "success": 0.805,
+   "long": 0.0,
+   "failure": 0.195,
+   "timeout": 0.0,
+   "source": "runs/diag/qlearning_B_s4_double.json.gz"
+  },
+  {
+   "seed": 5,
+   "success": 0.77,
+   "long": 0.0,
+   "failure": 0.23,
+   "timeout": 0.0,
+   "source": "runs/diag/qlearning_B_s5_double.json.gz"
+  },
+  {
+   "seed": 6,
+   "success": 0.815,
+   "long": 0.0,
+   "failure": 0.185,
+   "timeout": 0.0,
+   "source": "runs/diag/qlearning_B_s6_double.json.gz"
+  },
+  {
+   "seed": 7,
+   "success": 0.995,
+   "long": 1.0,
+   "failure": 0.0,
+   "timeout": 0.005,
+   "source": "runs/diag/qlearning_B_s7_double.json.gz"
+  },
+  {
+   "seed": 8,
+   "success": 0.795,
+   "long": 0.0,
+   "failure": 0.2,
+   "timeout": 0.005,
+   "source": "runs/diag/qlearning_B_s8_double.json.gz"
+  },
+  {
+   "seed": 9,
+   "success": 0.77,
+   "long": 0.0,
+   "failure": 0.23,
+   "timeout": 0.0,
+   "source": "runs/diag/qlearning_B_s9_double.json.gz"
+  }
+ ],
+ "audit": [
+  {
+   "seed": 0,
+   "heldout_long": 0.0,
+   "heldout_success": 0.73,
+   "dQ_start_UP": -0.6282483202211178,
+   "dQ_start_RIGHT": -0.2990356540464108,
+   "post_decay_train_long_share": 0.031652724395206874,
+   "updates_row1_total": 9875,
+   "updates_row3_total": 87113
+  },
+  {
+   "seed": 1,
+   "heldout_long": 0.0,
+   "heldout_success": 0.86,
+   "dQ_start_UP": -0.4701998952049819,
+   "dQ_start_RIGHT": -0.31430106056392204,
+   "post_decay_train_long_share": 0.01964552637198377,
+   "updates_row1_total": 5839,
+   "updates_row3_total": 89768
+  },
+  {
+   "seed": 2,
+   "heldout_long": 0.0,
+   "heldout_success": 0.815,
+   "dQ_start_UP": -0.3181792496947337,
+   "dQ_start_RIGHT": -0.3434033031661832,
+   "post_decay_train_long_share": 0.038128249566724434,
+   "updates_row1_total": 14449,
+   "updates_row3_total": 74455
+  },
+  {
+   "seed": 3,
+   "heldout_long": 0.0,
+   "heldout_success": 0.86,
+   "dQ_start_UP": -0.47147812904178166,
+   "dQ_start_RIGHT": -0.10115109423111701,
+   "post_decay_train_long_share": 0.0,
+   "updates_row1_total": 1696,
+   "updates_row3_total": 96562
+  },
+  {
+   "seed": 4,
+   "heldout_long": 1.0,
+   "heldout_success": 0.975,
+   "dQ_start_UP": -0.36922702511671746,
+   "dQ_start_RIGHT": -0.43120372656344685,
+   "post_decay_train_long_share": 0.9956725567976921,
+   "updates_row1_total": 64015,
+   "updates_row3_total": 20095
+  },
+  {
+   "seed": 5,
+   "heldout_long": 0.0,
+   "heldout_success": 0.805,
+   "dQ_start_UP": -0.571994936922716,
+   "dQ_start_RIGHT": -0.28263454539067706,
+   "post_decay_train_long_share": 0.03999149117209105,
+   "updates_row1_total": 7467,
+   "updates_row3_total": 87958
+  },
+  {
+   "seed": 6,
+   "heldout_long": 0.0,
+   "heldout_success": 0.85,
+   "dQ_start_UP": -0.3830445195457777,
+   "dQ_start_RIGHT": -0.28242582954223255,
+   "post_decay_train_long_share": 0.0005885815185403178,
+   "updates_row1_total": 2843,
+   "updates_row3_total": 93515
+  },
+  {
+   "seed": 7,
+   "heldout_long": 0.0,
+   "heldout_success": 0.83,
+   "dQ_start_UP": -0.3557069496138615,
+   "dQ_start_RIGHT": -0.29205686927451185,
+   "post_decay_train_long_share": 0.051487655623549275,
+   "updates_row1_total": 10248,
+   "updates_row3_total": 80544
+  },
+  {
+   "seed": 8,
+   "heldout_long": 1.0,
+   "heldout_success": 0.98,
+   "dQ_start_UP": -0.23640133526436594,
+   "dQ_start_RIGHT": -0.5985935050972484,
+   "post_decay_train_long_share": 0.9937772246421904,
+   "updates_row1_total": 73275,
+   "updates_row3_total": 12462
+  },
+  {
+   "seed": 9,
+   "heldout_long": 1.0,
+   "heldout_success": 1.0,
+   "dQ_start_UP": -0.30249775667375545,
+   "dQ_start_RIGHT": -0.5885616828860033,
+   "post_decay_train_long_share": 0.9582080577269994,
+   "updates_row1_total": 67088,
+   "updates_row3_total": 20189
+  }
+ ],
+ "mean_dQ_start_RIGHT_all": -0.35333672707617525,
+ "mean_dQ_start_UP_short_seeds": -0.4569788571778529,
+ "mean_post_decay_long_short_seeds": 0.02592774694972796,
+ "verdict": "H2 supported"
+}

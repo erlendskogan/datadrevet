@@ -1,0 +1,6054 @@
+{
+ "rule": "Part 4: select ten held-out episodes by a fixed rule and annotate three decisions in each.\n\nPool: all Setting B held-out (greedy/argmax) episodes of the 20 main agents (10 Q-learning, 10 PPO; 4,000 episodes).\nFor every agent we compute, exactly from the known environment model, the outcome probabilities of its own frozen\npolicy from every (cell, ghost phase, steps left). This gives each episode a prior success probability at its start\n(p0) and each decision a per-action success / capture probability (\"take a now, then behave as the agent does\").\n\nSelection rule (fixed in this file, seeded):\n  typical success  : success, agent's modal route, length within the inter-quartile range of successes of that\n                     algorithm, and p0 >= the median p0 of successes; 3 episodes, distinct agents, both algorithms.\n  typical failure  : capture, length within the IQR of captures of that algorithm, p0 <= the median p0 of captures;\n                     3 episodes, distinct agents, both algorithms.\n  surprising success: per algorithm, the success (agent not used yet) with the lowest p_min, the smallest success probability\n                     of the agent's own policy at any state the episode visited (it recovered from the worst spot).\n  surprising failure: per algorithm, the capture (agent not used yet) whose own policy had the highest success\n                     probability from that start (p0). (Revised after review: the earlier key, the one-step capture\n                     probability of the final step, is 0.05 for every capture and therefore cannot rank them.)\nHistory: a first version defined \"surprising\" as the lowest (success) or highest (capture) start probability p0;\nit selected a success with p0 = 0.73, which is not surprising, so before writing the report the rule was changed to\np_min / p_catch_last as above, and one episode of each algorithm per category was required.\nDecisions: the 3 steps with the largest spread between the best and worst action's success probability\n(\"stakes\"); the step that decided the outcome is always included.\n\nOutput: results/part4_episodes.json, results/part4_outcome_distribution.json, figures/episodes.pdf\n",
+ "selected": [
+  {
+   "algo": "qlearning",
+   "seed": 7,
+   "ep_seed": 10152,
+   "outcome": "success",
+   "length": 14,
+   "route": "short",
+   "modal_route": "short",
+   "start_phase": 0,
+   "p0_success": 0.8318945298775647,
+   "p0_fail": 0.16775840722356278,
+   "p_min": 0.6875471855207987,
+   "p_catch_last": 0,
+   "p_last": 0.9994994291683162,
+   "steps": [
+    [
+     3,
+     1,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.36438,
+     0.34956,
+     0.7026,
+     0.3812,
+     0.3572
+    ],
+    [
+     3,
+     2,
+     1,
+     1,
+     2,
+     1,
+     0.0,
+     0.44396,
+     0.71107,
+     0.36968,
+     0.26264,
+     0.37383
+    ],
+    [
+     3,
+     3,
+     2,
+     3,
+     3,
+     0,
+     0.0,
+     0.39861,
+     0.39223,
+     0.335,
+     0.68478,
+     0.43145
+    ],
+    [
+     3,
+     3,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.51126,
+     0.5574,
+     0.72183,
+     0.44235,
+     0.47297
+    ],
+    [
+     3,
+     4,
+     0,
+     1,
+     1,
+     0,
+     0.0,
+     0.63599,
+     0.75442,
+     0.03937,
+     0.6263,
+     0.55313
+    ],
+    [
+     3,
+     4,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.67636,
+     0.66496,
+     0.74969,
+     0.66178,
+     0.65913
+    ],
+    [
+     3,
+     5,
+     2,
+     2,
+     0,
+     1,
+     0.0,
+     0.56037,
+     0.45209,
+     0.77581,
+     0.03483,
+     0.61023
+    ],
+    [
+     3,
+     5,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.04246,
+     0.0,
+     0.17147,
+     0.0434,
+     0.5879
+    ],
+    [
+     3,
+     4,
+     0,
+     1,
+     1,
+     0,
+     0.0,
+     0.63599,
+     0.75442,
+     0.03937,
+     0.6263,
+     0.55313
+    ],
+    [
+     3,
+     4,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.67636,
+     0.66496,
+     0.74969,
+     0.66178,
+     0.65913
+    ],
+    [
+     3,
+     5,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.56037,
+     0.45209,
+     0.77581,
+     0.03483,
+     0.61023
+    ],
+    [
+     3,
+     6,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.71185,
+     0.59616,
+     0.90269,
+     0.69328,
+     0.1403
+    ],
+    [
+     3,
+     7,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.80772,
+     0.70026,
+     0.97747,
+     0.79404,
+     0.752
+    ],
+    [
+     3,
+     8,
+     1,
+     2,
+     2,
+     0,
+     1.0,
+     0.78431,
+     0.82311,
+     0.99382,
+     0.7602,
+     0.73264
+    ]
+   ],
+   "kind": "typical success",
+   "p0_optimal": 0.9999836462264818,
+   "decisions": [
+    {
+     "step": 6,
+     "pos": [
+      3,
+      5
+     ],
+     "phase": 2,
+     "ghost": [
+      5,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP"
+     ],
+     "scores": {
+      "NOOP": 0.56,
+      "UP": 0.452,
+      "RIGHT": 0.776,
+      "DOWN": 0.035,
+      "LEFT": 0.61
+     },
+     "score_kind": "Q-values",
+     "chosen": "RIGHT",
+     "executed": "NOOP",
+     "slipped": true,
+     "next_pos": [
+      3,
+      5
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.669,
+      "UP": 0.669,
+      "RIGHT": 0.857,
+      "DOWN": 0.154,
+      "LEFT": 0.726
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.33,
+      "UP": 0.33,
+      "RIGHT": 0.143,
+      "DOWN": 0.846,
+      "LEFT": 0.274
+     },
+     "alternative": "LEFT",
+     "alt_p_success": 0.726,
+     "alt_p_capture": 0.274,
+     "chosen_p_success": 0.857,
+     "chosen_p_capture": 0.143,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.73,
+      "UP": 0.73,
+      "RIGHT": 0.839,
+      "DOWN": 0.16,
+      "LEFT": 0.739
+     },
+     "stakes": 0.703,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.67,
+      "UP": 0.67,
+      "RIGHT": 0.857,
+      "DOWN": 0.154,
+      "LEFT": 0.726
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.777,
+      "UP": 0.777,
+      "RIGHT": 0.88,
+      "DOWN": 0.174,
+      "LEFT": 0.876
+     },
+     "best_achievable_here": 0.88,
+     "judgement": "best; slipped"
+    },
+    {
+     "step": 11,
+     "pos": [
+      3,
+      6
+     ],
+     "phase": 3,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      3,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.712,
+      "UP": 0.596,
+      "RIGHT": 0.903,
+      "DOWN": 0.693,
+      "LEFT": 0.14
+     },
+     "score_kind": "Q-values",
+     "chosen": "RIGHT",
+     "executed": "RIGHT",
+     "slipped": false,
+     "next_pos": [
+      3,
+      7
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.893,
+      "UP": 0.893,
+      "RIGHT": 0.938,
+      "DOWN": 0.893,
+      "LEFT": 0.19
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.107,
+      "UP": 0.107,
+      "RIGHT": 0.062,
+      "DOWN": 0.107,
+      "LEFT": 0.81
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.893,
+     "alt_p_capture": 0.107,
+     "chosen_p_success": 0.938,
+     "chosen_p_capture": 0.062,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.868,
+      "UP": 0.868,
+      "RIGHT": 0.915,
+      "DOWN": 0.868,
+      "LEFT": 0.185
+     },
+     "stakes": 0.747,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.893,
+      "UP": 0.893,
+      "RIGHT": 0.938,
+      "DOWN": 0.893,
+      "LEFT": 0.19
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.902,
+      "UP": 0.902,
+      "RIGHT": 0.941,
+      "DOWN": 0.902,
+      "LEFT": 0.192
+     },
+     "best_achievable_here": 0.941,
+     "judgement": "best"
+    },
+    {
+     "step": 13,
+     "pos": [
+      3,
+      8
+     ],
+     "phase": 1,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      5,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.784,
+      "UP": 0.823,
+      "RIGHT": 0.994,
+      "DOWN": 0.76,
+      "LEFT": 0.733
+     },
+     "score_kind": "Q-values",
+     "chosen": "RIGHT",
+     "executed": "RIGHT",
+     "slipped": false,
+     "next_pos": [
+      3,
+      9
+     ],
+     "step_outcome": "success",
+     "p_success_by_action": {
+      "NOOP": 0.999,
+      "UP": 0.999,
+      "RIGHT": 0.999,
+      "DOWN": 0.999,
+      "LEFT": 0.993
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.001,
+      "UP": 0.001,
+      "RIGHT": 0.0,
+      "DOWN": 0.001,
+      "LEFT": 0.007
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.999,
+     "alt_p_capture": 0.001,
+     "chosen_p_success": 0.999,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.986,
+      "UP": 0.986,
+      "RIGHT": 0.997,
+      "DOWN": 0.986,
+      "LEFT": 0.974
+     },
+     "stakes": 0.007,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.999,
+      "UP": 0.999,
+      "RIGHT": 1.0,
+      "DOWN": 0.999,
+      "LEFT": 0.993
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 0.997
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "best"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "slips": 2,
+   "source": "runs/main/qlearning_B_s7_traces.json.gz [B/greedy, episode seed 10152]"
+  },
+  {
+   "algo": "ppo",
+   "seed": 7,
+   "ep_seed": 10172,
+   "outcome": "success",
+   "length": 17,
+   "route": "long",
+   "modal_route": "long",
+   "start_phase": 1,
+   "p0_success": 0.9906079831352018,
+   "p0_fail": 0.009392013321251029,
+   "p_min": 0.9906079831352018,
+   "p_catch_last": 0,
+   "p_last": 0.9999999999847204,
+   "steps": [
+    [
+     3,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0.0,
+     1e-05,
+     0.99479,
+     0.0018,
+     0.00148,
+     0.00192
+    ],
+    [
+     2,
+     1,
+     2,
+     1,
+     4,
+     1,
+     0.0,
+     1e-05,
+     0.97034,
+     0.00103,
+     0.02601,
+     0.00261
+    ],
+    [
+     2,
+     1,
+     3,
+     1,
+     1,
+     0,
+     0.0,
+     1e-05,
+     0.98932,
+     0.00139,
+     0.00777,
+     0.00151
+    ],
+    [
+     1,
+     1,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.00013,
+     0.0001,
+     0.99957,
+     4e-05,
+     0.00016
+    ],
+    [
+     1,
+     2,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.00015,
+     0.00024,
+     0.99917,
+     0.00014,
+     0.0003
+    ],
+    [
+     1,
+     3,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.0002,
+     7e-05,
+     0.99957,
+     4e-05,
+     0.00011
+    ],
+    [
+     1,
+     4,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.00012,
+     0.0,
+     0.99987,
+     0.0,
+     1e-05
+    ],
+    [
+     1,
+     5,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.00017,
+     0.0,
+     0.99982,
+     0.0,
+     1e-05
+    ],
+    [
+     1,
+     6,
+     1,
+     2,
+     0,
+     1,
+     0.0,
+     0.0002,
+     5e-05,
+     0.99962,
+     4e-05,
+     9e-05
+    ],
+    [
+     1,
+     6,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.0002,
+     5e-05,
+     0.99962,
+     4e-05,
+     9e-05
+    ],
+    [
+     1,
+     7,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.00014,
+     1e-05,
+     0.99984,
+     0.0,
+     1e-05
+    ],
+    [
+     1,
+     8,
+     0,
+     2,
+     4,
+     1,
+     0.0,
+     0.0001,
+     5e-05,
+     0.99961,
+     0.00011,
+     0.00013
+    ],
+    [
+     1,
+     7,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.0002,
+     6e-05,
+     0.99962,
+     3e-05,
+     0.0001
+    ],
+    [
+     1,
+     8,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.0001,
+     0.00032,
+     0.9982,
+     0.00103,
+     0.00035
+    ],
+    [
+     1,
+     9,
+     3,
+     3,
+     0,
+     1,
+     0.0,
+     1e-05,
+     0.00077,
+     0.03075,
+     0.96727,
+     0.0012
+    ],
+    [
+     1,
+     9,
+     0,
+     3,
+     3,
+     0,
+     0.0,
+     1e-05,
+     0.00077,
+     0.02727,
+     0.97081,
+     0.00115
+    ],
+    [
+     2,
+     9,
+     1,
+     3,
+     3,
+     0,
+     1.0,
+     0.0,
+     0.00125,
+     0.00547,
+     0.9925,
+     0.00078
+    ]
+   ],
+   "kind": "typical success",
+   "p0_optimal": 0.9999832847242318,
+   "decisions": [
+    {
+     "step": 0,
+     "pos": [
+      3,
+      1
+     ],
+     "phase": 1,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      5,
+      5
+     ],
+     "blocked": [
+      "DOWN",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.0,
+      "UP": 0.995,
+      "RIGHT": 0.002,
+      "DOWN": 0.001,
+      "LEFT": 0.002
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "UP",
+     "executed": "UP",
+     "slipped": false,
+     "next_pos": [
+      2,
+      1
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.984,
+      "UP": 0.991,
+      "RIGHT": 0.88,
+      "DOWN": 0.984,
+      "LEFT": 0.984
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.016,
+      "UP": 0.009,
+      "RIGHT": 0.12,
+      "DOWN": 0.016,
+      "LEFT": 0.016
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.984,
+     "alt_p_capture": 0.016,
+     "chosen_p_success": 0.991,
+     "chosen_p_capture": 0.009,
+     "optimal_action_dp": "UP",
+     "dp_values": {
+      "NOOP": 0.852,
+      "UP": 0.86,
+      "RIGHT": 0.843,
+      "DOWN": 0.852,
+      "LEFT": 0.852
+     },
+     "stakes": 0.111,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.984,
+      "UP": 0.991,
+      "RIGHT": 0.88,
+      "DOWN": 0.984,
+      "LEFT": 0.984
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "best"
+    },
+    {
+     "step": 1,
+     "pos": [
+      2,
+      1
+     ],
+     "phase": 2,
+     "ghost": [
+      5,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "RIGHT",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.0,
+      "UP": 0.97,
+      "RIGHT": 0.001,
+      "DOWN": 0.026,
+      "LEFT": 0.003
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "UP",
+     "executed": "LEFT",
+     "slipped": true,
+     "next_pos": [
+      2,
+      1
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.999,
+      "UP": 0.999,
+      "RIGHT": 0.999,
+      "DOWN": 0.991,
+      "LEFT": 0.999
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.001,
+      "UP": 0.001,
+      "RIGHT": 0.001,
+      "DOWN": 0.009,
+      "LEFT": 0.001
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.999,
+     "alt_p_capture": 0.001,
+     "chosen_p_success": 0.999,
+     "chosen_p_capture": 0.001,
+     "optimal_action_dp": "UP",
+     "dp_values": {
+      "NOOP": 0.863,
+      "UP": 0.872,
+      "RIGHT": 0.863,
+      "DOWN": 0.855,
+      "LEFT": 0.863
+     },
+     "stakes": 0.008,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.999,
+      "UP": 0.999,
+      "RIGHT": 0.999,
+      "DOWN": 0.991,
+      "LEFT": 0.999
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "best; slipped"
+    },
+    {
+     "step": 16,
+     "pos": [
+      2,
+      9
+     ],
+     "phase": 1,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      5,
+      5
+     ],
+     "blocked": [
+      "RIGHT",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.0,
+      "UP": 0.001,
+      "RIGHT": 0.005,
+      "DOWN": 0.992,
+      "LEFT": 0.001
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "DOWN",
+     "executed": "DOWN",
+     "slipped": false,
+     "next_pos": [
+      3,
+      9
+     ],
+     "step_outcome": "success",
+     "p_success_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 1.0,
+     "alt_p_capture": 0.0,
+     "chosen_p_success": 1.0,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "DOWN",
+     "dp_values": {
+      "NOOP": 0.987,
+      "UP": 0.977,
+      "RIGHT": 0.987,
+      "DOWN": 0.997,
+      "LEFT": 0.987
+     },
+     "stakes": 0.0,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "best"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "slips": 4,
+   "source": "runs/main/ppo_B_s7_traces.json.gz [B/greedy, episode seed 10172]"
+  },
+  {
+   "algo": "ppo",
+   "seed": 6,
+   "ep_seed": 10183,
+   "outcome": "success",
+   "length": 17,
+   "route": "long",
+   "modal_route": "long",
+   "start_phase": 3,
+   "p0_success": 0.9999912585848942,
+   "p0_fail": 8.73680462043844e-06,
+   "p_min": 0.9997964757526671,
+   "p_catch_last": 0,
+   "p_last": 0.9999999999847201,
+   "steps": [
+    [
+     3,
+     1,
+     3,
+     1,
+     2,
+     1,
+     0.0,
+     0.00023,
+     0.98296,
+     0.0,
+     0.00034,
+     0.01646
+    ],
+    [
+     3,
+     2,
+     0,
+     4,
+     0,
+     1,
+     0.0,
+     0.00036,
+     0.0584,
+     0.00108,
+     0.01947,
+     0.92069
+    ],
+    [
+     3,
+     2,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.00032,
+     0.05586,
+     0.00102,
+     0.01889,
+     0.92392
+    ],
+    [
+     3,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0.0,
+     0.00027,
+     0.98253,
+     0.0,
+     0.00039,
+     0.0168
+    ],
+    [
+     2,
+     1,
+     3,
+     1,
+     1,
+     0,
+     0.0,
+     0.00018,
+     0.99255,
+     0.00532,
+     0.00124,
+     0.00072
+    ],
+    [
+     1,
+     1,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     4e-05,
+     0.00011,
+     0.99913,
+     0.00044,
+     0.00029
+    ],
+    [
+     1,
+     2,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     4e-05,
+     3e-05,
+     0.9992,
+     0.00053,
+     0.0002
+    ],
+    [
+     1,
+     3,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     4e-05,
+     3e-05,
+     0.99924,
+     0.00048,
+     0.00022
+    ],
+    [
+     1,
+     4,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     4e-05,
+     3e-05,
+     0.9994,
+     0.00039,
+     0.00014
+    ],
+    [
+     1,
+     5,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     4e-05,
+     3e-05,
+     0.99932,
+     0.00044,
+     0.00017
+    ],
+    [
+     1,
+     6,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     4e-05,
+     3e-05,
+     0.99915,
+     0.00054,
+     0.00025
+    ],
+    [
+     1,
+     7,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     4e-05,
+     3e-05,
+     0.99933,
+     0.00041,
+     0.0002
+    ],
+    [
+     1,
+     8,
+     3,
+     2,
+     3,
+     1,
+     0.0,
+     4e-05,
+     4e-05,
+     0.99942,
+     0.00041,
+     9e-05
+    ],
+    [
+     1,
+     8,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     4e-05,
+     4e-05,
+     0.99942,
+     0.00041,
+     9e-05
+    ],
+    [
+     1,
+     9,
+     1,
+     3,
+     1,
+     1,
+     0.0,
+     0.0,
+     0.0,
+     0.00031,
+     0.99965,
+     5e-05
+    ],
+    [
+     1,
+     9,
+     2,
+     3,
+     3,
+     0,
+     0.0,
+     0.0,
+     0.0,
+     0.00031,
+     0.99964,
+     5e-05
+    ],
+    [
+     2,
+     9,
+     3,
+     3,
+     3,
+     0,
+     1.0,
+     0.0,
+     0.0,
+     0.00021,
+     0.99973,
+     5e-05
+    ]
+   ],
+   "kind": "typical success",
+   "p0_optimal": 0.999989163773545,
+   "decisions": [
+    {
+     "step": 1,
+     "pos": [
+      3,
+      2
+     ],
+     "phase": 0,
+     "ghost": [
+      3,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.0,
+      "UP": 0.058,
+      "RIGHT": 0.001,
+      "DOWN": 0.019,
+      "LEFT": 0.921
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "LEFT",
+     "executed": "NOOP",
+     "slipped": true,
+     "next_pos": [
+      3,
+      2
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 0.999,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.001,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 1.0,
+     "alt_p_capture": 0.0,
+     "chosen_p_success": 1.0,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "LEFT",
+     "dp_values": {
+      "NOOP": 0.84,
+      "UP": 0.84,
+      "RIGHT": 0.831,
+      "DOWN": 0.84,
+      "LEFT": 0.849
+     },
+     "stakes": 0.001,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 0.999,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 0.998,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "best; slipped"
+    },
+    {
+     "step": 2,
+     "pos": [
+      3,
+      2
+     ],
+     "phase": 1,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      5,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.0,
+      "UP": 0.056,
+      "RIGHT": 0.001,
+      "DOWN": 0.019,
+      "LEFT": 0.924
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "LEFT",
+     "executed": "LEFT",
+     "slipped": false,
+     "next_pos": [
+      3,
+      1
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 0.997,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.003,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 1.0,
+     "alt_p_capture": 0.0,
+     "chosen_p_success": 1.0,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "LEFT",
+     "dp_values": {
+      "NOOP": 0.84,
+      "UP": 0.84,
+      "RIGHT": 0.83,
+      "DOWN": 0.84,
+      "LEFT": 0.849
+     },
+     "stakes": 0.003,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 0.997,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 0.997,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "best"
+    },
+    {
+     "step": 16,
+     "pos": [
+      2,
+      9
+     ],
+     "phase": 3,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      3,
+      5
+     ],
+     "blocked": [
+      "RIGHT",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 1.0,
+      "LEFT": 0.0
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "DOWN",
+     "executed": "DOWN",
+     "slipped": false,
+     "next_pos": [
+      3,
+      9
+     ],
+     "step_outcome": "success",
+     "p_success_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 1.0,
+     "alt_p_capture": 0.0,
+     "chosen_p_success": 1.0,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "DOWN",
+     "dp_values": {
+      "NOOP": 0.987,
+      "UP": 0.977,
+      "RIGHT": 0.987,
+      "DOWN": 0.997,
+      "LEFT": 0.987
+     },
+     "stakes": 0.0,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "best"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "slips": 4,
+   "source": "runs/main/ppo_B_s6_traces.json.gz [B/greedy, episode seed 10183]"
+  },
+  {
+   "algo": "qlearning",
+   "seed": 2,
+   "ep_seed": 10114,
+   "outcome": "caught",
+   "length": 8,
+   "route": "short",
+   "modal_route": "short",
+   "start_phase": 1,
+   "p0_success": 0.7861872812894686,
+   "p0_fail": 0.21017188024267747,
+   "p_min": 0.7861872812894686,
+   "p_catch_last": 0.05,
+   "p_last": 0.9079028064676872,
+   "steps": [
+    [
+     3,
+     1,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.49491,
+     0.46672,
+     0.69974,
+     0.50919,
+     0.51454
+    ],
+    [
+     3,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0.0,
+     0.71835,
+     0.62253,
+     0.65217,
+     0.64762,
+     0.60042
+    ],
+    [
+     3,
+     2,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.53064,
+     0.57572,
+     0.73272,
+     0.58999,
+     0.38787
+    ],
+    [
+     3,
+     3,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.55862,
+     0.60087,
+     0.75495,
+     0.64282,
+     0.59373
+    ],
+    [
+     3,
+     4,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.58382,
+     0.606,
+     0.75787,
+     0.56361,
+     0.56577
+    ],
+    [
+     3,
+     5,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.59854,
+     0.59277,
+     0.77044,
+     0.05498,
+     0.49542
+    ],
+    [
+     3,
+     6,
+     3,
+     1,
+     1,
+     0,
+     0.0,
+     0.77304,
+     0.82558,
+     0.64309,
+     0.73809,
+     0.09948
+    ],
+    [
+     3,
+     6,
+     0,
+     2,
+     4,
+     1,
+     0.0,
+     0.60928,
+     0.59103,
+     0.85672,
+     0.56415,
+     0.23028
+    ]
+   ],
+   "last_slipped": true,
+   "last_gap": 0.0,
+   "first_gap": 0.04673403397372056,
+   "kind": "typical failure",
+   "p0_optimal": 0.9999832847242318,
+   "decisions": [
+    {
+     "step": 5,
+     "pos": [
+      3,
+      5
+     ],
+     "phase": 2,
+     "ghost": [
+      5,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP"
+     ],
+     "scores": {
+      "NOOP": 0.599,
+      "UP": 0.593,
+      "RIGHT": 0.77,
+      "DOWN": 0.055,
+      "LEFT": 0.495
+     },
+     "score_kind": "Q-values",
+     "chosen": "RIGHT",
+     "executed": "RIGHT",
+     "slipped": false,
+     "next_pos": [
+      3,
+      6
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.728,
+      "UP": 0.728,
+      "RIGHT": 0.805,
+      "DOWN": 0.155,
+      "LEFT": 0.692
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.272,
+      "UP": 0.272,
+      "RIGHT": 0.195,
+      "DOWN": 0.845,
+      "LEFT": 0.308
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.728,
+     "alt_p_capture": 0.272,
+     "chosen_p_success": 0.805,
+     "chosen_p_capture": 0.195,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.73,
+      "UP": 0.73,
+      "RIGHT": 0.839,
+      "DOWN": 0.16,
+      "LEFT": 0.739
+     },
+     "stakes": 0.649,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.728,
+      "UP": 0.728,
+      "RIGHT": 0.805,
+      "DOWN": 0.155,
+      "LEFT": 0.692
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.777,
+      "UP": 0.777,
+      "RIGHT": 0.88,
+      "DOWN": 0.174,
+      "LEFT": 0.876
+     },
+     "best_achievable_here": 0.88,
+     "judgement": "best"
+    },
+    {
+     "step": 6,
+     "pos": [
+      3,
+      6
+     ],
+     "phase": 3,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      3,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.773,
+      "UP": 0.826,
+      "RIGHT": 0.643,
+      "DOWN": 0.738,
+      "LEFT": 0.099
+     },
+     "score_kind": "Q-values",
+     "chosen": "UP",
+     "executed": "UP",
+     "slipped": false,
+     "next_pos": [
+      3,
+      6
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.866,
+      "UP": 0.866,
+      "RIGHT": 0.912,
+      "DOWN": 0.866,
+      "LEFT": 0.185
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.134,
+      "UP": 0.134,
+      "RIGHT": 0.088,
+      "DOWN": 0.134,
+      "LEFT": 0.815
+     },
+     "alternative": "RIGHT",
+     "alt_p_success": 0.912,
+     "alt_p_capture": 0.088,
+     "chosen_p_success": 0.866,
+     "chosen_p_capture": 0.134,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.868,
+      "UP": 0.868,
+      "RIGHT": 0.915,
+      "DOWN": 0.868,
+      "LEFT": 0.185
+     },
+     "stakes": 0.728,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.866,
+      "UP": 0.866,
+      "RIGHT": 0.912,
+      "DOWN": 0.866,
+      "LEFT": 0.185
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.902,
+      "UP": 0.902,
+      "RIGHT": 0.941,
+      "DOWN": 0.902,
+      "LEFT": 0.192
+     },
+     "best_achievable_here": 0.941,
+     "judgement": "near-best (-0.047)"
+    },
+    {
+     "step": 7,
+     "pos": [
+      3,
+      6
+     ],
+     "phase": 0,
+     "ghost": [
+      3,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.609,
+      "UP": 0.591,
+      "RIGHT": 0.857,
+      "DOWN": 0.564,
+      "LEFT": 0.23
+     },
+     "score_kind": "Q-values",
+     "chosen": "RIGHT",
+     "executed": "LEFT",
+     "slipped": true,
+     "next_pos": [
+      3,
+      5
+     ],
+     "step_outcome": "caught",
+     "p_success_by_action": {
+      "NOOP": 0.792,
+      "UP": 0.792,
+      "RIGHT": 0.908,
+      "DOWN": 0.792,
+      "LEFT": 0.173
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.208,
+      "UP": 0.208,
+      "RIGHT": 0.092,
+      "DOWN": 0.208,
+      "LEFT": 0.827
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.792,
+     "alt_p_capture": 0.208,
+     "chosen_p_success": 0.908,
+     "chosen_p_capture": 0.092,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.903,
+      "UP": 0.903,
+      "RIGHT": 0.92,
+      "DOWN": 0.903,
+      "LEFT": 0.191
+     },
+     "stakes": 0.735,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.792,
+      "UP": 0.792,
+      "RIGHT": 0.908,
+      "DOWN": 0.792,
+      "LEFT": 0.173
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.939,
+      "UP": 0.939,
+      "RIGHT": 0.947,
+      "DOWN": 0.939,
+      "LEFT": 0.198
+     },
+     "best_achievable_here": 0.947,
+     "judgement": "best; unlucky slip"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "slips": 1,
+   "source": "runs/main/qlearning_B_s2_traces.json.gz [B/greedy, episode seed 10114]"
+  },
+  {
+   "algo": "ppo",
+   "seed": 2,
+   "ep_seed": 10130,
+   "outcome": "caught",
+   "length": 6,
+   "route": "short",
+   "modal_route": "short",
+   "start_phase": 3,
+   "p0_success": 0.7609475298563684,
+   "p0_fail": 0.2371454673867131,
+   "p_min": 0.7049681194530035,
+   "p_catch_last": 0.05,
+   "p_last": 0.7402341999560097,
+   "steps": [
+    [
+     3,
+     1,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.00068,
+     0.00107,
+     0.88215,
+     0.11607,
+     3e-05
+    ],
+    [
+     3,
+     2,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.00029,
+     0.00016,
+     0.62749,
+     0.37204,
+     2e-05
+    ],
+    [
+     3,
+     3,
+     1,
+     2,
+     3,
+     1,
+     0.0,
+     5e-05,
+     0.0,
+     0.99423,
+     0.00571,
+     1e-05
+    ],
+    [
+     3,
+     3,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     2e-05,
+     0.0,
+     0.99942,
+     0.00056,
+     1e-05
+    ],
+    [
+     3,
+     4,
+     3,
+     1,
+     1,
+     0,
+     0.0,
+     0.01548,
+     0.9709,
+     0.00029,
+     0.01285,
+     0.00048
+    ],
+    [
+     3,
+     4,
+     0,
+     1,
+     2,
+     1,
+     0.0,
+     0.04177,
+     0.86843,
+     0.00211,
+     0.08668,
+     0.00101
+    ]
+   ],
+   "last_slipped": true,
+   "last_gap": 0.0,
+   "first_gap": 0.06636799890082101,
+   "kind": "typical failure",
+   "p0_optimal": 0.999989163773545,
+   "decisions": [
+    {
+     "step": 0,
+     "pos": [
+      3,
+      1
+     ],
+     "phase": 3,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      3,
+      5
+     ],
+     "blocked": [
+      "DOWN",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.001,
+      "UP": 0.001,
+      "RIGHT": 0.882,
+      "DOWN": 0.116,
+      "LEFT": 0.0
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "RIGHT",
+     "executed": "RIGHT",
+     "slipped": false,
+     "next_pos": [
+      3,
+      2
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.741,
+      "UP": 0.827,
+      "RIGHT": 0.761,
+      "DOWN": 0.741,
+      "LEFT": 0.741
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.255,
+      "UP": 0.149,
+      "RIGHT": 0.237,
+      "DOWN": 0.255,
+      "LEFT": 0.255
+     },
+     "alternative": "UP",
+     "alt_p_success": 0.827,
+     "alt_p_capture": 0.149,
+     "chosen_p_success": 0.761,
+     "chosen_p_capture": 0.237,
+     "optimal_action_dp": "UP",
+     "dp_values": {
+      "NOOP": 0.852,
+      "UP": 0.86,
+      "RIGHT": 0.843,
+      "DOWN": 0.852,
+      "LEFT": 0.852
+     },
+     "stakes": 0.086,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.745,
+      "UP": 0.849,
+      "RIGHT": 0.763,
+      "DOWN": 0.745,
+      "LEFT": 0.745
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "poor (+0.066)"
+    },
+    {
+     "step": 4,
+     "pos": [
+      3,
+      4
+     ],
+     "phase": 3,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      3,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.015,
+      "UP": 0.971,
+      "RIGHT": 0.0,
+      "DOWN": 0.013,
+      "LEFT": 0.0
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "UP",
+     "executed": "UP",
+     "slipped": false,
+     "next_pos": [
+      3,
+      4
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.705,
+      "UP": 0.705,
+      "RIGHT": 0.15,
+      "DOWN": 0.705,
+      "LEFT": 0.731
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.295,
+      "UP": 0.295,
+      "RIGHT": 0.85,
+      "DOWN": 0.295,
+      "LEFT": 0.269
+     },
+     "alternative": "LEFT",
+     "alt_p_success": 0.731,
+     "alt_p_capture": 0.269,
+     "chosen_p_success": 0.705,
+     "chosen_p_capture": 0.295,
+     "optimal_action_dp": "LEFT",
+     "dp_values": {
+      "NOOP": 0.741,
+      "UP": 0.741,
+      "RIGHT": 0.158,
+      "DOWN": 0.741,
+      "LEFT": 0.78
+     },
+     "stakes": 0.581,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.705,
+      "UP": 0.705,
+      "RIGHT": 0.15,
+      "DOWN": 0.705,
+      "LEFT": 0.731
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.89,
+      "UP": 0.89,
+      "RIGHT": 0.19,
+      "DOWN": 0.89,
+      "LEFT": 0.936
+     },
+     "best_achievable_here": 0.936,
+     "judgement": "near-best (-0.026)"
+    },
+    {
+     "step": 5,
+     "pos": [
+      3,
+      4
+     ],
+     "phase": 0,
+     "ghost": [
+      3,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.042,
+      "UP": 0.868,
+      "RIGHT": 0.002,
+      "DOWN": 0.087,
+      "LEFT": 0.001
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "UP",
+     "executed": "RIGHT",
+     "slipped": true,
+     "next_pos": [
+      3,
+      5
+     ],
+     "step_outcome": "caught",
+     "p_success_by_action": {
+      "NOOP": 0.74,
+      "UP": 0.74,
+      "RIGHT": 0.155,
+      "DOWN": 0.74,
+      "LEFT": 0.731
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.26,
+      "UP": 0.26,
+      "RIGHT": 0.845,
+      "DOWN": 0.26,
+      "LEFT": 0.269
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.74,
+     "alt_p_capture": 0.26,
+     "chosen_p_success": 0.74,
+     "chosen_p_capture": 0.26,
+     "optimal_action_dp": "LEFT",
+     "dp_values": {
+      "NOOP": 0.778,
+      "UP": 0.778,
+      "RIGHT": 0.164,
+      "DOWN": 0.778,
+      "LEFT": 0.785
+     },
+     "stakes": 0.585,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.74,
+      "UP": 0.74,
+      "RIGHT": 0.155,
+      "DOWN": 0.74,
+      "LEFT": 0.731
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.86,
+      "UP": 0.86,
+      "RIGHT": 0.185,
+      "DOWN": 0.86,
+      "LEFT": 0.933
+     },
+     "best_achievable_here": 0.933,
+     "judgement": "best; unlucky slip"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "slips": 2,
+   "source": "runs/main/ppo_B_s2_traces.json.gz [B/greedy, episode seed 10130]"
+  },
+  {
+   "algo": "ppo",
+   "seed": 4,
+   "ep_seed": 10107,
+   "outcome": "caught",
+   "length": 10,
+   "route": "short",
+   "modal_route": "short",
+   "start_phase": 3,
+   "p0_success": 0.8163600186386987,
+   "p0_fail": 0.18092984202496418,
+   "p_min": 0.7415131052290589,
+   "p_catch_last": 0.05,
+   "p_last": 0.778453904848386,
+   "steps": [
+    [
+     3,
+     1,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.0183,
+     0.02927,
+     0.35437,
+     0.34537,
+     0.25268
+    ],
+    [
+     3,
+     2,
+     0,
+     1,
+     3,
+     1,
+     0.0,
+     0.03367,
+     0.51774,
+     0.32314,
+     0.10095,
+     0.02449
+    ],
+    [
+     3,
+     2,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.00197,
+     0.01182,
+     0.86892,
+     0.08458,
+     0.0327
+    ],
+    [
+     3,
+     3,
+     2,
+     3,
+     3,
+     0,
+     0.0,
+     0.19979,
+     0.06974,
+     0.0152,
+     0.71441,
+     0.00086
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     0,
+     0.0,
+     0.34936,
+     0.10905,
+     0.00297,
+     0.53811,
+     0.00051
+    ],
+    [
+     3,
+     3,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.0005,
+     0.00722,
+     0.98917,
+     0.00299,
+     0.00013
+    ],
+    [
+     3,
+     4,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     5e-05,
+     0.00233,
+     0.99697,
+     0.00036,
+     0.00028
+    ],
+    [
+     3,
+     5,
+     2,
+     2,
+     4,
+     1,
+     0.0,
+     2e-05,
+     0.00034,
+     0.99935,
+     0.00018,
+     0.00012
+    ],
+    [
+     3,
+     4,
+     3,
+     1,
+     1,
+     0,
+     0.0,
+     0.01955,
+     0.55714,
+     0.14318,
+     0.25604,
+     0.02409
+    ],
+    [
+     3,
+     4,
+     0,
+     1,
+     2,
+     1,
+     0.0,
+     0.01584,
+     0.61855,
+     0.07021,
+     0.27814,
+     0.01726
+    ]
+   ],
+   "last_slipped": true,
+   "last_gap": 0.0,
+   "first_gap": 0.04440050458381728,
+   "kind": "typical failure",
+   "p0_optimal": 0.999989163773545,
+   "decisions": [
+    {
+     "step": 7,
+     "pos": [
+      3,
+      5
+     ],
+     "phase": 2,
+     "ghost": [
+      5,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP"
+     ],
+     "scores": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.999,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "RIGHT",
+     "executed": "LEFT",
+     "slipped": true,
+     "next_pos": [
+      3,
+      4
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.75,
+      "UP": 0.75,
+      "RIGHT": 0.828,
+      "DOWN": 0.16,
+      "LEFT": 0.716
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.25,
+      "UP": 0.25,
+      "RIGHT": 0.172,
+      "DOWN": 0.84,
+      "LEFT": 0.284
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.75,
+     "alt_p_capture": 0.25,
+     "chosen_p_success": 0.828,
+     "chosen_p_capture": 0.172,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.73,
+      "UP": 0.73,
+      "RIGHT": 0.839,
+      "DOWN": 0.16,
+      "LEFT": 0.739
+     },
+     "stakes": 0.668,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.75,
+      "UP": 0.75,
+      "RIGHT": 0.828,
+      "DOWN": 0.16,
+      "LEFT": 0.716
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.777,
+      "UP": 0.777,
+      "RIGHT": 0.88,
+      "DOWN": 0.174,
+      "LEFT": 0.876
+     },
+     "best_achievable_here": 0.88,
+     "judgement": "best; slipped"
+    },
+    {
+     "step": 8,
+     "pos": [
+      3,
+      4
+     ],
+     "phase": 3,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      3,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.02,
+      "UP": 0.557,
+      "RIGHT": 0.143,
+      "DOWN": 0.256,
+      "LEFT": 0.024
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "UP",
+     "executed": "UP",
+     "slipped": false,
+     "next_pos": [
+      3,
+      4
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.742,
+      "UP": 0.742,
+      "RIGHT": 0.158,
+      "DOWN": 0.742,
+      "LEFT": 0.771
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.258,
+      "UP": 0.258,
+      "RIGHT": 0.842,
+      "DOWN": 0.258,
+      "LEFT": 0.229
+     },
+     "alternative": "LEFT",
+     "alt_p_success": 0.771,
+     "alt_p_capture": 0.229,
+     "chosen_p_success": 0.742,
+     "chosen_p_capture": 0.258,
+     "optimal_action_dp": "LEFT",
+     "dp_values": {
+      "NOOP": 0.741,
+      "UP": 0.741,
+      "RIGHT": 0.158,
+      "DOWN": 0.741,
+      "LEFT": 0.78
+     },
+     "stakes": 0.614,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.742,
+      "UP": 0.742,
+      "RIGHT": 0.158,
+      "DOWN": 0.742,
+      "LEFT": 0.771
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.89,
+      "UP": 0.89,
+      "RIGHT": 0.19,
+      "DOWN": 0.89,
+      "LEFT": 0.936
+     },
+     "best_achievable_here": 0.936,
+     "judgement": "near-best (-0.030)"
+    },
+    {
+     "step": 9,
+     "pos": [
+      3,
+      4
+     ],
+     "phase": 0,
+     "ghost": [
+      3,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.016,
+      "UP": 0.619,
+      "RIGHT": 0.07,
+      "DOWN": 0.278,
+      "LEFT": 0.017
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "UP",
+     "executed": "RIGHT",
+     "slipped": true,
+     "next_pos": [
+      3,
+      5
+     ],
+     "step_outcome": "caught",
+     "p_success_by_action": {
+      "NOOP": 0.778,
+      "UP": 0.778,
+      "RIGHT": 0.164,
+      "DOWN": 0.778,
+      "LEFT": 0.771
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.221,
+      "UP": 0.221,
+      "RIGHT": 0.836,
+      "DOWN": 0.221,
+      "LEFT": 0.228
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.778,
+     "alt_p_capture": 0.221,
+     "chosen_p_success": 0.778,
+     "chosen_p_capture": 0.221,
+     "optimal_action_dp": "LEFT",
+     "dp_values": {
+      "NOOP": 0.778,
+      "UP": 0.778,
+      "RIGHT": 0.164,
+      "DOWN": 0.778,
+      "LEFT": 0.785
+     },
+     "stakes": 0.615,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.779,
+      "UP": 0.779,
+      "RIGHT": 0.164,
+      "DOWN": 0.779,
+      "LEFT": 0.772
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.86,
+      "UP": 0.86,
+      "RIGHT": 0.185,
+      "DOWN": 0.86,
+      "LEFT": 0.933
+     },
+     "best_achievable_here": 0.933,
+     "judgement": "best; unlucky slip"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "slips": 3,
+   "source": "runs/main/ppo_B_s4_traces.json.gz [B/greedy, episode seed 10107]"
+  },
+  {
+   "algo": "qlearning",
+   "seed": 4,
+   "ep_seed": 10147,
+   "outcome": "success",
+   "length": 49,
+   "route": "long",
+   "modal_route": "long",
+   "start_phase": 3,
+   "p0_success": 0.9600850612174817,
+   "p0_fail": 0.00033287315579646397,
+   "p_min": 0.09500000000000001,
+   "p_catch_last": 0,
+   "p_last": 0.09500000000000001,
+   "steps": [
+    [
+     3,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.57331,
+     0.47252,
+     0.47031,
+     0.52753,
+     0.7465
+    ],
+    [
+     3,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0.0,
+     0.45666,
+     0.75795,
+     0.48022,
+     0.56408,
+     0.48552
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0.0,
+     0.54864,
+     0.77369,
+     0.54744,
+     0.60513,
+     0.49246
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     0.0,
+     0.514,
+     0.49053,
+     0.79266,
+     0.47261,
+     0.48905
+    ],
+    [
+     1,
+     1,
+     3,
+     3,
+     3,
+     0,
+     0.0,
+     0.15895,
+     0.19575,
+     0.26266,
+     0.75895,
+     0.25575
+    ],
+    [
+     2,
+     1,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.29935,
+     0.47706,
+     0.27448,
+     0.26069,
+     0.76765
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     0.0,
+     0.54864,
+     0.77369,
+     0.54744,
+     0.60513,
+     0.49246
+    ],
+    [
+     2,
+     1,
+     2,
+     3,
+     3,
+     0,
+     0.0,
+     0.09947,
+     0.199,
+     0.26354,
+     0.73494,
+     0.21025
+    ],
+    [
+     3,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.57331,
+     0.47252,
+     0.47031,
+     0.52753,
+     0.7465
+    ],
+    [
+     3,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0.0,
+     0.45666,
+     0.75795,
+     0.48022,
+     0.56408,
+     0.48552
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0.0,
+     0.54864,
+     0.77369,
+     0.54744,
+     0.60513,
+     0.49246
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.514,
+     0.49053,
+     0.79266,
+     0.47261,
+     0.48905
+    ],
+    [
+     1,
+     2,
+     3,
+     2,
+     3,
+     1,
+     0.0,
+     0.48673,
+     0.56796,
+     0.81246,
+     0.54776,
+     0.40823
+    ],
+    [
+     1,
+     2,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.14363,
+     0.18343,
+     0.81555,
+     0.11111,
+     0.15854
+    ],
+    [
+     1,
+     3,
+     1,
+     2,
+     3,
+     1,
+     0.0,
+     0.44255,
+     0.447,
+     0.83058,
+     0.3833,
+     0.2382
+    ],
+    [
+     1,
+     3,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.12278,
+     0.07749,
+     0.81263,
+     0.11403,
+     0.14098
+    ],
+    [
+     1,
+     4,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.29649,
+     0.28496,
+     0.29618,
+     0.16836,
+     0.82134
+    ],
+    [
+     1,
+     3,
+     0,
+     2,
+     1,
+     1,
+     0.0,
+     0.60373,
+     0.67626,
+     0.82276,
+     0.55932,
+     0.6189
+    ],
+    [
+     1,
+     3,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.44255,
+     0.447,
+     0.83058,
+     0.3833,
+     0.2382
+    ],
+    [
+     1,
+     4,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.61831,
+     0.6963,
+     0.84175,
+     0.66332,
+     0.66441
+    ],
+    [
+     1,
+     5,
+     3,
+     3,
+     3,
+     0,
+     0.0,
+     0.74137,
+     0.65748,
+     0.73004,
+     0.85915,
+     0.65628
+    ],
+    [
+     1,
+     5,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.66601,
+     0.54255,
+     0.8696,
+     0.59137,
+     0.65462
+    ],
+    [
+     1,
+     6,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.63313,
+     0.59999,
+     0.89314,
+     0.63445,
+     0.60781
+    ],
+    [
+     1,
+     7,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.68685,
+     0.71797,
+     0.91579,
+     0.73588,
+     0.70368
+    ],
+    [
+     1,
+     8,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.65942,
+     0.64473,
+     0.93618,
+     0.71496,
+     0.61464
+    ],
+    [
+     1,
+     9,
+     0,
+     3,
+     4,
+     1,
+     0.0,
+     0.59059,
+     0.82712,
+     0.75747,
+     0.95471,
+     0.7316
+    ],
+    [
+     1,
+     8,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.11797,
+     0.16736,
+     0.92369,
+     0.1662,
+     0.13565
+    ],
+    [
+     1,
+     9,
+     2,
+     1,
+     1,
+     0,
+     0.0,
+     0.30656,
+     0.93107,
+     0.16652,
+     0.32295,
+     0.2088
+    ],
+    [
+     1,
+     9,
+     3,
+     1,
+     1,
+     0,
+     0.0,
+     0.43012,
+     0.94049,
+     0.2518,
+     0.36312,
+     0.47829
+    ],
+    [
+     1,
+     9,
+     0,
+     3,
+     4,
+     1,
+     0.0,
+     0.59059,
+     0.82712,
+     0.75747,
+     0.95471,
+     0.7316
+    ],
+    [
+     1,
+     8,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.11797,
+     0.16736,
+     0.92369,
+     0.1662,
+     0.13565
+    ],
+    [
+     1,
+     9,
+     2,
+     1,
+     1,
+     0,
+     0.0,
+     0.30656,
+     0.93107,
+     0.16652,
+     0.32295,
+     0.2088
+    ],
+    [
+     1,
+     9,
+     3,
+     1,
+     1,
+     0,
+     0.0,
+     0.43012,
+     0.94049,
+     0.2518,
+     0.36312,
+     0.47829
+    ],
+    [
+     1,
+     9,
+     0,
+     3,
+     3,
+     0,
+     0.0,
+     0.59059,
+     0.82712,
+     0.75747,
+     0.95471,
+     0.7316
+    ],
+    [
+     2,
+     9,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.72367,
+     0.70214,
+     0.84708,
+     0.81909,
+     0.97814
+    ],
+    [
+     2,
+     9,
+     2,
+     3,
+     4,
+     1,
+     0.0,
+     0.62063,
+     0.59889,
+     0.75186,
+     0.98997,
+     0.7555
+    ],
+    [
+     2,
+     9,
+     3,
+     0,
+     4,
+     1,
+     0.0,
+     0.95713,
+     0.14109,
+     0.28672,
+     0.29371,
+     0.32246
+    ],
+    [
+     2,
+     9,
+     0,
+     4,
+     1,
+     1,
+     0.0,
+     0.25282,
+     0.16798,
+     0.21882,
+     0.04846,
+     0.96446
+    ],
+    [
+     1,
+     9,
+     1,
+     0,
+     0,
+     0,
+     0.0,
+     0.92663,
+     0.2068,
+     0.4185,
+     0.47397,
+     0.32434
+    ],
+    [
+     1,
+     9,
+     2,
+     1,
+     0,
+     1,
+     0.0,
+     0.30656,
+     0.93107,
+     0.16652,
+     0.32295,
+     0.2088
+    ],
+    [
+     1,
+     9,
+     3,
+     1,
+     1,
+     0,
+     0.0,
+     0.43012,
+     0.94049,
+     0.2518,
+     0.36312,
+     0.47829
+    ],
+    [
+     1,
+     9,
+     0,
+     3,
+     3,
+     0,
+     0.0,
+     0.59059,
+     0.82712,
+     0.75747,
+     0.95471,
+     0.7316
+    ],
+    [
+     2,
+     9,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.72367,
+     0.70214,
+     0.84708,
+     0.81909,
+     0.97814
+    ],
+    [
+     2,
+     9,
+     2,
+     3,
+     0,
+     1,
+     0.0,
+     0.62063,
+     0.59889,
+     0.75186,
+     0.98997,
+     0.7555
+    ],
+    [
+     2,
+     9,
+     3,
+     0,
+     0,
+     0,
+     0.0,
+     0.95713,
+     0.14109,
+     0.28672,
+     0.29371,
+     0.32246
+    ],
+    [
+     2,
+     9,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.25282,
+     0.16798,
+     0.21882,
+     0.04846,
+     0.96446
+    ],
+    [
+     2,
+     9,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.72367,
+     0.70214,
+     0.84708,
+     0.81909,
+     0.97814
+    ],
+    [
+     2,
+     9,
+     2,
+     3,
+     0,
+     1,
+     0.0,
+     0.62063,
+     0.59889,
+     0.75186,
+     0.98997,
+     0.7555
+    ],
+    [
+     2,
+     9,
+     3,
+     0,
+     3,
+     1,
+     1.0,
+     0.95713,
+     0.14109,
+     0.28672,
+     0.29371,
+     0.32246
+    ]
+   ],
+   "kind": "surprising success",
+   "p0_optimal": 0.999989163773545,
+   "decisions": [
+    {
+     "step": 46,
+     "pos": [
+      2,
+      9
+     ],
+     "phase": 1,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      5,
+      5
+     ],
+     "blocked": [
+      "RIGHT",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.724,
+      "UP": 0.702,
+      "RIGHT": 0.847,
+      "DOWN": 0.819,
+      "LEFT": 0.978
+     },
+     "score_kind": "Q-values",
+     "chosen": "LEFT",
+     "executed": "LEFT",
+     "slipped": false,
+     "next_pos": [
+      2,
+      9
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.783,
+      "UP": 0.178,
+      "RIGHT": 0.783,
+      "DOWN": 0.923,
+      "LEFT": 0.783
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "alternative": "DOWN",
+     "alt_p_success": 0.923,
+     "alt_p_capture": 0.0,
+     "chosen_p_success": 0.783,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "DOWN",
+     "dp_values": {
+      "NOOP": 0.987,
+      "UP": 0.977,
+      "RIGHT": 0.987,
+      "DOWN": 0.997,
+      "LEFT": 0.987
+     },
+     "stakes": 0.745,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.965,
+      "UP": 0.861,
+      "RIGHT": 0.965,
+      "DOWN": 0.987,
+      "LEFT": 0.965
+     },
+     "best_achievable_here": 0.987,
+     "judgement": "poor only under the time limit (+0.139)"
+    },
+    {
+     "step": 47,
+     "pos": [
+      2,
+      9
+     ],
+     "phase": 2,
+     "ghost": [
+      5,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "RIGHT",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.621,
+      "UP": 0.599,
+      "RIGHT": 0.752,
+      "DOWN": 0.99,
+      "LEFT": 0.756
+     },
+     "score_kind": "Q-values",
+     "chosen": "DOWN",
+     "executed": "NOOP",
+     "slipped": true,
+     "next_pos": [
+      2,
+      9
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.136,
+      "UP": 0.066,
+      "RIGHT": 0.136,
+      "DOWN": 0.814,
+      "LEFT": 0.136
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.136,
+     "alt_p_capture": 0.0,
+     "chosen_p_success": 0.814,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "DOWN",
+     "dp_values": {
+      "NOOP": 0.987,
+      "UP": 0.977,
+      "RIGHT": 0.987,
+      "DOWN": 0.997,
+      "LEFT": 0.987
+     },
+     "stakes": 0.748,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.91,
+      "UP": 0.7,
+      "RIGHT": 0.91,
+      "DOWN": 0.97,
+      "LEFT": 0.91
+     },
+     "best_achievable_here": 0.97,
+     "judgement": "best; slipped"
+    },
+    {
+     "step": 48,
+     "pos": [
+      2,
+      9
+     ],
+     "phase": 3,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      3,
+      5
+     ],
+     "blocked": [
+      "RIGHT",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.957,
+      "UP": 0.141,
+      "RIGHT": 0.287,
+      "DOWN": 0.294,
+      "LEFT": 0.322
+     },
+     "score_kind": "Q-values",
+     "chosen": "NOOP",
+     "executed": "DOWN",
+     "slipped": true,
+     "next_pos": [
+      3,
+      9
+     ],
+     "step_outcome": "success",
+     "p_success_by_action": {
+      "NOOP": 0.095,
+      "UP": 0.058,
+      "RIGHT": 0.095,
+      "DOWN": 0.808,
+      "LEFT": 0.095
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "alternative": "DOWN",
+     "alt_p_success": 0.807,
+     "alt_p_capture": 0.0,
+     "chosen_p_success": 0.095,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "DOWN",
+     "dp_values": {
+      "NOOP": 0.987,
+      "UP": 0.977,
+      "RIGHT": 0.987,
+      "DOWN": 0.997,
+      "LEFT": 0.987
+     },
+     "stakes": 0.75,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.77,
+      "UP": 0.17,
+      "RIGHT": 0.77,
+      "DOWN": 0.92,
+      "LEFT": 0.77
+     },
+     "best_achievable_here": 0.92,
+     "judgement": "poor only under the time limit (+0.713); slipped"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "slips": 14,
+   "source": "runs/main/qlearning_B_s4_traces.json.gz [B/greedy, episode seed 10147]"
+  },
+  {
+   "algo": "ppo",
+   "seed": 1,
+   "ep_seed": 10132,
+   "outcome": "success",
+   "length": 50,
+   "route": "mixed",
+   "modal_route": "short",
+   "start_phase": 1,
+   "p0_success": 0.8237438214656125,
+   "p0_fail": 0.1525841499638737,
+   "p_min": 0.006450236622609393,
+   "p_catch_last": 0,
+   "p_last": 0.8,
+   "steps": [
+    [
+     3,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0.0,
+     0.00595,
+     0.00201,
+     0.98211,
+     0.00651,
+     0.00342
+    ],
+    [
+     2,
+     1,
+     2,
+     4,
+     4,
+     0,
+     0.0,
+     0.0641,
+     0.00574,
+     0.00288,
+     0.1938,
+     0.73348
+    ],
+    [
+     2,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.10987,
+     0.00363,
+     0.00037,
+     0.18041,
+     0.70572
+    ],
+    [
+     2,
+     1,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.10993,
+     0.00363,
+     0.00037,
+     0.1806,
+     0.70547
+    ],
+    [
+     2,
+     1,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.06489,
+     0.00566,
+     0.00284,
+     0.19263,
+     0.73398
+    ],
+    [
+     2,
+     1,
+     2,
+     4,
+     4,
+     0,
+     0.0,
+     0.0641,
+     0.00574,
+     0.00288,
+     0.1938,
+     0.73348
+    ],
+    [
+     2,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.10987,
+     0.00363,
+     0.00037,
+     0.18041,
+     0.70572
+    ],
+    [
+     2,
+     1,
+     0,
+     4,
+     1,
+     1,
+     0.0,
+     0.10993,
+     0.00363,
+     0.00037,
+     0.1806,
+     0.70547
+    ],
+    [
+     1,
+     1,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.04517,
+     0.0215,
+     0.06028,
+     0.08026,
+     0.79279
+    ],
+    [
+     1,
+     1,
+     2,
+     4,
+     4,
+     0,
+     0.0,
+     0.04628,
+     0.0227,
+     0.06418,
+     0.07848,
+     0.78836
+    ],
+    [
+     1,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.10116,
+     0.00462,
+     0.00074,
+     0.17306,
+     0.72041
+    ],
+    [
+     1,
+     1,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.10216,
+     0.00461,
+     0.00076,
+     0.17212,
+     0.72035
+    ],
+    [
+     1,
+     1,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.04517,
+     0.0215,
+     0.06028,
+     0.08026,
+     0.79279
+    ],
+    [
+     1,
+     1,
+     2,
+     4,
+     3,
+     1,
+     0.0,
+     0.04628,
+     0.0227,
+     0.06418,
+     0.07848,
+     0.78836
+    ],
+    [
+     2,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.10987,
+     0.00363,
+     0.00037,
+     0.18041,
+     0.70572
+    ],
+    [
+     2,
+     1,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.10993,
+     0.00363,
+     0.00037,
+     0.1806,
+     0.70547
+    ],
+    [
+     2,
+     1,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.06489,
+     0.00566,
+     0.00284,
+     0.19263,
+     0.73398
+    ],
+    [
+     2,
+     1,
+     2,
+     4,
+     1,
+     1,
+     0.0,
+     0.0641,
+     0.00574,
+     0.00288,
+     0.1938,
+     0.73348
+    ],
+    [
+     1,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.10116,
+     0.00462,
+     0.00074,
+     0.17306,
+     0.72041
+    ],
+    [
+     1,
+     1,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.10216,
+     0.00461,
+     0.00076,
+     0.17212,
+     0.72035
+    ],
+    [
+     1,
+     1,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.04517,
+     0.0215,
+     0.06028,
+     0.08026,
+     0.79279
+    ],
+    [
+     1,
+     1,
+     2,
+     4,
+     3,
+     1,
+     0.0,
+     0.04628,
+     0.0227,
+     0.06418,
+     0.07848,
+     0.78836
+    ],
+    [
+     2,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.10987,
+     0.00363,
+     0.00037,
+     0.18041,
+     0.70572
+    ],
+    [
+     2,
+     1,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.10993,
+     0.00363,
+     0.00037,
+     0.1806,
+     0.70547
+    ],
+    [
+     2,
+     1,
+     1,
+     4,
+     1,
+     1,
+     0.0,
+     0.06489,
+     0.00566,
+     0.00284,
+     0.19263,
+     0.73398
+    ],
+    [
+     1,
+     1,
+     2,
+     4,
+     4,
+     0,
+     0.0,
+     0.04628,
+     0.0227,
+     0.06418,
+     0.07848,
+     0.78836
+    ],
+    [
+     1,
+     1,
+     3,
+     4,
+     2,
+     1,
+     0.0,
+     0.10116,
+     0.00462,
+     0.00074,
+     0.17306,
+     0.72041
+    ],
+    [
+     1,
+     2,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.10932,
+     0.00996,
+     0.00606,
+     0.20025,
+     0.67441
+    ],
+    [
+     1,
+     1,
+     1,
+     4,
+     0,
+     1,
+     0.0,
+     0.04517,
+     0.0215,
+     0.06028,
+     0.08026,
+     0.79279
+    ],
+    [
+     1,
+     1,
+     2,
+     4,
+     0,
+     1,
+     0.0,
+     0.04628,
+     0.0227,
+     0.06418,
+     0.07848,
+     0.78836
+    ],
+    [
+     1,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.10116,
+     0.00462,
+     0.00074,
+     0.17306,
+     0.72041
+    ],
+    [
+     1,
+     1,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.10216,
+     0.00461,
+     0.00076,
+     0.17212,
+     0.72035
+    ],
+    [
+     1,
+     1,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.04517,
+     0.0215,
+     0.06028,
+     0.08026,
+     0.79279
+    ],
+    [
+     1,
+     1,
+     2,
+     4,
+     4,
+     0,
+     0.0,
+     0.04628,
+     0.0227,
+     0.06418,
+     0.07848,
+     0.78836
+    ],
+    [
+     1,
+     1,
+     3,
+     4,
+     4,
+     0,
+     0.0,
+     0.10116,
+     0.00462,
+     0.00074,
+     0.17306,
+     0.72041
+    ],
+    [
+     1,
+     1,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.10216,
+     0.00461,
+     0.00076,
+     0.17212,
+     0.72035
+    ],
+    [
+     1,
+     1,
+     1,
+     4,
+     4,
+     0,
+     0.0,
+     0.04517,
+     0.0215,
+     0.06028,
+     0.08026,
+     0.79279
+    ],
+    [
+     1,
+     1,
+     2,
+     4,
+     3,
+     1,
+     0.0,
+     0.04628,
+     0.0227,
+     0.06418,
+     0.07848,
+     0.78836
+    ],
+    [
+     2,
+     1,
+     3,
+     4,
+     0,
+     1,
+     0.0,
+     0.10987,
+     0.00363,
+     0.00037,
+     0.18041,
+     0.70572
+    ],
+    [
+     2,
+     1,
+     0,
+     4,
+     4,
+     0,
+     0.0,
+     0.10993,
+     0.00363,
+     0.00037,
+     0.1806,
+     0.70547
+    ],
+    [
+     2,
+     1,
+     1,
+     4,
+     3,
+     1,
+     0.0,
+     0.06489,
+     0.00566,
+     0.00284,
+     0.19263,
+     0.73398
+    ],
+    [
+     3,
+     1,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.00643,
+     0.0023,
+     0.98014,
+     0.0074,
+     0.00372
+    ],
+    [
+     3,
+     2,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.11948,
+     0.01224,
+     0.70812,
+     0.10822,
+     0.05196
+    ],
+    [
+     3,
+     3,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.06121,
+     0.01657,
+     0.79825,
+     0.12013,
+     0.00383
+    ],
+    [
+     3,
+     4,
+     1,
+     2,
+     0,
+     1,
+     0.0,
+     0.00014,
+     0.00024,
+     0.99946,
+     0.00014,
+     2e-05
+    ],
+    [
+     3,
+     4,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.00054,
+     0.00182,
+     0.99734,
+     0.00024,
+     7e-05
+    ],
+    [
+     3,
+     5,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     2e-05,
+     4e-05,
+     0.99993,
+     2e-05,
+     0.0
+    ],
+    [
+     3,
+     6,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.06717,
+     0.0057,
+     0.85768,
+     0.06173,
+     0.00772
+    ],
+    [
+     3,
+     7,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.00886,
+     0.00985,
+     0.97264,
+     0.00776,
+     0.0009
+    ],
+    [
+     3,
+     8,
+     2,
+     2,
+     2,
+     0,
+     1.0,
+     0.01153,
+     0.01152,
+     0.96572,
+     0.01005,
+     0.00118
+    ]
+   ],
+   "kind": "surprising success",
+   "p0_optimal": 0.9999832847242318,
+   "decisions": [
+    {
+     "step": 24,
+     "pos": [
+      2,
+      1
+     ],
+     "phase": 1,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      5,
+      5
+     ],
+     "blocked": [
+      "RIGHT",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.065,
+      "UP": 0.006,
+      "RIGHT": 0.003,
+      "DOWN": 0.193,
+      "LEFT": 0.734
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "LEFT",
+     "executed": "UP",
+     "slipped": true,
+     "next_pos": [
+      1,
+      1
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.332,
+      "UP": 0.167,
+      "RIGHT": 0.332,
+      "DOWN": 0.697,
+      "LEFT": 0.332
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.071,
+      "UP": 0.037,
+      "RIGHT": 0.071,
+      "DOWN": 0.134,
+      "LEFT": 0.071
+     },
+     "alternative": "DOWN",
+     "alt_p_success": 0.697,
+     "alt_p_capture": 0.134,
+     "chosen_p_success": 0.332,
+     "chosen_p_capture": 0.071,
+     "optimal_action_dp": "UP",
+     "dp_values": {
+      "NOOP": 0.863,
+      "UP": 0.872,
+      "RIGHT": 0.863,
+      "DOWN": 0.855,
+      "LEFT": 0.863
+     },
+     "stakes": 0.53,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.836,
+      "UP": 0.836,
+      "RIGHT": 0.836,
+      "DOWN": 0.839,
+      "LEFT": 0.836
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.997,
+      "UP": 0.998,
+      "RIGHT": 0.997,
+      "DOWN": 0.994,
+      "LEFT": 0.997
+     },
+     "best_achievable_here": 0.998,
+     "judgement": "poor only under the time limit (+0.365); slipped"
+    },
+    {
+     "step": 48,
+     "pos": [
+      3,
+      7
+     ],
+     "phase": 1,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      5,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.009,
+      "UP": 0.01,
+      "RIGHT": 0.973,
+      "DOWN": 0.008,
+      "LEFT": 0.001
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "RIGHT",
+     "executed": "RIGHT",
+     "slipped": false,
+     "next_pos": [
+      3,
+      8
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.04,
+      "UP": 0.04,
+      "RIGHT": 0.64,
+      "DOWN": 0.04,
+      "LEFT": 0.04
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.04,
+     "alt_p_capture": 0.0,
+     "chosen_p_success": 0.64,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.97,
+      "UP": 0.97,
+      "RIGHT": 0.982,
+      "DOWN": 0.97,
+      "LEFT": 0.948
+     },
+     "stakes": 0.6,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.996,
+      "UP": 0.996,
+      "RIGHT": 0.998,
+      "DOWN": 0.996,
+      "LEFT": 0.982
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.04,
+      "UP": 0.04,
+      "RIGHT": 0.64,
+      "DOWN": 0.04,
+      "LEFT": 0.04
+     },
+     "best_achievable_here": 0.64,
+     "judgement": "best"
+    },
+    {
+     "step": 49,
+     "pos": [
+      3,
+      8
+     ],
+     "phase": 2,
+     "ghost": [
+      5,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.012,
+      "UP": 0.012,
+      "RIGHT": 0.966,
+      "DOWN": 0.01,
+      "LEFT": 0.001
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "RIGHT",
+     "executed": "RIGHT",
+     "slipped": false,
+     "next_pos": [
+      3,
+      9
+     ],
+     "step_outcome": "success",
+     "p_success_by_action": {
+      "NOOP": 0.05,
+      "UP": 0.05,
+      "RIGHT": 0.8,
+      "DOWN": 0.05,
+      "LEFT": 0.05
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.05,
+     "alt_p_capture": 0.0,
+     "chosen_p_success": 0.8,
+     "chosen_p_capture": 0.0,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.987,
+      "UP": 0.987,
+      "RIGHT": 0.997,
+      "DOWN": 0.987,
+      "LEFT": 0.975
+     },
+     "stakes": 0.75,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 0.998
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.05,
+      "UP": 0.05,
+      "RIGHT": 0.8,
+      "DOWN": 0.05,
+      "LEFT": 0.05
+     },
+     "best_achievable_here": 0.8,
+     "judgement": "best"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "slips": 13,
+   "source": "runs/main/ppo_B_s1_traces.json.gz [B/greedy, episode seed 10132]"
+  },
+  {
+   "algo": "qlearning",
+   "seed": 6,
+   "ep_seed": 10078,
+   "outcome": "caught",
+   "length": 5,
+   "route": "short",
+   "modal_route": "short",
+   "start_phase": 2,
+   "p0_success": 0.8405245011463672,
+   "p0_fail": 0.15884415662998913,
+   "p_min": 0.8405245011463672,
+   "p_catch_last": 0.05,
+   "p_last": 0.8629065081836452,
+   "steps": [
+    [
+     3,
+     1,
+     2,
+     2,
+     2,
+     0,
+     0.0,
+     0.66669,
+     0.59873,
+     0.7029,
+     0.64785,
+     0.66033
+    ],
+    [
+     3,
+     2,
+     3,
+     2,
+     2,
+     0,
+     0.0,
+     0.62456,
+     0.66819,
+     0.72077,
+     0.66296,
+     0.62087
+    ],
+    [
+     3,
+     3,
+     0,
+     2,
+     2,
+     0,
+     0.0,
+     0.62854,
+     0.65452,
+     0.73763,
+     0.64741,
+     0.65008
+    ],
+    [
+     3,
+     4,
+     1,
+     2,
+     2,
+     0,
+     0.0,
+     0.66736,
+     0.6339,
+     0.75692,
+     0.62544,
+     0.61639
+    ],
+    [
+     3,
+     5,
+     2,
+     2,
+     3,
+     1,
+     0.0,
+     0.54692,
+     0.63753,
+     0.78504,
+     0.09067,
+     0.54002
+    ]
+   ],
+   "last_slipped": true,
+   "last_gap": 0.0,
+   "first_gap": 0.0,
+   "kind": "surprising failure",
+   "p0_optimal": 0.9999820692909936,
+   "decisions": [
+    {
+     "step": 2,
+     "pos": [
+      3,
+      3
+     ],
+     "phase": 0,
+     "ghost": [
+      3,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.629,
+      "UP": 0.655,
+      "RIGHT": 0.738,
+      "DOWN": 0.647,
+      "LEFT": 0.65
+     },
+     "score_kind": "Q-values",
+     "chosen": "RIGHT",
+     "executed": "RIGHT",
+     "slipped": false,
+     "next_pos": [
+      3,
+      4
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.801,
+      "UP": 0.801,
+      "RIGHT": 0.842,
+      "DOWN": 0.801,
+      "LEFT": 0.834
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.198,
+      "UP": 0.198,
+      "RIGHT": 0.158,
+      "DOWN": 0.198,
+      "LEFT": 0.165
+     },
+     "alternative": "LEFT",
+     "alt_p_success": 0.834,
+     "alt_p_capture": 0.165,
+     "chosen_p_success": 0.842,
+     "chosen_p_capture": 0.158,
+     "optimal_action_dp": "LEFT",
+     "dp_values": {
+      "NOOP": 0.828,
+      "UP": 0.828,
+      "RIGHT": 0.821,
+      "DOWN": 0.828,
+      "LEFT": 0.837
+     },
+     "stakes": 0.04,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.802,
+      "UP": 0.802,
+      "RIGHT": 0.842,
+      "DOWN": 0.802,
+      "LEFT": 0.835
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.993,
+      "UP": 0.993,
+      "RIGHT": 0.92,
+      "DOWN": 0.993,
+      "LEFT": 0.995
+     },
+     "best_achievable_here": 0.995,
+     "judgement": "best"
+    },
+    {
+     "step": 3,
+     "pos": [
+      3,
+      4
+     ],
+     "phase": 1,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      5,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.667,
+      "UP": 0.634,
+      "RIGHT": 0.757,
+      "DOWN": 0.625,
+      "LEFT": 0.616
+     },
+     "score_kind": "Q-values",
+     "chosen": "RIGHT",
+     "executed": "RIGHT",
+     "slipped": false,
+     "next_pos": [
+      3,
+      5
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.793,
+      "UP": 0.793,
+      "RIGHT": 0.85,
+      "DOWN": 0.793,
+      "LEFT": 0.83
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.207,
+      "UP": 0.207,
+      "RIGHT": 0.15,
+      "DOWN": 0.207,
+      "LEFT": 0.17
+     },
+     "alternative": "LEFT",
+     "alt_p_success": 0.83,
+     "alt_p_capture": 0.17,
+     "chosen_p_success": 0.85,
+     "chosen_p_capture": 0.15,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.81,
+      "UP": 0.81,
+      "RIGHT": 0.827,
+      "DOWN": 0.81,
+      "LEFT": 0.824
+     },
+     "stakes": 0.057,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.793,
+      "UP": 0.793,
+      "RIGHT": 0.85,
+      "DOWN": 0.793,
+      "LEFT": 0.83
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.973,
+      "UP": 0.973,
+      "RIGHT": 0.901,
+      "DOWN": 0.973,
+      "LEFT": 0.987
+     },
+     "best_achievable_here": 0.987,
+     "judgement": "best"
+    },
+    {
+     "step": 4,
+     "pos": [
+      3,
+      5
+     ],
+     "phase": 2,
+     "ghost": [
+      5,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "UP"
+     ],
+     "scores": {
+      "NOOP": 0.547,
+      "UP": 0.638,
+      "RIGHT": 0.785,
+      "DOWN": 0.091,
+      "LEFT": 0.54
+     },
+     "score_kind": "Q-values",
+     "chosen": "RIGHT",
+     "executed": "DOWN",
+     "slipped": true,
+     "next_pos": [
+      4,
+      5
+     ],
+     "step_outcome": "caught",
+     "p_success_by_action": {
+      "NOOP": 0.754,
+      "UP": 0.754,
+      "RIGHT": 0.863,
+      "DOWN": 0.164,
+      "LEFT": 0.738
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.246,
+      "UP": 0.246,
+      "RIGHT": 0.137,
+      "DOWN": 0.836,
+      "LEFT": 0.261
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.754,
+     "alt_p_capture": 0.246,
+     "chosen_p_success": 0.863,
+     "chosen_p_capture": 0.137,
+     "optimal_action_dp": "RIGHT",
+     "dp_values": {
+      "NOOP": 0.73,
+      "UP": 0.73,
+      "RIGHT": 0.839,
+      "DOWN": 0.16,
+      "LEFT": 0.739
+     },
+     "stakes": 0.699,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.754,
+      "UP": 0.754,
+      "RIGHT": 0.863,
+      "DOWN": 0.164,
+      "LEFT": 0.739
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.777,
+      "UP": 0.777,
+      "RIGHT": 0.88,
+      "DOWN": 0.174,
+      "LEFT": 0.876
+     },
+     "best_achievable_here": 0.88,
+     "judgement": "best; unlucky slip"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "slips": 1,
+   "source": "runs/main/qlearning_B_s6_traces.json.gz [B/greedy, episode seed 10078]"
+  },
+  {
+   "algo": "ppo",
+   "seed": 8,
+   "ep_seed": 10100,
+   "outcome": "caught",
+   "length": 10,
+   "route": "short",
+   "modal_route": "long",
+   "start_phase": 2,
+   "p0_success": 0.9740936043505568,
+   "p0_fail": 0.0020003167655275912,
+   "p_min": 0.23109686711597732,
+   "p_catch_last": 0.05,
+   "p_last": 0.23109686711597732,
+   "steps": [
+    [
+     3,
+     1,
+     2,
+     1,
+     2,
+     1,
+     0.0,
+     1e-05,
+     0.99987,
+     9e-05,
+     1e-05,
+     2e-05
+    ],
+    [
+     3,
+     2,
+     3,
+     1,
+     2,
+     1,
+     0.0,
+     1e-05,
+     0.99865,
+     0.00119,
+     1e-05,
+     0.00014
+    ],
+    [
+     3,
+     3,
+     0,
+     1,
+     1,
+     0,
+     0.0,
+     0.00034,
+     0.87454,
+     0.04869,
+     0.00018,
+     0.07625
+    ],
+    [
+     3,
+     3,
+     1,
+     1,
+     1,
+     0,
+     0.0,
+     1e-05,
+     0.99967,
+     0.00024,
+     1e-05,
+     6e-05
+    ],
+    [
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0.0,
+     1e-05,
+     0.99982,
+     0.00011,
+     1e-05,
+     5e-05
+    ],
+    [
+     3,
+     3,
+     3,
+     1,
+     1,
+     0,
+     0.0,
+     1e-05,
+     0.99948,
+     0.0003,
+     1e-05,
+     0.00019
+    ],
+    [
+     3,
+     3,
+     0,
+     1,
+     2,
+     1,
+     0.0,
+     0.00034,
+     0.87454,
+     0.04869,
+     0.00018,
+     0.07625
+    ],
+    [
+     3,
+     4,
+     1,
+     1,
+     1,
+     0,
+     0.0,
+     2e-05,
+     0.99945,
+     0.00029,
+     1e-05,
+     0.00023
+    ],
+    [
+     3,
+     4,
+     2,
+     1,
+     1,
+     0,
+     0.0,
+     2e-05,
+     0.99924,
+     0.00054,
+     1e-05,
+     0.0002
+    ],
+    [
+     3,
+     4,
+     3,
+     4,
+     2,
+     1,
+     0.0,
+     0.00133,
+     0.36705,
+     1e-05,
+     1e-05,
+     0.63161
+    ]
+   ],
+   "last_slipped": true,
+   "last_gap": 0.0,
+   "first_gap": 0.2944552027414373,
+   "kind": "surprising failure",
+   "p0_optimal": 0.9999820692909936,
+   "decisions": [
+    {
+     "step": 0,
+     "pos": [
+      3,
+      1
+     ],
+     "phase": 2,
+     "ghost": [
+      5,
+      5
+     ],
+     "ghost_next": [
+      4,
+      5
+     ],
+     "blocked": [
+      "DOWN",
+      "LEFT"
+     ],
+     "scores": {
+      "NOOP": 0.0,
+      "UP": 1.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "UP",
+     "executed": "RIGHT",
+     "slipped": true,
+     "next_pos": [
+      3,
+      2
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.956,
+      "UP": 0.974,
+      "RIGHT": 0.666,
+      "DOWN": 0.956,
+      "LEFT": 0.956
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.003,
+      "UP": 0.002,
+      "RIGHT": 0.026,
+      "DOWN": 0.003,
+      "LEFT": 0.003
+     },
+     "alternative": "LEFT",
+     "alt_p_success": 0.956,
+     "alt_p_capture": 0.003,
+     "chosen_p_success": 0.974,
+     "chosen_p_capture": 0.002,
+     "optimal_action_dp": "UP",
+     "dp_values": {
+      "NOOP": 0.852,
+      "UP": 0.86,
+      "RIGHT": 0.843,
+      "DOWN": 0.852,
+      "LEFT": 0.852
+     },
+     "stakes": 0.308,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.994,
+      "UP": 0.996,
+      "RIGHT": 0.951,
+      "DOWN": 0.994,
+      "LEFT": 0.994
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 1.0,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "best; slipped"
+    },
+    {
+     "step": 1,
+     "pos": [
+      3,
+      2
+     ],
+     "phase": 3,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      3,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.0,
+      "UP": 0.999,
+      "RIGHT": 0.001,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "UP",
+     "executed": "RIGHT",
+     "slipped": true,
+     "next_pos": [
+      3,
+      3
+     ],
+     "step_outcome": "continue",
+     "p_success_by_action": {
+      "NOOP": 0.588,
+      "UP": 0.588,
+      "RIGHT": 0.407,
+      "DOWN": 0.588,
+      "LEFT": 0.883
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.032,
+      "UP": 0.032,
+      "RIGHT": 0.063,
+      "DOWN": 0.032,
+      "LEFT": 0.01
+     },
+     "alternative": "LEFT",
+     "alt_p_success": 0.883,
+     "alt_p_capture": 0.01,
+     "chosen_p_success": 0.588,
+     "chosen_p_capture": 0.032,
+     "optimal_action_dp": "LEFT",
+     "dp_values": {
+      "NOOP": 0.84,
+      "UP": 0.84,
+      "RIGHT": 0.832,
+      "DOWN": 0.84,
+      "LEFT": 0.849
+     },
+     "stakes": 0.476,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.94,
+      "UP": 0.94,
+      "RIGHT": 0.897,
+      "DOWN": 0.94,
+      "LEFT": 0.982
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 1.0,
+      "UP": 1.0,
+      "RIGHT": 0.996,
+      "DOWN": 1.0,
+      "LEFT": 1.0
+     },
+     "best_achievable_here": 1.0,
+     "judgement": "poor only under the time limit (+0.294); slipped"
+    },
+    {
+     "step": 9,
+     "pos": [
+      3,
+      4
+     ],
+     "phase": 3,
+     "ghost": [
+      4,
+      5
+     ],
+     "ghost_next": [
+      3,
+      5
+     ],
+     "blocked": [
+      "UP",
+      "DOWN"
+     ],
+     "scores": {
+      "NOOP": 0.001,
+      "UP": 0.367,
+      "RIGHT": 0.0,
+      "DOWN": 0.0,
+      "LEFT": 0.632
+     },
+     "score_kind": "policy probabilities",
+     "chosen": "LEFT",
+     "executed": "RIGHT",
+     "slipped": true,
+     "next_pos": [
+      3,
+      5
+     ],
+     "step_outcome": "caught",
+     "p_success_by_action": {
+      "NOOP": 0.211,
+      "UP": 0.211,
+      "RIGHT": 0.045,
+      "DOWN": 0.211,
+      "LEFT": 0.231
+     },
+     "p_capture_by_action": {
+      "NOOP": 0.162,
+      "UP": 0.162,
+      "RIGHT": 0.821,
+      "DOWN": 0.162,
+      "LEFT": 0.12
+     },
+     "alternative": "NOOP",
+     "alt_p_success": 0.211,
+     "alt_p_capture": 0.162,
+     "chosen_p_success": 0.231,
+     "chosen_p_capture": 0.12,
+     "optimal_action_dp": "LEFT",
+     "dp_values": {
+      "NOOP": 0.741,
+      "UP": 0.741,
+      "RIGHT": 0.158,
+      "DOWN": 0.741,
+      "LEFT": 0.78
+     },
+     "stakes": 0.186,
+     "p_success_no_time_limit_by_action": {
+      "NOOP": 0.791,
+      "UP": 0.791,
+      "RIGHT": 0.169,
+      "DOWN": 0.791,
+      "LEFT": 0.831
+     },
+     "p_success_then_optimal_by_action": {
+      "NOOP": 0.89,
+      "UP": 0.89,
+      "RIGHT": 0.19,
+      "DOWN": 0.89,
+      "LEFT": 0.936
+     },
+     "best_achievable_here": 0.936,
+     "judgement": "best; unlucky slip"
+    }
+   ],
+   "path": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "slips": 4,
+   "source": "runs/main/ppo_B_s8_traces.json.gz [B/greedy, episode seed 10100]"
+  }
+ ]
+}

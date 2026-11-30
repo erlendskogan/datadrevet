@@ -1,0 +1,89 @@
+% Pre-meeting draft with the AI-prepared candidate points (saved before the Part 5 meeting of 30 Nov 2026; kept for provenance; not compiled).
+\input{preamble}
+\newcommand{\team}[1]{\colorbox{yellow!40}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{[TEAM]} #1}}}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries IT3212 Assignment 4, Part 5: Review record}\\[3pt]
+Group 50 \quad\textbullet\quad maximum 1,000 words
+\end{center}
+
+\fcolorbox{red!70!black}{red!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Draft. The team must complete it before submission.} The brief requires a \emph{human} review within the
+team. The candidate points below were prepared with AI assistance from the logged evidence, to structure the meeting;
+they are not peer feedback. In the meeting, each point must be checked against the evidence, then kept, rejected or
+rewritten, and the yellow fields filled with what members actually said. Afterwards, delete this box and any point
+the team did not endorse.}}
+
+\section*{Meeting}
+\team{Date, place, duration; attendees (names); who presented, who acted as sceptic; which files were opened
+(evidence brief, \texttt{results/*.json}, traces).}
+
+\section*{1. Strongest supporting evidence}
+\emph{Candidates:}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{The confirmation run} (brief, Table~8). Both post-hoc winners were re-trained on fresh seeds and
+evaluated on fresh episodes. Optimistic Q-learning reached 0.998 (worst seed 0.99) and PPO with entropy 0.1 reached
+0.98; tuned PPO reached 0.92 and tuned Q-learning 0.81.
+\item \textbf{The capture decomposition} (Part~4). All 390 captures in B involved a slip on the final step, and in
+87--89\% of them the final action was within 0.02 of the best. This rests on exact model-based probabilities, not on
+judgement.
+\end{enumerate}
+\team{Which one does the team consider strongest, and why? Record any disagreement.}
+
+\section*{2. A claim that goes beyond the evidence}
+\emph{Candidates:}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{``it had the best worst seed under uncertainty''} (Summary, Part~6, optimistic Q-learning). It rests
+on 15 agents, one slip level (0.2), one ghost, one map and one $Q_0$ value, and its failure difference to PPO with
+entropy 0.1 is a tie ($-0.01$ [$-0.05$, 0.00], $p=0.75$): only the worst seed separates them.
+\item \textbf{``stable seeds and readable value rows do''} (brief, Table~6, classroom demo). Explainability was
+never tested with people, and 4/10 seeds have stale all-zero rows at S2 that explain nothing.
+\end{enumerate}
+\team{Choose one, state how the brief should be weakened, and confirm that the change was made.}
+
+\section*{3. An alternative explanation}
+\emph{Candidates:}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Why optimistic $Q_0$ works.} The brief credits better \emph{coverage}. Alternative: optimism also
+changes how values are learned near the crossing (high initial values decay towards the true, risky value), so the
+long route may win by elimination rather than by being explored. \emph{Test:} compare update counts on the long
+route under $Q_0=1$ with the tuned runs.
+\item \textbf{Why entropy 0.1 helps.} The brief's probes (Table~4) favour ``keeps the safe route sampled'' over
+``changes the objective''. But one probe-1 seed looped once the bonus was removed (17\% timeouts). Alternative: the
+bonus also protects against loops late in training, a third role the probes did not separate.
+\end{enumerate}
+\team{Which alternative is most plausible to the team? Does anyone hold a different explanation?}
+
+\section*{4. Comparison with the initial predictions}
+\emph{Summary to check} (full scoring: \texttt{predictions/annotations.pdf}). Of 38 scored entries, 20 were
+supported and 18 contradicted.
+\begin{itemize}
+\item \textbf{Held:}
+  \begin{itemize}
+  \item PPO varies more across seeds (P2, by its frozen test; without the looping seed the SDs match, $p=0.21$);
+  \item the step penalty trades failures for speed (P4b--e);
+  \item tabular transfer to D1 is coordinate coincidence and fails on D2 (P7);
+  \item PPO's top action at the D2 start is DOWN (S3).
+  \end{itemize}
+\item \textbf{Failed:}
+  \begin{itemize}
+  \item which method learns fastest (P1);
+  \item the direction of the route preferences in B (P3, reversed);
+  \item the training-vs-evaluation mismatch (P5: in fact a close match);
+  \item the runtime ratio (P8, 9.5$\times$ instead of $\ge$10$\times$).
+  \end{itemize}
+\item \textbf{The initial recommendation was refined} for operation under uncertainty: Q-learning remains the
+choice, but with optimistic $Q_0=1$ (PPO with entropy 0.1 if the budget is below about 70k interactions). None of our
+pre-stated mind-changers fired literally; later probes and the confirmation run refined it.
+\item \textbf{Our testability rule for S1/S2 was flawed}: rows with at least 50 updates could still be all zero.
+\end{itemize}
+\team{Link each point chosen in 1--3 to a frozen prediction ID (for example 1a $\leftrightarrow$ P6, 2b
+$\leftrightarrow$ P3/M1b, 3a $\leftrightarrow$ M1b, 3b $\leftrightarrow$ M3) and say whether the review changes its
+verdict. What would the team predict differently next time?}
+
+\section*{Actions taken after the review}
+\team{List the edits made to the evidence brief because of this review, for example the weakened claim from
+Section~2, with section numbers.}
+
+\end{document}

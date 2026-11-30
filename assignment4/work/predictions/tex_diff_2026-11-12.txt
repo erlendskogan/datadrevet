@@ -1,0 +1,18 @@
+32c32,33
+< This sheet is never edited again. Later interpretations go in a separate annotation file that quotes it.
+---
+> This sheet is never edited again, except the AI-assistance paragraph at the end, corrected on 12 November 2026
+> (see \texttt{FROZEN.txt}). Later interpretations go in a separate annotation file that quotes it.
+282,285c283,289
+< \textbf{AI assistance.} The sheet was drafted with an AI assistant (Claude) from the assignment text and our
+< environment design, before any agent result existed. Two independent AI reviewers checked it for testability and
+< RL soundness, and their corrections were applied before freezing. The group takes responsibility for every
+< prediction and threshold.
+---
+> \textbf{AI assistance.} The group first wrote a draft of the plan and the predictions together. We then used an
+> AI assistant (Claude) to formalise that draft into this sheet. Claude proposed the numeric thresholds in the tests,
+> and we reviewed and agreed to them. We checked the formalised plan at a high level, and Claude then implemented and
+> checked the parts it depends on (the environment and the value-iteration calibration). Two independent AI
+> reviewers checked the sheet for testability and RL soundness, and their corrections were applied before freezing.
+> All of this happened before any agent result existed. The group takes responsibility for every prediction and
+> threshold.

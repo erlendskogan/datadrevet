@@ -1,0 +1,1375 @@
+{
+ "P1a": {
+  "claim": "At 25k, Q-learning mean curve success >= PPO + 0.2 in A and B",
+  "verdict": "contradicted",
+  "evidence": {
+   "qlearning/A": 0.904,
+   "qlearning/B": 0.764,
+   "ppo/A": 0.9,
+   "ppo/B": 0.928
+  }
+ },
+ "P1b": {
+  "claim": "In A, Q-learning's mean curve reaches 0.9 at an earlier checkpoint than PPO's",
+  "verdict": "contradicted",
+  "evidence": {
+   "qlearning": 25000,
+   "ppo": 15000,
+   "note": "100001 = never within 100k"
+  }
+ },
+ "P2a": {
+  "claim": "B: PPO SD of held-out success >= 2x Q-learning's",
+  "verdict": "supported",
+  "evidence": {
+   "sd_q": 0.08760549196381597,
+   "sd_ppo": 0.1875544365422121
+  }
+ },
+ "P2b": {
+  "claim": "B: PPO SD >= Q-learning SD + 0.03",
+  "verdict": "supported",
+  "evidence": {
+   "sd_q": 0.08760549196381597,
+   "sd_ppo": 0.1875544365422121
+  }
+ },
+ "P2c": {
+  "claim": "B: >=1 PPO seed mostly short (>=0.7) and >=1 mostly long (>=0.7)",
+  "verdict": "supported",
+  "evidence": {
+   "ppo_long_per_seed": [
+    0.98,
+    0.02,
+    0.04,
+    0.01,
+    0.03,
+    1.0,
+    1.0,
+    0.93,
+    0.98,
+    1.0
+   ],
+   "ppo_short_per_seed": [
+    0.005,
+    0.97,
+    0.96,
+    0.99,
+    0.97,
+    0.0,
+    0.0,
+    0.07,
+    0.005,
+    0.0
+   ]
+  }
+ },
+ "P3a": {
+  "claim": "A: short share >= 0.9 for both",
+  "verdict": "contradicted",
+  "evidence": {
+   "qlearning": 0.6,
+   "ppo": 0.9
+  }
+ },
+ "P3b": {
+  "claim": "B: Q-learning long share >= 0.6",
+  "verdict": "contradicted",
+  "evidence": 0.3
+ },
+ "P3c": {
+  "claim": "B: PPO long share <= 0.4",
+  "verdict": "contradicted",
+  "evidence": 0.599
+ },
+ "P3d": {
+  "claim": "B: PPO failure >= Q-learning failure + 0.05",
+  "verdict": "contradicted",
+  "evidence": {
+   "qlearning": 0.12400000000000003,
+   "ppo": 0.07100000000000001
+  }
+ },
+ "P4a": {
+  "claim": "Q-learning success in C in [0.80,0.90] and <= B - 0.05",
+  "verdict": "contradicted",
+  "evidence": {
+   "B": 0.8705,
+   "C": 0.7755000000000001
+  }
+ },
+ "P4b": {
+  "claim": "Q-learning failure C >= B + 0.08",
+  "verdict": "supported",
+  "evidence": {
+   "B": 0.12400000000000003,
+   "C": 0.2245
+  }
+ },
+ "P4c": {
+  "claim": "Q-learning long share in C <= 0.2",
+  "verdict": "supported",
+  "evidence": 0.0
+ },
+ "P4d": {
+  "claim": "Q-learning successful-episode length C <= B - 2",
+  "verdict": "supported",
+  "evidence": {
+   "B": 19.745074899014114,
+   "C": 12.376157460810049
+  }
+ },
+ "P4e": {
+  "claim": "PPO |success C - B| < 0.05 and successful length shorter in C",
+  "verdict": "supported",
+  "evidence": {
+   "success_B": 0.8640000000000001,
+   "success_C": 0.8254999999999999,
+   "len_B": 16.63307819377794,
+   "len_C": 11.154535953093536
+  }
+ },
+ "P5a": {
+  "claim": "B: Spearman(training return last 10k, held-out success) < 0.5 for each algorithm",
+  "verdict": "contradicted",
+  "evidence": {
+   "qlearning": {
+    "rho": 0.9483326481409007,
+    "train_return": [
+     0.6852886405959032,
+     0.7561904761904762,
+     0.7521008403361344,
+     0.819971870604782,
+     0.9105960264900662,
+     0.7130872483221476,
+     0.7894736842105263,
+     0.7731788079470199,
+     0.9693593314763231,
+     0.9948586118251928
+    ],
+    "heldout": [
+     0.73,
+     0.86,
+     0.815,
+     0.86,
+     0.975,
+     0.805,
+     0.85,
+     0.83,
+     0.98,
+     1.0
+    ]
+   },
+   "ppo": {
+    "rho": 0.8881987577639753,
+    "train_return": [
+     0.3632286995515695,
+     0.8259052924791086,
+     0.8980169971671388,
+     0.8543046357615894,
+     0.8303130148270181,
+     1.0,
+     1.0,
+     0.9874213836477987,
+     0.9863713798977853,
+     1.0
+    ],
+    "heldout": [
+     0.39,
+     0.85,
+     0.77,
+     0.845,
+     0.83,
+     1.0,
+     1.0,
+     0.985,
+     0.97,
+     1.0
+    ]
+   }
+  }
+ },
+ "P5b": {
+  "claim": "In >=1 of A,B,C the algorithm with higher training return is not the one with higher held-out success",
+  "verdict": "contradicted",
+  "evidence": {
+   "A": {
+    "train_return": {
+     "qlearning": 0.972401743218524,
+     "ppo": 0.9307326859302313
+    },
+    "heldout_success": {
+     "qlearning": 1.0,
+     "ppo": 0.9244999999999999
+    },
+    "mismatch": false
+   },
+   "B": {
+    "train_return": {
+     "qlearning": 0.8164105537998572,
+     "ppo": 0.8745561403332008
+    },
+    "heldout_success": {
+     "qlearning": 0.8705,
+     "ppo": 0.8640000000000001
+    },
+    "mismatch": false
+   },
+   "C": {
+    "train_return": {
+     "qlearning": 0.24936286903999147,
+     "ppo": 0.3756466299093962
+    },
+    "heldout_success": {
+     "qlearning": 0.7755000000000001,
+     "ppo": 0.8254999999999999
+    },
+    "mismatch": false
+   }
+  }
+ },
+ "P5-sanity": {
+  "claim": "(sanity) Q-learning training success (last 10k) < greedy held-out success, B",
+  "verdict": "supported",
+  "evidence": {
+   "train": 0.8164105537998572,
+   "heldout": 0.8705
+  }
+ },
+ "P6i": {
+  "claim": "(mind-changer) PPO B success within 0.02 of Q-learning's, SD no larger",
+  "verdict": "contradicted",
+  "evidence": {
+   "ppo": 0.8640000000000001,
+   "q": 0.8705,
+   "sd_ppo": 0.1875544365422121,
+   "sd_q": 0.08760549196381597,
+   "note": "PPO above Q-learning by more than 0.02 also counts as 'competitive'"
+  }
+ },
+ "P6ii": {
+  "claim": "(mind-changer) Q-learning mean curve success in A < 0.9 at 25k",
+  "verdict": "contradicted",
+  "evidence": 0.9039999999999999
+ },
+ "P6iii": {
+  "claim": "(mind-changer) PPO >= 0.8 success on both unseen maps",
+  "verdict": "contradicted",
+  "evidence": {
+   "D1": 0.375,
+   "D2": 0.19249999999999998
+  }
+ },
+ "P7a": {
+  "claim": "Q D1 success within +-0.15 of 0.87 x B short share; long-route seeds time out >= 90% on D1",
+  "verdict": "supported",
+  "evidence": {
+   "D1_success": 0.544,
+   "pred": 0.57072,
+   "long_seeds": [
+    4,
+    8,
+    9
+   ],
+   "their_D1_timeout": [
+    0.995,
+    1.0,
+    0.995
+   ],
+   "second_half_untestable": false
+  }
+ },
+ "P7b": {
+  "claim": "Q D2 success <= 0.1 and timeouts >= 0.9",
+  "verdict": "supported",
+  "evidence": {
+   "success": 0.022000000000000002,
+   "timeout": 0.9285
+  }
+ },
+ "P7c": {
+  "claim": "PPO D1 success <= PPO B success - 0.2",
+  "verdict": "supported",
+  "evidence": {
+   "B": 0.8640000000000001,
+   "D1": 0.375
+  }
+ },
+ "P7d": {
+  "claim": "PPO D2 success <= 0.3 and > Q D2",
+  "verdict": "supported",
+  "evidence": {
+   "ppo": 0.19249999999999998,
+   "q": 0.022000000000000002
+  }
+ },
+ "P8": {
+  "claim": "PPO training wall-clock >= 10x Q-learning's",
+  "verdict": "contradicted",
+  "evidence": {
+   "ratio": 9.508935625495539,
+   "q_s": 3.191212134998447,
+   "ppo_s": 30.345030759000412
+  }
+ },
+ "M1a": {
+  "claim": "Constant eps=0.3: Q greedy long share >= tuned",
+  "verdict": "supported",
+  "evidence": {
+   "const0.3": 0.4,
+   "tuned": 0.2
+  }
+ },
+ "M1b": {
+  "claim": "10% decay long share < 90% decay long share",
+  "verdict": "contradicted",
+  "evidence": {
+   "10%": 0.2,
+   "90%": 0.0,
+   "note": "tuned config already decays over 10%; the 'fast' variant is identical to the tuned one"
+  }
+ },
+ "M2": {
+  "claim": "gamma=0.9: higher failure and much lower long share, both algorithms",
+  "verdict": "contradicted",
+  "evidence": {
+   "qlearning": {
+    "fail_0.9": 0.175,
+    "fail_0.99": 0.145,
+    "long_0.9": 0.2,
+    "long_0.99": 0.2,
+    "ok": false
+   },
+   "ppo": {
+    "fail_0.9": 0.252,
+    "fail_0.99": 0.138,
+    "long_0.9": 0.004,
+    "long_0.99": 0.21600000000000003,
+    "ok": true
+   }
+  }
+ },
+ "M3a": {
+  "claim": "ent 0.03 and 0.1 each give higher long share than 0",
+  "verdict": "supported",
+  "evidence": {
+   "0": 0.187,
+   "0.03": 0.604,
+   "0.1": 1.0
+  }
+ },
+ "M3b": {
+  "claim": "ent 0.1 lowers argmax success by <= 0.05 but sampled success by > 0.05 (vs tuned)",
+  "verdict": "contradicted",
+  "evidence": {
+   "argmax_tuned": 0.7369999999999999,
+   "argmax_0.1": 1.0,
+   "sampled_tuned": 0.7230000000000001,
+   "sampled_0.1": 1.0
+  }
+ },
+ "M4a": {
+  "claim": "PPO lr=1e-2 larger SD of held-out success than tuned",
+  "verdict": "supported",
+  "evidence": {
+   "sd_1e-2": 0.37027692339653034,
+   "sd_tuned": 0.19658331567048104
+  }
+ },
+ "M4b": {
+  "claim": "PPO lr=1e-4 mean curve has not reached 0.9 by 100k",
+  "verdict": "supported",
+  "evidence": {
+   "max_mean_curve": 0.8
+  }
+ },
+ "M4c": {
+  "claim": "Q alpha=0.8 lower B success than alpha=0.1",
+  "verdict": "supported",
+  "evidence": {
+   "0.8": 0.238,
+   "0.1": 0.4029999999999999
+  }
+ },
+ "M5a": {
+  "claim": "1 epoch lower curve success at 25k than 10",
+  "verdict": "supported",
+  "evidence": {
+   "1": 0.6799999999999999,
+   "10": 0.8560000000000001
+  }
+ },
+ "M5b": {
+  "claim": "40 epochs: higher clip fraction and larger success SD than 10",
+  "verdict": "supported",
+  "evidence": {
+   "clip_40": 0.37209179687500005,
+   "clip_10": 0.19008984375000001,
+   "sd_40": 0.11412712210513326,
+   "sd_10": 0.09117291264405233
+  }
+ },
+ "S1": {
+  "claim": "Q: LEFT in >=70% of testable seeds; PPO: RIGHT top in >=6/10",
+  "verdict": "contradicted",
+  "evidence": {
+   "q": [
+    {
+     "seed": 0,
+     "Q": [
+      0.4815,
+      0.454,
+      0.6802,
+      0.5171,
+      0.5045
+     ],
+     "N": [
+      74,
+      74,
+      4805,
+      85,
+      77
+     ],
+     "testable": true,
+     "argmax_set": [
+      "RIGHT"
+     ]
+    },
+    {
+     "seed": 1,
+     "Q": [
+      0.3214,
+      0.3316,
+      0.388,
+      0.4163,
+      0.6902
+     ],
+     "N": [
+      53,
+      68,
+      57,
+      62,
+      2098
+     ],
+     "testable": true,
+     "argmax_set": [
+      "LEFT"
+     ]
+    },
+    {
+     "seed": 2,
+     "Q": [
+      0.2544,
+      0.1326,
+      0.2625,
+      0.6667,
+      0.2103
+     ],
+     "N": [
+      64,
+      66,
+      47,
+      923,
+      44
+     ],
+     "testable": true,
+     "argmax_set": [
+      "DOWN"
+     ]
+    },
+    {
+     "seed": 3,
+     "Q": [
+      0.3842,
+      0.5039,
+      0.752,
+      0.2959,
+      0.3835
+     ],
+     "N": [
+      63,
+      39,
+      1437,
+      22,
+      42
+     ],
+     "testable": true,
+     "argmax_set": [
+      "RIGHT"
+     ]
+    },
+    {
+     "seed": 4,
+     "Q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0096,
+      0.0
+     ],
+     "N": [
+      27,
+      19,
+      18,
+      30,
+      23
+     ],
+     "testable": true,
+     "argmax_set": [
+      "DOWN"
+     ]
+    },
+    {
+     "seed": 5,
+     "Q": [
+      0.5199,
+      0.5458,
+      0.749,
+      0.5254,
+      0.6117
+     ],
+     "N": [
+      112,
+      118,
+      5607,
+      112,
+      175
+     ],
+     "testable": true,
+     "argmax_set": [
+      "RIGHT"
+     ]
+    },
+    {
+     "seed": 6,
+     "Q": [
+      0.3294,
+      0.4214,
+      0.672,
+      0.3641,
+      0.475
+     ],
+     "N": [
+      66,
+      52,
+      1756,
+      34,
+      49
+     ],
+     "testable": true,
+     "argmax_set": [
+      "RIGHT"
+     ]
+    },
+    {
+     "seed": 7,
+     "Q": [
+      0.2953,
+      0.2365,
+      0.2198,
+      0.2542,
+      0.6797
+     ],
+     "N": [
+      67,
+      80,
+      74,
+      70,
+      1209
+     ],
+     "testable": true,
+     "argmax_set": [
+      "LEFT"
+     ]
+    },
+    {
+     "seed": 8,
+     "Q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "N": [
+      24,
+      34,
+      19,
+      27,
+      20
+     ],
+     "testable": true,
+     "argmax_set": [
+      "DOWN",
+      "LEFT",
+      "NOOP",
+      "RIGHT",
+      "UP"
+     ]
+    },
+    {
+     "seed": 9,
+     "Q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "N": [
+      58,
+      53,
+      51,
+      69,
+      54
+     ],
+     "testable": true,
+     "argmax_set": [
+      "DOWN"
+     ]
+    }
+   ],
+   "ppo": [
+    {
+     "seed": 0,
+     "probs": {
+      "NOOP": 0.0013000000035390258,
+      "UP": 0.5831000208854675,
+      "RIGHT": 0.0005000000237487257,
+      "DOWN": 9.999999747378752e-05,
+      "LEFT": 0.41510000824928284
+     },
+     "top": "UP",
+     "value": 0.47233033180236816
+    },
+    {
+     "seed": 1,
+     "probs": {
+      "NOOP": 0.0005000000237487257,
+      "UP": 0.0017999999690800905,
+      "RIGHT": 0.9973000288009644,
+      "DOWN": 0.00019999999494757503,
+      "LEFT": 9.999999747378752e-05
+     },
+     "top": "RIGHT",
+     "value": 0.6809638142585754
+    },
+    {
+     "seed": 2,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.9994999766349792,
+      "DOWN": 0.0005000000237487257,
+      "LEFT": 0.0
+     },
+     "top": "RIGHT",
+     "value": 0.8329871892929077
+    },
+    {
+     "seed": 3,
+     "probs": {
+      "NOOP": 0.014700000174343586,
+      "UP": 0.05260000005364418,
+      "RIGHT": 0.6581000089645386,
+      "DOWN": 0.274399995803833,
+      "LEFT": 9.999999747378752e-05
+     },
+     "top": "RIGHT",
+     "value": 0.711301326751709
+    },
+    {
+     "seed": 4,
+     "probs": {
+      "NOOP": 0.0012000000569969416,
+      "UP": 0.03620000183582306,
+      "RIGHT": 0.9438999891281128,
+      "DOWN": 0.01269999984651804,
+      "LEFT": 0.006000000052154064
+     },
+     "top": "RIGHT",
+     "value": 0.8308582305908203
+    },
+    {
+     "seed": 5,
+     "probs": {
+      "NOOP": 0.001500000013038516,
+      "UP": 0.003700000001117587,
+      "RIGHT": 0.0,
+      "DOWN": 9.999999747378752e-05,
+      "LEFT": 0.994700014591217
+     },
+     "top": "LEFT",
+     "value": 0.8587697744369507
+    },
+    {
+     "seed": 6,
+     "probs": {
+      "NOOP": 0.0003000000142492354,
+      "UP": 0.09059999883174896,
+      "RIGHT": 0.0010000000474974513,
+      "DOWN": 0.010499999858438969,
+      "LEFT": 0.8974999785423279
+     },
+     "top": "LEFT",
+     "value": 0.827090859413147
+    },
+    {
+     "seed": 7,
+     "probs": {
+      "NOOP": 0.0006000000284984708,
+      "UP": 0.0,
+      "RIGHT": 0.9993000030517578,
+      "DOWN": 9.999999747378752e-05,
+      "LEFT": 9.999999747378752e-05
+     },
+     "top": "RIGHT",
+     "value": 0.8099912405014038
+    },
+    {
+     "seed": 8,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.9991999864578247,
+      "RIGHT": 0.0005000000237487257,
+      "DOWN": 0.0,
+      "LEFT": 0.00019999999494757503
+     },
+     "top": "UP",
+     "value": 0.6876206398010254
+    },
+    {
+     "seed": 9,
+     "probs": {
+      "NOOP": 0.003000000026077032,
+      "UP": 0.2320999950170517,
+      "RIGHT": 9.999999747378752e-05,
+      "DOWN": 0.0,
+      "LEFT": 0.7648000121116638
+     },
+     "top": "LEFT",
+     "value": 0.8222953677177429
+    }
+   ],
+   "q_testable": 10,
+   "q_left_share": 0.2,
+   "ppo_right_count": 5
+  },
+  "q_half": "contradicted",
+  "ppo_half": "contradicted"
+ },
+ "S2": {
+  "claim": "Q: RIGHT in no testable seed (control); PPO: P(RIGHT) >= 0.2 in >= 3/10",
+  "verdict": "contradicted",
+  "evidence": {
+   "q": [
+    {
+     "seed": 0,
+     "Q": [
+      0.085,
+      0.0944,
+      0.0,
+      0.1145,
+      0.9227
+     ],
+     "N": [
+      23,
+      27,
+      18,
+      28,
+      256
+     ],
+     "testable": true,
+     "argmax_set": [
+      "LEFT"
+     ]
+    },
+    {
+     "seed": 1,
+     "Q": [
+      0.9255,
+      0.0,
+      0.0,
+      0.0,
+      0.047
+     ],
+     "N": [
+      141,
+      38,
+      33,
+      26,
+      42
+     ],
+     "testable": true,
+     "argmax_set": [
+      "NOOP"
+     ]
+    },
+    {
+     "seed": 2,
+     "Q": [
+      0.9227,
+      0.1711,
+      0.0,
+      0.0899,
+      0.2087
+     ],
+     "N": [
+      245,
+      27,
+      25,
+      38,
+      39
+     ],
+     "testable": true,
+     "argmax_set": [
+      "NOOP"
+     ]
+    },
+    {
+     "seed": 3,
+     "Q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "N": [
+      46,
+      43,
+      46,
+      44,
+      49
+     ],
+     "testable": true,
+     "argmax_set": [
+      "DOWN",
+      "LEFT",
+      "NOOP",
+      "RIGHT",
+      "UP"
+     ]
+    },
+    {
+     "seed": 4,
+     "Q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "N": [
+      70,
+      67,
+      80,
+      69,
+      61
+     ],
+     "testable": true,
+     "argmax_set": [
+      "DOWN",
+      "LEFT",
+      "NOOP",
+      "RIGHT",
+      "UP"
+     ]
+    },
+    {
+     "seed": 5,
+     "Q": [
+      0.0419,
+      0.0374,
+      0.0,
+      0.0278,
+      0.9131
+     ],
+     "N": [
+      77,
+      75,
+      59,
+      63,
+      145
+     ],
+     "testable": true,
+     "argmax_set": [
+      "LEFT"
+     ]
+    },
+    {
+     "seed": 6,
+     "Q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "N": [
+      57,
+      52,
+      32,
+      44,
+      39
+     ],
+     "testable": true,
+     "argmax_set": [
+      "DOWN",
+      "LEFT",
+      "NOOP",
+      "RIGHT",
+      "UP"
+     ]
+    },
+    {
+     "seed": 7,
+     "Q": [
+      0.0466,
+      0.0909,
+      0.0,
+      0.932,
+      0.047
+     ],
+     "N": [
+      34,
+      50,
+      39,
+      261,
+      34
+     ],
+     "testable": true,
+     "argmax_set": [
+      "DOWN"
+     ]
+    },
+    {
+     "seed": 8,
+     "Q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "N": [
+      24,
+      27,
+      22,
+      19,
+      27
+     ],
+     "testable": true,
+     "argmax_set": [
+      "DOWN",
+      "LEFT",
+      "NOOP",
+      "RIGHT",
+      "UP"
+     ]
+    },
+    {
+     "seed": 9,
+     "Q": [
+      0.0882,
+      0.0452,
+      0.0,
+      0.1678,
+      0.9037
+     ],
+     "N": [
+      39,
+      42,
+      41,
+      45,
+      197
+     ],
+     "testable": true,
+     "argmax_set": [
+      "LEFT"
+     ]
+    }
+   ],
+   "ppo": [
+    {
+     "seed": 0,
+     "probs": {
+      "NOOP": 0.0006000000284984708,
+      "UP": 0.7585999965667725,
+      "RIGHT": 0.22859999537467957,
+      "DOWN": 0.0,
+      "LEFT": 0.012199999764561653
+     },
+     "top": "UP",
+     "value": 0.8627701997756958
+    },
+    {
+     "seed": 1,
+     "probs": {
+      "NOOP": 0.0003000000142492354,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.9997000098228455,
+      "LEFT": 0.0
+     },
+     "top": "DOWN",
+     "value": 0.9326741099357605
+    },
+    {
+     "seed": 2,
+     "probs": {
+      "NOOP": 0.00019999999494757503,
+      "UP": 0.00019999999494757503,
+      "RIGHT": 9.999999747378752e-05,
+      "DOWN": 0.9995999932289124,
+      "LEFT": 0.0
+     },
+     "top": "DOWN",
+     "value": 0.9411239624023438
+    },
+    {
+     "seed": 3,
+     "probs": {
+      "NOOP": 0.00019999999494757503,
+      "UP": 0.00039999998989515007,
+      "RIGHT": 0.9994000196456909,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "top": "RIGHT",
+     "value": 0.94199138879776
+    },
+    {
+     "seed": 4,
+     "probs": {
+      "NOOP": 0.00019999999494757503,
+      "UP": 9.999999747378752e-05,
+      "RIGHT": 0.0,
+      "DOWN": 0.9995999932289124,
+      "LEFT": 0.0
+     },
+     "top": "DOWN",
+     "value": 0.3480674922466278
+    },
+    {
+     "seed": 5,
+     "probs": {
+      "NOOP": 0.0010000000474974513,
+      "UP": 0.0005000000237487257,
+      "RIGHT": 0.0026000000070780516,
+      "DOWN": 0.9958999752998352,
+      "LEFT": 0.0
+     },
+     "top": "DOWN",
+     "value": 0.9386603236198425
+    },
+    {
+     "seed": 6,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0003000000142492354,
+      "DOWN": 0.9995999932289124,
+      "LEFT": 0.0
+     },
+     "top": "DOWN",
+     "value": 0.9424348473548889
+    },
+    {
+     "seed": 7,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 1.0,
+      "LEFT": 0.0
+     },
+     "top": "DOWN",
+     "value": 0.9433806538581848
+    },
+    {
+     "seed": 8,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 1.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "top": "RIGHT",
+     "value": 4.377216100692749e-08
+    },
+    {
+     "seed": 9,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 1.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "top": "RIGHT",
+     "value": 0.0003020353615283966
+    }
+   ],
+   "q_testable": 10,
+   "ppo_count_p_right_ge_0.2": 4
+  },
+  "q_half": "contradicted",
+  "ppo_half": "supported"
+ },
+ "S3": {
+  "claim": "Q: no first action > 0.4 share (control); PPO: DOWN top in >=5/10 and LEFT in <=3/10",
+  "verdict": "supported",
+  "evidence": {
+   "q_first_actions": [
+    {
+     "seed": 0,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    },
+    {
+     "seed": 1,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    },
+    {
+     "seed": 2,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    },
+    {
+     "seed": 3,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    },
+    {
+     "seed": 4,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    },
+    {
+     "seed": 5,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    },
+    {
+     "seed": 6,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    },
+    {
+     "seed": 7,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    },
+    {
+     "seed": 8,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    },
+    {
+     "seed": 9,
+     "n": 54,
+     "shares": {
+      "NOOP": 0.222,
+      "UP": 0.093,
+      "RIGHT": 0.241,
+      "DOWN": 0.167,
+      "LEFT": 0.278
+     },
+     "max_share": 0.2777777777777778
+    }
+   ],
+   "ppo": [
+    {
+     "seed": 0,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 1.0,
+      "DOWN": 0.0,
+      "LEFT": 0.0
+     },
+     "top": "RIGHT",
+     "value": 0.5156254768371582
+    },
+    {
+     "seed": 1,
+     "probs": {
+      "NOOP": 0.10909999907016754,
+      "UP": 0.009800000116229057,
+      "RIGHT": 0.01119999960064888,
+      "DOWN": 0.18459999561309814,
+      "LEFT": 0.6851999759674072
+     },
+     "top": "LEFT",
+     "value": 0.8078506588935852
+    },
+    {
+     "seed": 2,
+     "probs": {
+      "NOOP": 9.999999747378752e-05,
+      "UP": 0.0,
+      "RIGHT": 0.016599999740719795,
+      "DOWN": 0.983299970626831,
+      "LEFT": 0.0
+     },
+     "top": "DOWN",
+     "value": 1.03375244140625
+    },
+    {
+     "seed": 3,
+     "probs": {
+      "NOOP": 0.007899999618530273,
+      "UP": 0.015399999916553497,
+      "RIGHT": 0.70169997215271,
+      "DOWN": 0.2750000059604645,
+      "LEFT": 0.0
+     },
+     "top": "RIGHT",
+     "value": 0.9180318117141724
+    },
+    {
+     "seed": 4,
+     "probs": {
+      "NOOP": 0.016200000420212746,
+      "UP": 0.03370000049471855,
+      "RIGHT": 0.4392000138759613,
+      "DOWN": 0.5015000104904175,
+      "LEFT": 0.009399999864399433
+     },
+     "top": "DOWN",
+     "value": 0.9615172147750854
+    },
+    {
+     "seed": 5,
+     "probs": {
+      "NOOP": 0.0027000000700354576,
+      "UP": 0.0,
+      "RIGHT": 0.0007999999797903001,
+      "DOWN": 0.9952999949455261,
+      "LEFT": 0.0012000000569969416
+     },
+     "top": "DOWN",
+     "value": 1.0177916288375854
+    },
+    {
+     "seed": 6,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.00039999998989515007,
+      "DOWN": 0.9995999932289124,
+      "LEFT": 9.999999747378752e-05
+     },
+     "top": "DOWN",
+     "value": 0.9934639930725098
+    },
+    {
+     "seed": 7,
+     "probs": {
+      "NOOP": 9.999999747378752e-05,
+      "UP": 0.0010999999940395355,
+      "RIGHT": 0.23399999737739563,
+      "DOWN": 0.7630000114440918,
+      "LEFT": 0.0017000000225380063
+     },
+     "top": "DOWN",
+     "value": 0.9913650751113892
+    },
+    {
+     "seed": 8,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.010300000198185444,
+      "DOWN": 0.9896000027656555,
+      "LEFT": 0.0
+     },
+     "top": "DOWN",
+     "value": 0.9859970808029175
+    },
+    {
+     "seed": 9,
+     "probs": {
+      "NOOP": 0.0,
+      "UP": 0.0,
+      "RIGHT": 0.0,
+      "DOWN": 0.9998999834060669,
+      "LEFT": 0.0
+     },
+     "top": "DOWN",
+     "value": 0.9940208196640015
+    }
+   ],
+   "ppo_down": 7,
+   "ppo_left": 1
+  },
+  "q_half": "supported",
+  "ppo_half": "supported"
+ }
+}

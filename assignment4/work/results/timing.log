@@ -1,0 +1,6 @@
+qlearning {'seed': 0, 'train_wall_s': 3.3330307500000345, 'cpu_s_total': 3.332396602, 'final_eval_wall_s_200eps': 0.09737085000961088}
+qlearning {'seed': 1, 'train_wall_s': 3.194371952995425, 'cpu_s_total': 3.1928523440000003, 'final_eval_wall_s_200eps': 0.09516944400093053}
+qlearning {'seed': 2, 'train_wall_s': 3.0462337019998813, 'cpu_s_total': 3.045742957, 'final_eval_wall_s_200eps': 0.10516013800224755}
+ppo {'seed': 0, 'train_wall_s': 30.190775274008047, 'cpu_s_total': 30.172958497000003, 'final_eval_wall_s_200eps': 2.1423842109943507}
+ppo {'seed': 1, 'train_wall_s': 29.827860645993496, 'cpu_s_total': 29.823198575000006, 'final_eval_wall_s_200eps': 0.6693913469935069}
+ppo {'seed': 2, 'train_wall_s': 31.016456356999697, 'cpu_s_total': 31.002634887, 'final_eval_wall_s_200eps': 0.6527817010064609}

@@ -1,0 +1,160 @@
+{
+ "q0opt": {
+  "success": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "failure": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "timeout": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "route_long": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "tuned_seeds0_4": {
+  "success": [
+   0.73,
+   0.86,
+   0.815,
+   0.86,
+   0.975
+  ],
+  "failure": [
+   0.265,
+   0.14,
+   0.18,
+   0.14,
+   0.0
+  ],
+  "timeout": [
+   0.005,
+   0.0,
+   0.005,
+   0.0,
+   0.025
+  ],
+  "route_long": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "mean_long": 1.0,
+ "verdict": "coverage supported",
+ "alpha_loop_check": [
+  {
+   "alpha": 0.1,
+   "seed": 0,
+   "timeout": 0.935,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.1,
+   "seed": 1,
+   "timeout": 0.76,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.1,
+   "seed": 2,
+   "timeout": 0.005,
+   "loop_phases": 0
+  },
+  {
+   "alpha": 0.1,
+   "seed": 3,
+   "timeout": 0.99,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.1,
+   "seed": 4,
+   "timeout": 0.02,
+   "loop_phases": 0
+  },
+  {
+   "alpha": 0.3,
+   "seed": 0,
+   "timeout": 0.0,
+   "loop_phases": 0
+  },
+  {
+   "alpha": 0.3,
+   "seed": 1,
+   "timeout": 0.32,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.3,
+   "seed": 2,
+   "timeout": 0.985,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.3,
+   "seed": 3,
+   "timeout": 0.965,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.3,
+   "seed": 4,
+   "timeout": 0.005,
+   "loop_phases": 0
+  },
+  {
+   "alpha": 0.8,
+   "seed": 0,
+   "timeout": 0.35,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.8,
+   "seed": 1,
+   "timeout": 0.87,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.8,
+   "seed": 2,
+   "timeout": 0.74,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.8,
+   "seed": 3,
+   "timeout": 0.96,
+   "loop_phases": 4
+  },
+  {
+   "alpha": 0.8,
+   "seed": 4,
+   "timeout": 0.0,
+   "loop_phases": 0
+  }
+ ],
+ "alpha_loop_summary": {
+  "agents_timeout_ge_0.2": 10,
+  "of_which_greedy_loop": 10
+ }
+}
