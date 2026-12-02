@@ -1,0 +1,18 @@
+{
+ "plan": "predictions/diagnostic_power_plan.md",
+ "train_seeds": [
+  200,
+  279
+ ],
+ "eval_seeds": "10000-10199",
+ "d_long_seed_share": 0.0,
+ "d_ci95_newcombe": [
+  -0.1367299816844082,
+  0.1367299816844082
+ ],
+ "fisher_p_one_sided": 0.5701923798251548,
+ "fisher_p_two_sided": 1.0,
+ "verdict": "consistent with H2 (no maximisation-bias effect of 0.3 or more)"
+}
+Q-learning {'n': 80, 'long_seeds': 22, 'mean_long_share': 0.2768125, 'success': 0.8239375000000001, 'failure': 0.1444375, 'timeout': 0.031625}
+Double Q {'n': 80, 'long_seeds': 22, 'mean_long_share': 0.2720625, 'success': 0.8223125, 'failure': 0.16075, 'timeout': 0.0169375}

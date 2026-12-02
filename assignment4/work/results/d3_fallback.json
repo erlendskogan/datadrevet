@@ -1,0 +1,762 @@
+{
+ "plan": "predictions/d3_fallback_plan.md",
+ "eval_episodes": "10000-10199",
+ "ppo_ent0.1": {
+  "n": 50,
+  "success": 0.0001,
+  "failure": 0.47100000000000003,
+  "timeout": 0.5289,
+  "best_agent_success": 0.005,
+  "per_agent": [
+   {
+    "group": "confirm",
+    "seed": 10,
+    "success": 0.0,
+    "failure": 0.045,
+    "timeout": 0.955
+   },
+   {
+    "group": "confirm",
+    "seed": 11,
+    "success": 0.005,
+    "failure": 0.82,
+    "timeout": 0.175
+   },
+   {
+    "group": "confirm",
+    "seed": 12,
+    "success": 0.0,
+    "failure": 0.05,
+    "timeout": 0.95
+   },
+   {
+    "group": "confirm",
+    "seed": 13,
+    "success": 0.0,
+    "failure": 0.22,
+    "timeout": 0.78
+   },
+   {
+    "group": "confirm",
+    "seed": 14,
+    "success": 0.0,
+    "failure": 0.795,
+    "timeout": 0.205
+   },
+   {
+    "group": "confirm",
+    "seed": 15,
+    "success": 0.0,
+    "failure": 0.3,
+    "timeout": 0.7
+   },
+   {
+    "group": "confirm",
+    "seed": 16,
+    "success": 0.0,
+    "failure": 1.0,
+    "timeout": 0.0
+   },
+   {
+    "group": "confirm",
+    "seed": 17,
+    "success": 0.0,
+    "failure": 0.095,
+    "timeout": 0.905
+   },
+   {
+    "group": "confirm",
+    "seed": 18,
+    "success": 0.0,
+    "failure": 0.765,
+    "timeout": 0.235
+   },
+   {
+    "group": "confirm",
+    "seed": 19,
+    "success": 0.0,
+    "failure": 0.835,
+    "timeout": 0.165
+   },
+   {
+    "group": "final_round",
+    "seed": 300,
+    "success": 0.0,
+    "failure": 0.24,
+    "timeout": 0.76
+   },
+   {
+    "group": "final_round",
+    "seed": 301,
+    "success": 0.0,
+    "failure": 0.85,
+    "timeout": 0.15
+   },
+   {
+    "group": "final_round",
+    "seed": 302,
+    "success": 0.0,
+    "failure": 0.855,
+    "timeout": 0.145
+   },
+   {
+    "group": "final_round",
+    "seed": 303,
+    "success": 0.0,
+    "failure": 0.33,
+    "timeout": 0.67
+   },
+   {
+    "group": "final_round",
+    "seed": 304,
+    "success": 0.0,
+    "failure": 0.585,
+    "timeout": 0.415
+   },
+   {
+    "group": "final_round",
+    "seed": 305,
+    "success": 0.0,
+    "failure": 0.435,
+    "timeout": 0.565
+   },
+   {
+    "group": "final_round",
+    "seed": 306,
+    "success": 0.0,
+    "failure": 0.855,
+    "timeout": 0.145
+   },
+   {
+    "group": "final_round",
+    "seed": 307,
+    "success": 0.0,
+    "failure": 0.08,
+    "timeout": 0.92
+   },
+   {
+    "group": "final_round",
+    "seed": 308,
+    "success": 0.0,
+    "failure": 0.61,
+    "timeout": 0.39
+   },
+   {
+    "group": "final_round",
+    "seed": 309,
+    "success": 0.0,
+    "failure": 0.005,
+    "timeout": 0.995
+   },
+   {
+    "group": "final_round",
+    "seed": 310,
+    "success": 0.0,
+    "failure": 0.455,
+    "timeout": 0.545
+   },
+   {
+    "group": "final_round",
+    "seed": 311,
+    "success": 0.0,
+    "failure": 0.86,
+    "timeout": 0.14
+   },
+   {
+    "group": "final_round",
+    "seed": 312,
+    "success": 0.0,
+    "failure": 0.855,
+    "timeout": 0.145
+   },
+   {
+    "group": "final_round",
+    "seed": 313,
+    "success": 0.0,
+    "failure": 0.065,
+    "timeout": 0.935
+   },
+   {
+    "group": "final_round",
+    "seed": 314,
+    "success": 0.0,
+    "failure": 0.73,
+    "timeout": 0.27
+   },
+   {
+    "group": "final_round",
+    "seed": 315,
+    "success": 0.0,
+    "failure": 0.0,
+    "timeout": 1.0
+   },
+   {
+    "group": "final_round",
+    "seed": 316,
+    "success": 0.0,
+    "failure": 0.585,
+    "timeout": 0.415
+   },
+   {
+    "group": "final_round",
+    "seed": 317,
+    "success": 0.0,
+    "failure": 1.0,
+    "timeout": 0.0
+   },
+   {
+    "group": "final_round",
+    "seed": 318,
+    "success": 0.0,
+    "failure": 0.015,
+    "timeout": 0.985
+   },
+   {
+    "group": "final_round",
+    "seed": 319,
+    "success": 0.0,
+    "failure": 0.11,
+    "timeout": 0.89
+   },
+   {
+    "group": "final_round",
+    "seed": 320,
+    "success": 0.0,
+    "failure": 0.61,
+    "timeout": 0.39
+   },
+   {
+    "group": "final_round",
+    "seed": 321,
+    "success": 0.0,
+    "failure": 0.845,
+    "timeout": 0.155
+   },
+   {
+    "group": "final_round",
+    "seed": 322,
+    "success": 0.0,
+    "failure": 0.835,
+    "timeout": 0.165
+   },
+   {
+    "group": "final_round",
+    "seed": 323,
+    "success": 0.0,
+    "failure": 0.035,
+    "timeout": 0.965
+   },
+   {
+    "group": "final_round",
+    "seed": 324,
+    "success": 0.0,
+    "failure": 0.005,
+    "timeout": 0.995
+   },
+   {
+    "group": "final_round",
+    "seed": 325,
+    "success": 0.0,
+    "failure": 0.155,
+    "timeout": 0.845
+   },
+   {
+    "group": "final_round",
+    "seed": 326,
+    "success": 0.0,
+    "failure": 0.855,
+    "timeout": 0.145
+   },
+   {
+    "group": "final_round",
+    "seed": 327,
+    "success": 0.0,
+    "failure": 0.28,
+    "timeout": 0.72
+   },
+   {
+    "group": "final_round",
+    "seed": 328,
+    "success": 0.0,
+    "failure": 0.985,
+    "timeout": 0.015
+   },
+   {
+    "group": "final_round",
+    "seed": 329,
+    "success": 0.0,
+    "failure": 0.855,
+    "timeout": 0.145
+   },
+   {
+    "group": "final_round",
+    "seed": 330,
+    "success": 0.0,
+    "failure": 0.59,
+    "timeout": 0.41
+   },
+   {
+    "group": "final_round",
+    "seed": 331,
+    "success": 0.0,
+    "failure": 0.0,
+    "timeout": 1.0
+   },
+   {
+    "group": "final_round",
+    "seed": 332,
+    "success": 0.0,
+    "failure": 0.015,
+    "timeout": 0.985
+   },
+   {
+    "group": "final_round",
+    "seed": 333,
+    "success": 0.0,
+    "failure": 0.85,
+    "timeout": 0.15
+   },
+   {
+    "group": "final_round",
+    "seed": 334,
+    "success": 0.0,
+    "failure": 0.015,
+    "timeout": 0.985
+   },
+   {
+    "group": "final_round",
+    "seed": 335,
+    "success": 0.0,
+    "failure": 0.855,
+    "timeout": 0.145
+   },
+   {
+    "group": "final_round",
+    "seed": 336,
+    "success": 0.0,
+    "failure": 0.545,
+    "timeout": 0.455
+   },
+   {
+    "group": "final_round",
+    "seed": 337,
+    "success": 0.0,
+    "failure": 0.615,
+    "timeout": 0.385
+   },
+   {
+    "group": "final_round",
+    "seed": 338,
+    "success": 0.0,
+    "failure": 0.145,
+    "timeout": 0.855
+   },
+   {
+    "group": "final_round",
+    "seed": 339,
+    "success": 0.0,
+    "failure": 0.015,
+    "timeout": 0.985
+   }
+  ]
+ },
+ "optimistic_q": {
+  "n": 50,
+  "success": 0.0053,
+  "failure": 0.26780000000000004,
+  "timeout": 0.7269,
+  "best_agent_success": 0.015,
+  "per_agent": [
+   {
+    "group": "confirm",
+    "seed": 10,
+    "success": 0.005,
+    "failure": 0.22,
+    "timeout": 0.775
+   },
+   {
+    "group": "confirm",
+    "seed": 11,
+    "success": 0.01,
+    "failure": 0.215,
+    "timeout": 0.775
+   },
+   {
+    "group": "confirm",
+    "seed": 12,
+    "success": 0.005,
+    "failure": 0.34,
+    "timeout": 0.655
+   },
+   {
+    "group": "confirm",
+    "seed": 13,
+    "success": 0.01,
+    "failure": 0.22,
+    "timeout": 0.77
+   },
+   {
+    "group": "confirm",
+    "seed": 14,
+    "success": 0.005,
+    "failure": 0.215,
+    "timeout": 0.78
+   },
+   {
+    "group": "confirm",
+    "seed": 15,
+    "success": 0.005,
+    "failure": 0.29,
+    "timeout": 0.705
+   },
+   {
+    "group": "confirm",
+    "seed": 16,
+    "success": 0.005,
+    "failure": 0.34,
+    "timeout": 0.655
+   },
+   {
+    "group": "confirm",
+    "seed": 17,
+    "success": 0.01,
+    "failure": 0.25,
+    "timeout": 0.74
+   },
+   {
+    "group": "confirm",
+    "seed": 18,
+    "success": 0.005,
+    "failure": 0.305,
+    "timeout": 0.69
+   },
+   {
+    "group": "confirm",
+    "seed": 19,
+    "success": 0.005,
+    "failure": 0.22,
+    "timeout": 0.775
+   },
+   {
+    "group": "final_round",
+    "seed": 300,
+    "success": 0.01,
+    "failure": 0.31,
+    "timeout": 0.68
+   },
+   {
+    "group": "final_round",
+    "seed": 301,
+    "success": 0.005,
+    "failure": 0.305,
+    "timeout": 0.69
+   },
+   {
+    "group": "final_round",
+    "seed": 302,
+    "success": 0.01,
+    "failure": 0.22,
+    "timeout": 0.77
+   },
+   {
+    "group": "final_round",
+    "seed": 303,
+    "success": 0.0,
+    "failure": 0.275,
+    "timeout": 0.725
+   },
+   {
+    "group": "final_round",
+    "seed": 304,
+    "success": 0.0,
+    "failure": 0.285,
+    "timeout": 0.715
+   },
+   {
+    "group": "final_round",
+    "seed": 305,
+    "success": 0.01,
+    "failure": 0.255,
+    "timeout": 0.735
+   },
+   {
+    "group": "final_round",
+    "seed": 306,
+    "success": 0.005,
+    "failure": 0.22,
+    "timeout": 0.775
+   },
+   {
+    "group": "final_round",
+    "seed": 307,
+    "success": 0.01,
+    "failure": 0.35,
+    "timeout": 0.64
+   },
+   {
+    "group": "final_round",
+    "seed": 308,
+    "success": 0.01,
+    "failure": 0.215,
+    "timeout": 0.775
+   },
+   {
+    "group": "final_round",
+    "seed": 309,
+    "success": 0.015,
+    "failure": 0.255,
+    "timeout": 0.73
+   },
+   {
+    "group": "final_round",
+    "seed": 310,
+    "success": 0.01,
+    "failure": 0.22,
+    "timeout": 0.77
+   },
+   {
+    "group": "final_round",
+    "seed": 311,
+    "success": 0.01,
+    "failure": 0.25,
+    "timeout": 0.74
+   },
+   {
+    "group": "final_round",
+    "seed": 312,
+    "success": 0.005,
+    "failure": 0.285,
+    "timeout": 0.71
+   },
+   {
+    "group": "final_round",
+    "seed": 313,
+    "success": 0.0,
+    "failure": 0.245,
+    "timeout": 0.755
+   },
+   {
+    "group": "final_round",
+    "seed": 314,
+    "success": 0.005,
+    "failure": 0.225,
+    "timeout": 0.77
+   },
+   {
+    "group": "final_round",
+    "seed": 315,
+    "success": 0.0,
+    "failure": 0.345,
+    "timeout": 0.655
+   },
+   {
+    "group": "final_round",
+    "seed": 316,
+    "success": 0.015,
+    "failure": 0.235,
+    "timeout": 0.75
+   },
+   {
+    "group": "final_round",
+    "seed": 317,
+    "success": 0.0,
+    "failure": 0.355,
+    "timeout": 0.645
+   },
+   {
+    "group": "final_round",
+    "seed": 318,
+    "success": 0.0,
+    "failure": 0.305,
+    "timeout": 0.695
+   },
+   {
+    "group": "final_round",
+    "seed": 319,
+    "success": 0.0,
+    "failure": 0.32,
+    "timeout": 0.68
+   },
+   {
+    "group": "final_round",
+    "seed": 320,
+    "success": 0.01,
+    "failure": 0.24,
+    "timeout": 0.75
+   },
+   {
+    "group": "final_round",
+    "seed": 321,
+    "success": 0.0,
+    "failure": 0.225,
+    "timeout": 0.775
+   },
+   {
+    "group": "final_round",
+    "seed": 322,
+    "success": 0.0,
+    "failure": 0.295,
+    "timeout": 0.705
+   },
+   {
+    "group": "final_round",
+    "seed": 323,
+    "success": 0.005,
+    "failure": 0.21,
+    "timeout": 0.785
+   },
+   {
+    "group": "final_round",
+    "seed": 324,
+    "success": 0.01,
+    "failure": 0.215,
+    "timeout": 0.775
+   },
+   {
+    "group": "final_round",
+    "seed": 325,
+    "success": 0.005,
+    "failure": 0.235,
+    "timeout": 0.76
+   },
+   {
+    "group": "final_round",
+    "seed": 326,
+    "success": 0.01,
+    "failure": 0.255,
+    "timeout": 0.735
+   },
+   {
+    "group": "final_round",
+    "seed": 327,
+    "success": 0.01,
+    "failure": 0.225,
+    "timeout": 0.765
+   },
+   {
+    "group": "final_round",
+    "seed": 328,
+    "success": 0.0,
+    "failure": 0.34,
+    "timeout": 0.66
+   },
+   {
+    "group": "final_round",
+    "seed": 329,
+    "success": 0.0,
+    "failure": 0.22,
+    "timeout": 0.78
+   },
+   {
+    "group": "final_round",
+    "seed": 330,
+    "success": 0.0,
+    "failure": 0.345,
+    "timeout": 0.655
+   },
+   {
+    "group": "final_round",
+    "seed": 331,
+    "success": 0.005,
+    "failure": 0.225,
+    "timeout": 0.77
+   },
+   {
+    "group": "final_round",
+    "seed": 332,
+    "success": 0.0,
+    "failure": 0.36,
+    "timeout": 0.64
+   },
+   {
+    "group": "final_round",
+    "seed": 333,
+    "success": 0.005,
+    "failure": 0.22,
+    "timeout": 0.775
+   },
+   {
+    "group": "final_round",
+    "seed": 334,
+    "success": 0.0,
+    "failure": 0.345,
+    "timeout": 0.655
+   },
+   {
+    "group": "final_round",
+    "seed": 335,
+    "success": 0.01,
+    "failure": 0.21,
+    "timeout": 0.78
+   },
+   {
+    "group": "final_round",
+    "seed": 336,
+    "success": 0.0,
+    "failure": 0.29,
+    "timeout": 0.71
+   },
+   {
+    "group": "final_round",
+    "seed": 337,
+    "success": 0.0,
+    "failure": 0.33,
+    "timeout": 0.67
+   },
+   {
+    "group": "final_round",
+    "seed": 338,
+    "success": 0.01,
+    "failure": 0.205,
+    "timeout": 0.785
+   },
+   {
+    "group": "final_round",
+    "seed": 339,
+    "success": 0.0,
+    "failure": 0.31,
+    "timeout": 0.69
+   }
+  ]
+ },
+ "fallback_kept": false,
+ "decision": "withdraw the fallback",
+ "predictions": {
+  "a_optimistic_q_le_0.10": true,
+  "b_ppo_ent0.1_lt_0.5": true
+ },
+ "optimal_play_D3": {
+  "success": 1.0,
+  "failure": 0.0,
+  "n": 200
+ },
+ "diag_power_looping_seeds": {
+  "qlearning": {
+   "n": 80,
+   "seeds_timeout_ge_0.2": 2,
+   "timeouts_of_those": [
+    0.93,
+    0.99
+   ]
+  },
+  "double_q": {
+   "n": 80,
+   "seeds_timeout_ge_0.2": 1,
+   "timeouts_of_those": [
+    0.215
+   ]
+  }
+ },
+ "start_value_gaps_main_B": {
+  "all_seeds": {
+   "UP": -0.4106978117299809,
+   "RIGHT": -0.35333672707617525,
+   "n": 10
+  },
+  "short_route_seeds": {
+   "UP": -0.4569788571778529,
+   "RIGHT": -0.27357262231643636,
+   "n": 7
+  }
+ }
+}

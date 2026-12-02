@@ -1,0 +1,610 @@
+{
+ "plan": "predictions/low_budget_plan.md",
+ "train_seeds": [
+  500,
+  519
+ ],
+ "eval_episodes": "60000-60199",
+ "ppo-ent0p1@25k": {
+  "n": 20,
+  "success": 0.93725,
+  "failure": 0.061,
+  "timeout": 0.0017499999999999998,
+  "worst_seed_success": 0.79,
+  "seeds_success_below_0.9": 7,
+  "per_seed": [
+   {
+    "seed": 500,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s500_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 501,
+    "success": 0.81,
+    "failure": 0.19,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s501_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 502,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s502_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 503,
+    "success": 0.845,
+    "failure": 0.155,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s503_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 504,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s504_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 505,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s505_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 506,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s506_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 507,
+    "success": 0.995,
+    "failure": 0.0,
+    "timeout": 0.005,
+    "source": "runs/low_budget/ppo_B_s507_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 508,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s508_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 509,
+    "success": 0.815,
+    "failure": 0.185,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s509_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 510,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s510_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 511,
+    "success": 0.995,
+    "failure": 0.005,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s511_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 512,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s512_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 513,
+    "success": 0.79,
+    "failure": 0.18,
+    "timeout": 0.03,
+    "source": "runs/low_budget/ppo_B_s513_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 514,
+    "success": 0.835,
+    "failure": 0.165,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s514_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 515,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s515_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 516,
+    "success": 0.825,
+    "failure": 0.175,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s516_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 517,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s517_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 518,
+    "success": 0.835,
+    "failure": 0.165,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s518_ppo-ent0p1-25k.json.gz"
+   },
+   {
+    "seed": 519,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s519_ppo-ent0p1-25k.json.gz"
+   }
+  ]
+ },
+ "ppo-ent0p1@50k": {
+  "n": 20,
+  "success": 0.9402500000000001,
+  "failure": 0.032999999999999995,
+  "timeout": 0.026750000000000003,
+  "worst_seed_success": 0.6,
+  "seeds_success_below_0.9": 4,
+  "per_seed": [
+   {
+    "seed": 500,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s500_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 501,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s501_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 502,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s502_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 503,
+    "success": 0.615,
+    "failure": 0.085,
+    "timeout": 0.3,
+    "source": "runs/low_budget/ppo_B_s503_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 504,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s504_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 505,
+    "success": 0.995,
+    "failure": 0.005,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s505_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 506,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s506_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 507,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s507_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 508,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s508_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 509,
+    "success": 0.975,
+    "failure": 0.01,
+    "timeout": 0.015,
+    "source": "runs/low_budget/ppo_B_s509_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 510,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s510_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 511,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s511_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 512,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s512_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 513,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s513_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 514,
+    "success": 0.84,
+    "failure": 0.16,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s514_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 515,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s515_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 516,
+    "success": 0.78,
+    "failure": 0.22,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s516_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 517,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s517_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 518,
+    "success": 0.6,
+    "failure": 0.18,
+    "timeout": 0.22,
+    "source": "runs/low_budget/ppo_B_s518_ppo-ent0p1-50k.json.gz"
+   },
+   {
+    "seed": 519,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/low_budget/ppo_B_s519_ppo-ent0p1-50k.json.gz"
+   }
+  ]
+ },
+ "q-q0opt@25k": {
+  "n": 20,
+  "success": 0.09124999999999998,
+  "failure": 0.07850000000000001,
+  "timeout": 0.83025,
+  "worst_seed_success": 0.0,
+  "seeds_success_below_0.9": 20,
+  "per_seed": [
+   {
+    "seed": 500,
+    "success": 0.005,
+    "failure": 0.105,
+    "timeout": 0.89,
+    "source": "runs/low_budget/qlearning_B_s500_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 501,
+    "success": 0.005,
+    "failure": 0.07,
+    "timeout": 0.925,
+    "source": "runs/low_budget/qlearning_B_s501_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 502,
+    "success": 0.01,
+    "failure": 0.09,
+    "timeout": 0.9,
+    "source": "runs/low_budget/qlearning_B_s502_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 503,
+    "success": 0.05,
+    "failure": 0.025,
+    "timeout": 0.925,
+    "source": "runs/low_budget/qlearning_B_s503_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 504,
+    "success": 0.01,
+    "failure": 0.275,
+    "timeout": 0.715,
+    "source": "runs/low_budget/qlearning_B_s504_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 505,
+    "success": 0.41,
+    "failure": 0.005,
+    "timeout": 0.585,
+    "source": "runs/low_budget/qlearning_B_s505_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 506,
+    "success": 0.035,
+    "failure": 0.155,
+    "timeout": 0.81,
+    "source": "runs/low_budget/qlearning_B_s506_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 507,
+    "success": 0.01,
+    "failure": 0.13,
+    "timeout": 0.86,
+    "source": "runs/low_budget/qlearning_B_s507_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 508,
+    "success": 0.055,
+    "failure": 0.07,
+    "timeout": 0.875,
+    "source": "runs/low_budget/qlearning_B_s508_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 509,
+    "success": 0.005,
+    "failure": 0.04,
+    "timeout": 0.955,
+    "source": "runs/low_budget/qlearning_B_s509_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 510,
+    "success": 0.015,
+    "failure": 0.005,
+    "timeout": 0.98,
+    "source": "runs/low_budget/qlearning_B_s510_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 511,
+    "success": 0.055,
+    "failure": 0.025,
+    "timeout": 0.92,
+    "source": "runs/low_budget/qlearning_B_s511_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 512,
+    "success": 0.085,
+    "failure": 0.015,
+    "timeout": 0.9,
+    "source": "runs/low_budget/qlearning_B_s512_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 513,
+    "success": 0.0,
+    "failure": 0.005,
+    "timeout": 0.995,
+    "source": "runs/low_budget/qlearning_B_s513_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 514,
+    "success": 0.455,
+    "failure": 0.14,
+    "timeout": 0.405,
+    "source": "runs/low_budget/qlearning_B_s514_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 515,
+    "success": 0.04,
+    "failure": 0.315,
+    "timeout": 0.645,
+    "source": "runs/low_budget/qlearning_B_s515_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 516,
+    "success": 0.0,
+    "failure": 0.01,
+    "timeout": 0.99,
+    "source": "runs/low_budget/qlearning_B_s516_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 517,
+    "success": 0.015,
+    "failure": 0.09,
+    "timeout": 0.895,
+    "source": "runs/low_budget/qlearning_B_s517_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 518,
+    "success": 0.53,
+    "failure": 0.0,
+    "timeout": 0.47,
+    "source": "runs/low_budget/qlearning_B_s518_q-q0opt-25k.json.gz"
+   },
+   {
+    "seed": 519,
+    "success": 0.035,
+    "failure": 0.0,
+    "timeout": 0.965,
+    "source": "runs/low_budget/qlearning_B_s519_q-q0opt-25k.json.gz"
+   }
+  ]
+ },
+ "q-q0opt@50k": {
+  "n": 20,
+  "success": 0.587,
+  "failure": 0.028250000000000004,
+  "timeout": 0.38475,
+  "worst_seed_success": 0.09,
+  "seeds_success_below_0.9": 19,
+  "per_seed": [
+   {
+    "seed": 500,
+    "success": 0.505,
+    "failure": 0.015,
+    "timeout": 0.48,
+    "source": "runs/low_budget/qlearning_B_s500_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 501,
+    "success": 0.415,
+    "failure": 0.075,
+    "timeout": 0.51,
+    "source": "runs/low_budget/qlearning_B_s501_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 502,
+    "success": 0.35,
+    "failure": 0.005,
+    "timeout": 0.645,
+    "source": "runs/low_budget/qlearning_B_s502_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 503,
+    "success": 0.585,
+    "failure": 0.005,
+    "timeout": 0.41,
+    "source": "runs/low_budget/qlearning_B_s503_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 504,
+    "success": 0.875,
+    "failure": 0.025,
+    "timeout": 0.1,
+    "source": "runs/low_budget/qlearning_B_s504_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 505,
+    "success": 0.815,
+    "failure": 0.125,
+    "timeout": 0.06,
+    "source": "runs/low_budget/qlearning_B_s505_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 506,
+    "success": 0.75,
+    "failure": 0.0,
+    "timeout": 0.25,
+    "source": "runs/low_budget/qlearning_B_s506_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 507,
+    "success": 0.845,
+    "failure": 0.065,
+    "timeout": 0.09,
+    "source": "runs/low_budget/qlearning_B_s507_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 508,
+    "success": 0.885,
+    "failure": 0.005,
+    "timeout": 0.11,
+    "source": "runs/low_budget/qlearning_B_s508_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 509,
+    "success": 0.305,
+    "failure": 0.015,
+    "timeout": 0.68,
+    "source": "runs/low_budget/qlearning_B_s509_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 510,
+    "success": 0.405,
+    "failure": 0.055,
+    "timeout": 0.54,
+    "source": "runs/low_budget/qlearning_B_s510_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 511,
+    "success": 0.13,
+    "failure": 0.02,
+    "timeout": 0.85,
+    "source": "runs/low_budget/qlearning_B_s511_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 512,
+    "success": 0.655,
+    "failure": 0.02,
+    "timeout": 0.325,
+    "source": "runs/low_budget/qlearning_B_s512_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 513,
+    "success": 0.985,
+    "failure": 0.0,
+    "timeout": 0.015,
+    "source": "runs/low_budget/qlearning_B_s513_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 514,
+    "success": 0.835,
+    "failure": 0.02,
+    "timeout": 0.145,
+    "source": "runs/low_budget/qlearning_B_s514_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 515,
+    "success": 0.255,
+    "failure": 0.015,
+    "timeout": 0.73,
+    "source": "runs/low_budget/qlearning_B_s515_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 516,
+    "success": 0.805,
+    "failure": 0.025,
+    "timeout": 0.17,
+    "source": "runs/low_budget/qlearning_B_s516_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 517,
+    "success": 0.09,
+    "failure": 0.035,
+    "timeout": 0.875,
+    "source": "runs/low_budget/qlearning_B_s517_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 518,
+    "success": 0.71,
+    "failure": 0.0,
+    "timeout": 0.29,
+    "source": "runs/low_budget/qlearning_B_s518_q-q0opt-50k.json.gz"
+   },
+   {
+    "seed": 519,
+    "success": 0.54,
+    "failure": 0.04,
+    "timeout": 0.42,
+    "source": "runs/low_budget/qlearning_B_s519_q-q0opt-50k.json.gz"
+   }
+  ]
+ },
+ "branch_kept": false,
+ "decision": "replace: below about 70k interactions, neither agent is adequately supported"
+}

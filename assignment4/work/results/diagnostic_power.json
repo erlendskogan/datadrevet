@@ -1,0 +1,1316 @@
+{
+ "plan": "predictions/diagnostic_power_plan.md",
+ "train_seeds": [
+  200,
+  279
+ ],
+ "eval_seeds": "10000-10199",
+ "qlearning": {
+  "n": 80,
+  "long_seeds": 22,
+  "mean_long_share": 0.2768125,
+  "success": 0.8239375000000001,
+  "failure": 0.1444375,
+  "timeout": 0.031625,
+  "per_seed": [
+   {
+    "seed": 200,
+    "long": 0.0,
+    "success": 0.855,
+    "failure": 0.14,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s200.json.gz"
+   },
+   {
+    "seed": 201,
+    "long": 1.0,
+    "success": 0.98,
+    "failure": 0.0,
+    "timeout": 0.02,
+    "source": "runs/diag_power/qlearning_B_s201.json.gz"
+   },
+   {
+    "seed": 202,
+    "long": 1.0,
+    "success": 0.955,
+    "failure": 0.0,
+    "timeout": 0.045,
+    "source": "runs/diag_power/qlearning_B_s202.json.gz"
+   },
+   {
+    "seed": 203,
+    "long": 0.0,
+    "success": 0.765,
+    "failure": 0.225,
+    "timeout": 0.01,
+    "source": "runs/diag_power/qlearning_B_s203.json.gz"
+   },
+   {
+    "seed": 204,
+    "long": 1.0,
+    "success": 0.985,
+    "failure": 0.0,
+    "timeout": 0.015,
+    "source": "runs/diag_power/qlearning_B_s204.json.gz"
+   },
+   {
+    "seed": 205,
+    "long": 1.0,
+    "success": 0.975,
+    "failure": 0.0,
+    "timeout": 0.025,
+    "source": "runs/diag_power/qlearning_B_s205.json.gz"
+   },
+   {
+    "seed": 206,
+    "long": 0.0,
+    "success": 0.895,
+    "failure": 0.105,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s206.json.gz"
+   },
+   {
+    "seed": 207,
+    "long": 0.045,
+    "success": 0.005,
+    "failure": 0.065,
+    "timeout": 0.93,
+    "source": "runs/diag_power/qlearning_B_s207.json.gz"
+   },
+   {
+    "seed": 208,
+    "long": 0.0,
+    "success": 0.88,
+    "failure": 0.115,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s208.json.gz"
+   },
+   {
+    "seed": 209,
+    "long": 0.0,
+    "success": 0.775,
+    "failure": 0.225,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s209.json.gz"
+   },
+   {
+    "seed": 210,
+    "long": 0.995,
+    "success": 0.995,
+    "failure": 0.0,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s210.json.gz"
+   },
+   {
+    "seed": 211,
+    "long": 1.0,
+    "success": 0.99,
+    "failure": 0.0,
+    "timeout": 0.01,
+    "source": "runs/diag_power/qlearning_B_s211.json.gz"
+   },
+   {
+    "seed": 212,
+    "long": 1.0,
+    "success": 0.965,
+    "failure": 0.0,
+    "timeout": 0.035,
+    "source": "runs/diag_power/qlearning_B_s212.json.gz"
+   },
+   {
+    "seed": 213,
+    "long": 0.0,
+    "success": 0.83,
+    "failure": 0.17,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s213.json.gz"
+   },
+   {
+    "seed": 214,
+    "long": 0.0,
+    "success": 0.835,
+    "failure": 0.165,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s214.json.gz"
+   },
+   {
+    "seed": 215,
+    "long": 1.0,
+    "success": 0.98,
+    "failure": 0.0,
+    "timeout": 0.02,
+    "source": "runs/diag_power/qlearning_B_s215.json.gz"
+   },
+   {
+    "seed": 216,
+    "long": 0.0,
+    "success": 0.775,
+    "failure": 0.225,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s216.json.gz"
+   },
+   {
+    "seed": 217,
+    "long": 0.06,
+    "success": 0.0,
+    "failure": 0.01,
+    "timeout": 0.99,
+    "source": "runs/diag_power/qlearning_B_s217.json.gz"
+   },
+   {
+    "seed": 218,
+    "long": 0.0,
+    "success": 0.81,
+    "failure": 0.19,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s218.json.gz"
+   },
+   {
+    "seed": 219,
+    "long": 0.0,
+    "success": 0.71,
+    "failure": 0.28,
+    "timeout": 0.01,
+    "source": "runs/diag_power/qlearning_B_s219.json.gz"
+   },
+   {
+    "seed": 220,
+    "long": 0.0,
+    "success": 0.765,
+    "failure": 0.235,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s220.json.gz"
+   },
+   {
+    "seed": 221,
+    "long": 0.0,
+    "success": 0.785,
+    "failure": 0.215,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s221.json.gz"
+   },
+   {
+    "seed": 222,
+    "long": 0.0,
+    "success": 0.655,
+    "failure": 0.335,
+    "timeout": 0.01,
+    "source": "runs/diag_power/qlearning_B_s222.json.gz"
+   },
+   {
+    "seed": 223,
+    "long": 1.0,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s223.json.gz"
+   },
+   {
+    "seed": 224,
+    "long": 0.0,
+    "success": 0.85,
+    "failure": 0.145,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s224.json.gz"
+   },
+   {
+    "seed": 225,
+    "long": 1.0,
+    "success": 0.965,
+    "failure": 0.0,
+    "timeout": 0.035,
+    "source": "runs/diag_power/qlearning_B_s225.json.gz"
+   },
+   {
+    "seed": 226,
+    "long": 0.0,
+    "success": 0.745,
+    "failure": 0.25,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s226.json.gz"
+   },
+   {
+    "seed": 227,
+    "long": 0.0,
+    "success": 0.755,
+    "failure": 0.245,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s227.json.gz"
+   },
+   {
+    "seed": 228,
+    "long": 0.0,
+    "success": 0.805,
+    "failure": 0.195,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s228.json.gz"
+   },
+   {
+    "seed": 229,
+    "long": 0.0,
+    "success": 0.785,
+    "failure": 0.215,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s229.json.gz"
+   },
+   {
+    "seed": 230,
+    "long": 0.0,
+    "success": 0.805,
+    "failure": 0.195,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s230.json.gz"
+   },
+   {
+    "seed": 231,
+    "long": 1.0,
+    "success": 0.995,
+    "failure": 0.0,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s231.json.gz"
+   },
+   {
+    "seed": 232,
+    "long": 0.0,
+    "success": 0.79,
+    "failure": 0.21,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s232.json.gz"
+   },
+   {
+    "seed": 233,
+    "long": 0.0,
+    "success": 0.895,
+    "failure": 0.105,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s233.json.gz"
+   },
+   {
+    "seed": 234,
+    "long": 1.0,
+    "success": 0.97,
+    "failure": 0.0,
+    "timeout": 0.03,
+    "source": "runs/diag_power/qlearning_B_s234.json.gz"
+   },
+   {
+    "seed": 235,
+    "long": 1.0,
+    "success": 0.965,
+    "failure": 0.0,
+    "timeout": 0.035,
+    "source": "runs/diag_power/qlearning_B_s235.json.gz"
+   },
+   {
+    "seed": 236,
+    "long": 0.0,
+    "success": 0.86,
+    "failure": 0.14,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s236.json.gz"
+   },
+   {
+    "seed": 237,
+    "long": 0.0,
+    "success": 0.8,
+    "failure": 0.19,
+    "timeout": 0.01,
+    "source": "runs/diag_power/qlearning_B_s237.json.gz"
+   },
+   {
+    "seed": 238,
+    "long": 0.0,
+    "success": 0.865,
+    "failure": 0.135,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s238.json.gz"
+   },
+   {
+    "seed": 239,
+    "long": 0.0,
+    "success": 0.76,
+    "failure": 0.24,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s239.json.gz"
+   },
+   {
+    "seed": 240,
+    "long": 1.0,
+    "success": 0.955,
+    "failure": 0.0,
+    "timeout": 0.045,
+    "source": "runs/diag_power/qlearning_B_s240.json.gz"
+   },
+   {
+    "seed": 241,
+    "long": 1.0,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s241.json.gz"
+   },
+   {
+    "seed": 242,
+    "long": 1.0,
+    "success": 0.98,
+    "failure": 0.0,
+    "timeout": 0.02,
+    "source": "runs/diag_power/qlearning_B_s242.json.gz"
+   },
+   {
+    "seed": 243,
+    "long": 0.0,
+    "success": 0.715,
+    "failure": 0.28,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s243.json.gz"
+   },
+   {
+    "seed": 244,
+    "long": 0.0,
+    "success": 0.87,
+    "failure": 0.12,
+    "timeout": 0.01,
+    "source": "runs/diag_power/qlearning_B_s244.json.gz"
+   },
+   {
+    "seed": 245,
+    "long": 0.0,
+    "success": 0.77,
+    "failure": 0.225,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s245.json.gz"
+   },
+   {
+    "seed": 246,
+    "long": 1.0,
+    "success": 0.975,
+    "failure": 0.0,
+    "timeout": 0.025,
+    "source": "runs/diag_power/qlearning_B_s246.json.gz"
+   },
+   {
+    "seed": 247,
+    "long": 0.0,
+    "success": 0.805,
+    "failure": 0.195,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s247.json.gz"
+   },
+   {
+    "seed": 248,
+    "long": 0.0,
+    "success": 0.8,
+    "failure": 0.2,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s248.json.gz"
+   },
+   {
+    "seed": 249,
+    "long": 0.0,
+    "success": 0.825,
+    "failure": 0.17,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s249.json.gz"
+   },
+   {
+    "seed": 250,
+    "long": 0.045,
+    "success": 0.84,
+    "failure": 0.105,
+    "timeout": 0.055,
+    "source": "runs/diag_power/qlearning_B_s250.json.gz"
+   },
+   {
+    "seed": 251,
+    "long": 1.0,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s251.json.gz"
+   },
+   {
+    "seed": 252,
+    "long": 0.0,
+    "success": 0.9,
+    "failure": 0.1,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s252.json.gz"
+   },
+   {
+    "seed": 253,
+    "long": 1.0,
+    "success": 0.985,
+    "failure": 0.0,
+    "timeout": 0.015,
+    "source": "runs/diag_power/qlearning_B_s253.json.gz"
+   },
+   {
+    "seed": 254,
+    "long": 1.0,
+    "success": 0.995,
+    "failure": 0.0,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s254.json.gz"
+   },
+   {
+    "seed": 255,
+    "long": 0.0,
+    "success": 0.775,
+    "failure": 0.225,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s255.json.gz"
+   },
+   {
+    "seed": 256,
+    "long": 0.0,
+    "success": 0.74,
+    "failure": 0.255,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s256.json.gz"
+   },
+   {
+    "seed": 257,
+    "long": 0.0,
+    "success": 0.785,
+    "failure": 0.21,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s257.json.gz"
+   },
+   {
+    "seed": 258,
+    "long": 0.0,
+    "success": 0.765,
+    "failure": 0.235,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s258.json.gz"
+   },
+   {
+    "seed": 259,
+    "long": 0.0,
+    "success": 0.705,
+    "failure": 0.295,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s259.json.gz"
+   },
+   {
+    "seed": 260,
+    "long": 0.0,
+    "success": 0.765,
+    "failure": 0.235,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s260.json.gz"
+   },
+   {
+    "seed": 261,
+    "long": 0.0,
+    "success": 0.725,
+    "failure": 0.275,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s261.json.gz"
+   },
+   {
+    "seed": 262,
+    "long": 0.0,
+    "success": 0.835,
+    "failure": 0.16,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s262.json.gz"
+   },
+   {
+    "seed": 263,
+    "long": 0.0,
+    "success": 0.795,
+    "failure": 0.195,
+    "timeout": 0.01,
+    "source": "runs/diag_power/qlearning_B_s263.json.gz"
+   },
+   {
+    "seed": 264,
+    "long": 0.0,
+    "success": 0.745,
+    "failure": 0.255,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s264.json.gz"
+   },
+   {
+    "seed": 265,
+    "long": 0.0,
+    "success": 0.865,
+    "failure": 0.135,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s265.json.gz"
+   },
+   {
+    "seed": 266,
+    "long": 0.0,
+    "success": 0.775,
+    "failure": 0.225,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s266.json.gz"
+   },
+   {
+    "seed": 267,
+    "long": 0.0,
+    "success": 0.86,
+    "failure": 0.14,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s267.json.gz"
+   },
+   {
+    "seed": 268,
+    "long": 0.0,
+    "success": 0.775,
+    "failure": 0.225,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s268.json.gz"
+   },
+   {
+    "seed": 269,
+    "long": 0.0,
+    "success": 0.725,
+    "failure": 0.275,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s269.json.gz"
+   },
+   {
+    "seed": 270,
+    "long": 0.0,
+    "success": 0.775,
+    "failure": 0.225,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s270.json.gz"
+   },
+   {
+    "seed": 271,
+    "long": 1.0,
+    "success": 0.985,
+    "failure": 0.0,
+    "timeout": 0.015,
+    "source": "runs/diag_power/qlearning_B_s271.json.gz"
+   },
+   {
+    "seed": 272,
+    "long": 1.0,
+    "success": 0.965,
+    "failure": 0.0,
+    "timeout": 0.035,
+    "source": "runs/diag_power/qlearning_B_s272.json.gz"
+   },
+   {
+    "seed": 273,
+    "long": 0.0,
+    "success": 0.77,
+    "failure": 0.23,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s273.json.gz"
+   },
+   {
+    "seed": 274,
+    "long": 0.0,
+    "success": 0.745,
+    "failure": 0.25,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s274.json.gz"
+   },
+   {
+    "seed": 275,
+    "long": 0.0,
+    "success": 0.735,
+    "failure": 0.265,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s275.json.gz"
+   },
+   {
+    "seed": 276,
+    "long": 0.0,
+    "success": 0.78,
+    "failure": 0.22,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s276.json.gz"
+   },
+   {
+    "seed": 277,
+    "long": 0.0,
+    "success": 0.8,
+    "failure": 0.2,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s277.json.gz"
+   },
+   {
+    "seed": 278,
+    "long": 0.0,
+    "success": 0.755,
+    "failure": 0.245,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s278.json.gz"
+   },
+   {
+    "seed": 279,
+    "long": 0.0,
+    "success": 0.78,
+    "failure": 0.22,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s279.json.gz"
+   }
+  ]
+ },
+ "double_q": {
+  "n": 80,
+  "long_seeds": 22,
+  "mean_long_share": 0.2720625,
+  "success": 0.8223125,
+  "failure": 0.16075,
+  "timeout": 0.0169375,
+  "per_seed": [
+   {
+    "seed": 200,
+    "long": 0.0,
+    "success": 0.775,
+    "failure": 0.22,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s200_double.json.gz"
+   },
+   {
+    "seed": 201,
+    "long": 0.0,
+    "success": 0.845,
+    "failure": 0.155,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s201_double.json.gz"
+   },
+   {
+    "seed": 202,
+    "long": 0.0,
+    "success": 0.835,
+    "failure": 0.165,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s202_double.json.gz"
+   },
+   {
+    "seed": 203,
+    "long": 0.0,
+    "success": 0.85,
+    "failure": 0.15,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s203_double.json.gz"
+   },
+   {
+    "seed": 204,
+    "long": 0.0,
+    "success": 0.785,
+    "failure": 0.215,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s204_double.json.gz"
+   },
+   {
+    "seed": 205,
+    "long": 0.0,
+    "success": 0.8,
+    "failure": 0.195,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s205_double.json.gz"
+   },
+   {
+    "seed": 206,
+    "long": 0.0,
+    "success": 0.505,
+    "failure": 0.345,
+    "timeout": 0.15,
+    "source": "runs/diag_power/qlearning_B_s206_double.json.gz"
+   },
+   {
+    "seed": 207,
+    "long": 0.0,
+    "success": 0.73,
+    "failure": 0.27,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s207_double.json.gz"
+   },
+   {
+    "seed": 208,
+    "long": 0.0,
+    "success": 0.755,
+    "failure": 0.24,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s208_double.json.gz"
+   },
+   {
+    "seed": 209,
+    "long": 0.0,
+    "success": 0.745,
+    "failure": 0.255,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s209_double.json.gz"
+   },
+   {
+    "seed": 210,
+    "long": 0.0,
+    "success": 0.81,
+    "failure": 0.19,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s210_double.json.gz"
+   },
+   {
+    "seed": 211,
+    "long": 1.0,
+    "success": 0.975,
+    "failure": 0.0,
+    "timeout": 0.025,
+    "source": "runs/diag_power/qlearning_B_s211_double.json.gz"
+   },
+   {
+    "seed": 212,
+    "long": 1.0,
+    "success": 0.995,
+    "failure": 0.0,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s212_double.json.gz"
+   },
+   {
+    "seed": 213,
+    "long": 0.0,
+    "success": 0.87,
+    "failure": 0.13,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s213_double.json.gz"
+   },
+   {
+    "seed": 214,
+    "long": 0.0,
+    "success": 0.745,
+    "failure": 0.255,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s214_double.json.gz"
+   },
+   {
+    "seed": 215,
+    "long": 0.0,
+    "success": 0.87,
+    "failure": 0.12,
+    "timeout": 0.01,
+    "source": "runs/diag_power/qlearning_B_s215_double.json.gz"
+   },
+   {
+    "seed": 216,
+    "long": 1.0,
+    "success": 0.98,
+    "failure": 0.0,
+    "timeout": 0.02,
+    "source": "runs/diag_power/qlearning_B_s216_double.json.gz"
+   },
+   {
+    "seed": 217,
+    "long": 1.0,
+    "success": 0.995,
+    "failure": 0.0,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s217_double.json.gz"
+   },
+   {
+    "seed": 218,
+    "long": 0.005,
+    "success": 0.875,
+    "failure": 0.12,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s218_double.json.gz"
+   },
+   {
+    "seed": 219,
+    "long": 0.0,
+    "success": 0.79,
+    "failure": 0.21,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s219_double.json.gz"
+   },
+   {
+    "seed": 220,
+    "long": 0.0,
+    "success": 0.765,
+    "failure": 0.215,
+    "timeout": 0.02,
+    "source": "runs/diag_power/qlearning_B_s220_double.json.gz"
+   },
+   {
+    "seed": 221,
+    "long": 0.05,
+    "success": 0.545,
+    "failure": 0.275,
+    "timeout": 0.18,
+    "source": "runs/diag_power/qlearning_B_s221_double.json.gz"
+   },
+   {
+    "seed": 222,
+    "long": 0.0,
+    "success": 0.89,
+    "failure": 0.105,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s222_double.json.gz"
+   },
+   {
+    "seed": 223,
+    "long": 0.0,
+    "success": 0.745,
+    "failure": 0.25,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s223_double.json.gz"
+   },
+   {
+    "seed": 224,
+    "long": 1.0,
+    "success": 0.785,
+    "failure": 0.0,
+    "timeout": 0.215,
+    "source": "runs/diag_power/qlearning_B_s224_double.json.gz"
+   },
+   {
+    "seed": 225,
+    "long": 0.0,
+    "success": 0.82,
+    "failure": 0.18,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s225_double.json.gz"
+   },
+   {
+    "seed": 226,
+    "long": 1.0,
+    "success": 0.985,
+    "failure": 0.0,
+    "timeout": 0.015,
+    "source": "runs/diag_power/qlearning_B_s226_double.json.gz"
+   },
+   {
+    "seed": 227,
+    "long": 0.0,
+    "success": 0.765,
+    "failure": 0.235,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s227_double.json.gz"
+   },
+   {
+    "seed": 228,
+    "long": 0.0,
+    "success": 0.825,
+    "failure": 0.175,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s228_double.json.gz"
+   },
+   {
+    "seed": 229,
+    "long": 0.0,
+    "success": 0.77,
+    "failure": 0.23,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s229_double.json.gz"
+   },
+   {
+    "seed": 230,
+    "long": 0.71,
+    "success": 0.915,
+    "failure": 0.08,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s230_double.json.gz"
+   },
+   {
+    "seed": 231,
+    "long": 0.0,
+    "success": 0.74,
+    "failure": 0.255,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s231_double.json.gz"
+   },
+   {
+    "seed": 232,
+    "long": 1.0,
+    "success": 0.975,
+    "failure": 0.0,
+    "timeout": 0.025,
+    "source": "runs/diag_power/qlearning_B_s232_double.json.gz"
+   },
+   {
+    "seed": 233,
+    "long": 0.0,
+    "success": 0.765,
+    "failure": 0.235,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s233_double.json.gz"
+   },
+   {
+    "seed": 234,
+    "long": 0.0,
+    "success": 0.74,
+    "failure": 0.26,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s234_double.json.gz"
+   },
+   {
+    "seed": 235,
+    "long": 0.0,
+    "success": 0.53,
+    "failure": 0.315,
+    "timeout": 0.155,
+    "source": "runs/diag_power/qlearning_B_s235_double.json.gz"
+   },
+   {
+    "seed": 236,
+    "long": 0.0,
+    "success": 0.74,
+    "failure": 0.26,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s236_double.json.gz"
+   },
+   {
+    "seed": 237,
+    "long": 0.005,
+    "success": 0.71,
+    "failure": 0.29,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s237_double.json.gz"
+   },
+   {
+    "seed": 238,
+    "long": 0.0,
+    "success": 0.77,
+    "failure": 0.23,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s238_double.json.gz"
+   },
+   {
+    "seed": 239,
+    "long": 0.0,
+    "success": 0.74,
+    "failure": 0.26,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s239_double.json.gz"
+   },
+   {
+    "seed": 240,
+    "long": 0.0,
+    "success": 0.72,
+    "failure": 0.28,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s240_double.json.gz"
+   },
+   {
+    "seed": 241,
+    "long": 0.0,
+    "success": 0.79,
+    "failure": 0.21,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s241_double.json.gz"
+   },
+   {
+    "seed": 242,
+    "long": 1.0,
+    "success": 0.98,
+    "failure": 0.0,
+    "timeout": 0.02,
+    "source": "runs/diag_power/qlearning_B_s242_double.json.gz"
+   },
+   {
+    "seed": 243,
+    "long": 0.995,
+    "success": 0.99,
+    "failure": 0.005,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s243_double.json.gz"
+   },
+   {
+    "seed": 244,
+    "long": 0.0,
+    "success": 0.755,
+    "failure": 0.245,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s244_double.json.gz"
+   },
+   {
+    "seed": 245,
+    "long": 0.0,
+    "success": 0.865,
+    "failure": 0.135,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s245_double.json.gz"
+   },
+   {
+    "seed": 246,
+    "long": 0.0,
+    "success": 0.82,
+    "failure": 0.175,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s246_double.json.gz"
+   },
+   {
+    "seed": 247,
+    "long": 0.0,
+    "success": 0.795,
+    "failure": 0.205,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s247_double.json.gz"
+   },
+   {
+    "seed": 248,
+    "long": 1.0,
+    "success": 0.995,
+    "failure": 0.0,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s248_double.json.gz"
+   },
+   {
+    "seed": 249,
+    "long": 0.0,
+    "success": 0.745,
+    "failure": 0.255,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s249_double.json.gz"
+   },
+   {
+    "seed": 250,
+    "long": 0.0,
+    "success": 0.74,
+    "failure": 0.26,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s250_double.json.gz"
+   },
+   {
+    "seed": 251,
+    "long": 1.0,
+    "success": 0.95,
+    "failure": 0.0,
+    "timeout": 0.05,
+    "source": "runs/diag_power/qlearning_B_s251_double.json.gz"
+   },
+   {
+    "seed": 252,
+    "long": 1.0,
+    "success": 0.965,
+    "failure": 0.0,
+    "timeout": 0.035,
+    "source": "runs/diag_power/qlearning_B_s252_double.json.gz"
+   },
+   {
+    "seed": 253,
+    "long": 0.0,
+    "success": 0.795,
+    "failure": 0.2,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s253_double.json.gz"
+   },
+   {
+    "seed": 254,
+    "long": 1.0,
+    "success": 0.965,
+    "failure": 0.0,
+    "timeout": 0.035,
+    "source": "runs/diag_power/qlearning_B_s254_double.json.gz"
+   },
+   {
+    "seed": 255,
+    "long": 0.0,
+    "success": 0.68,
+    "failure": 0.245,
+    "timeout": 0.075,
+    "source": "runs/diag_power/qlearning_B_s255_double.json.gz"
+   },
+   {
+    "seed": 256,
+    "long": 1.0,
+    "success": 0.975,
+    "failure": 0.0,
+    "timeout": 0.025,
+    "source": "runs/diag_power/qlearning_B_s256_double.json.gz"
+   },
+   {
+    "seed": 257,
+    "long": 0.0,
+    "success": 0.86,
+    "failure": 0.135,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s257_double.json.gz"
+   },
+   {
+    "seed": 258,
+    "long": 0.0,
+    "success": 0.675,
+    "failure": 0.325,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s258_double.json.gz"
+   },
+   {
+    "seed": 259,
+    "long": 1.0,
+    "success": 0.935,
+    "failure": 0.0,
+    "timeout": 0.065,
+    "source": "runs/diag_power/qlearning_B_s259_double.json.gz"
+   },
+   {
+    "seed": 260,
+    "long": 0.0,
+    "success": 0.755,
+    "failure": 0.245,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s260_double.json.gz"
+   },
+   {
+    "seed": 261,
+    "long": 1.0,
+    "success": 0.97,
+    "failure": 0.0,
+    "timeout": 0.03,
+    "source": "runs/diag_power/qlearning_B_s261_double.json.gz"
+   },
+   {
+    "seed": 262,
+    "long": 0.0,
+    "success": 0.815,
+    "failure": 0.185,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s262_double.json.gz"
+   },
+   {
+    "seed": 263,
+    "long": 0.0,
+    "success": 0.715,
+    "failure": 0.285,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s263_double.json.gz"
+   },
+   {
+    "seed": 264,
+    "long": 1.0,
+    "success": 0.985,
+    "failure": 0.0,
+    "timeout": 0.015,
+    "source": "runs/diag_power/qlearning_B_s264_double.json.gz"
+   },
+   {
+    "seed": 265,
+    "long": 0.0,
+    "success": 0.755,
+    "failure": 0.245,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s265_double.json.gz"
+   },
+   {
+    "seed": 266,
+    "long": 0.0,
+    "success": 0.77,
+    "failure": 0.23,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s266_double.json.gz"
+   },
+   {
+    "seed": 267,
+    "long": 0.0,
+    "success": 0.73,
+    "failure": 0.26,
+    "timeout": 0.01,
+    "source": "runs/diag_power/qlearning_B_s267_double.json.gz"
+   },
+   {
+    "seed": 268,
+    "long": 0.0,
+    "success": 0.8,
+    "failure": 0.2,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s268_double.json.gz"
+   },
+   {
+    "seed": 269,
+    "long": 0.995,
+    "success": 0.98,
+    "failure": 0.005,
+    "timeout": 0.015,
+    "source": "runs/diag_power/qlearning_B_s269_double.json.gz"
+   },
+   {
+    "seed": 270,
+    "long": 1.0,
+    "success": 0.965,
+    "failure": 0.0,
+    "timeout": 0.035,
+    "source": "runs/diag_power/qlearning_B_s270_double.json.gz"
+   },
+   {
+    "seed": 271,
+    "long": 0.0,
+    "success": 0.725,
+    "failure": 0.275,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s271_double.json.gz"
+   },
+   {
+    "seed": 272,
+    "long": 1.0,
+    "success": 0.97,
+    "failure": 0.0,
+    "timeout": 0.03,
+    "source": "runs/diag_power/qlearning_B_s272_double.json.gz"
+   },
+   {
+    "seed": 273,
+    "long": 0.0,
+    "success": 0.86,
+    "failure": 0.14,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s273_double.json.gz"
+   },
+   {
+    "seed": 274,
+    "long": 0.0,
+    "success": 0.825,
+    "failure": 0.175,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s274_double.json.gz"
+   },
+   {
+    "seed": 275,
+    "long": 0.0,
+    "success": 0.775,
+    "failure": 0.225,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s275_double.json.gz"
+   },
+   {
+    "seed": 276,
+    "long": 0.005,
+    "success": 0.85,
+    "failure": 0.145,
+    "timeout": 0.005,
+    "source": "runs/diag_power/qlearning_B_s276_double.json.gz"
+   },
+   {
+    "seed": 277,
+    "long": 0.0,
+    "success": 0.765,
+    "failure": 0.235,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s277_double.json.gz"
+   },
+   {
+    "seed": 278,
+    "long": 1.0,
+    "success": 0.98,
+    "failure": 0.0,
+    "timeout": 0.02,
+    "source": "runs/diag_power/qlearning_B_s278_double.json.gz"
+   },
+   {
+    "seed": 279,
+    "long": 0.0,
+    "success": 0.75,
+    "failure": 0.25,
+    "timeout": 0.0,
+    "source": "runs/diag_power/qlearning_B_s279_double.json.gz"
+   }
+  ]
+ },
+ "d_long_seed_share": 0.0,
+ "d_ci95_newcombe": [
+  -0.1367299816844082,
+  0.1367299816844082
+ ],
+ "fisher_p_one_sided": 0.5701923798251548,
+ "fisher_p_two_sided": 1.0,
+ "verdict": "consistent with H2 (no maximisation-bias effect of 0.3 or more)"
+}

@@ -1,0 +1,42 @@
+{
+ "plan": "predictions/low_budget_plan.md",
+ "train_seeds": [
+  500,
+  519
+ ],
+ "eval_episodes": "60000-60199",
+ "ppo-ent0p1@25k": {
+  "n": 20,
+  "success": 0.93725,
+  "failure": 0.061,
+  "timeout": 0.0017499999999999998,
+  "worst_seed_success": 0.79,
+  "seeds_success_below_0.9": 7
+ },
+ "ppo-ent0p1@50k": {
+  "n": 20,
+  "success": 0.9402500000000001,
+  "failure": 0.032999999999999995,
+  "timeout": 0.026750000000000003,
+  "worst_seed_success": 0.6,
+  "seeds_success_below_0.9": 4
+ },
+ "q-q0opt@25k": {
+  "n": 20,
+  "success": 0.09124999999999998,
+  "failure": 0.07850000000000001,
+  "timeout": 0.83025,
+  "worst_seed_success": 0.0,
+  "seeds_success_below_0.9": 20
+ },
+ "q-q0opt@50k": {
+  "n": 20,
+  "success": 0.587,
+  "failure": 0.028250000000000004,
+  "timeout": 0.38475,
+  "worst_seed_success": 0.09,
+  "seeds_success_below_0.9": 19
+ },
+ "branch_kept": false,
+ "decision": "replace: below about 70k interactions, neither agent is adequately supported"
+}

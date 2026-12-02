@@ -2,7 +2,7 @@
 \title{\vspace{-1.2cm}\textbf{IT3212 Assignment 4: Evidence brief}\\[2pt]
 \large Q-learning vs PPO on MiniMsPacMan, a grid abstraction of MsPacMan}
 \author{Group 50}
-\date{November 2026\\\small \input{wordcount.txt} words (limit 2,000), counting the body text, the appendix prose
+\date{November--December 2026; Part~5 is the separate review record; AI-assistance record: \texttt{AI\_assistance.md}\\\small \input{wordcount.txt} words (limit 2,000), counting the body text, the appendix prose
 and the episode analyses; tables and captions are excluded}
 
 \begin{document}
@@ -10,30 +10,29 @@ and the episode analyses; tables and captions are excluded}
 \vspace{-0.6cm}
 
 \section*{Summary}
-There is no single winner. With equal interaction budgets the two methods reach an indistinguishable mean
-success on the uncertain map (0.87 vs 0.86; difference 0.01, CI [$-$0.10, 0.14]), but they get there and fail in
-different ways.
+No method wins everywhere. We recommend (Section~6):
 \begin{itemize}
-\item \textbf{Q-learning} is 9.5$\times$ cheaper per interaction and inspectable per state. Its route depends on its initial
-values: with optimistic initial values it had the best worst seed under uncertainty (0.998 success, worst 0.99
-on fresh seeds; failure tied with PPO), but it needs about 70k interactions.
-\item \textbf{PPO} learns in fewer interactions. With a high entropy bonus it was rarely caught (0.98 success, 0.015
-failure on fresh seeds).
-\item \textbf{After a map change,} neither agent is reliable.
-\item \textbf{A step penalty} makes both agents faster and more often caught.
+\item \textbf{Classroom demo:} tabular Q-learning on the deterministic map.
+\item \textbf{Repeated operation in uncertainty:} Q-learning with optimistic initial values ($Q_0=1$), given at least
+about 70k interactions. With fewer, neither agent is adequately supported.
+\item \textbf{After an environment change:} none. All tested agents fail on a new layout.
 \end{itemize}
+Under uncertainty and equal budgets, mean success shows no detectable difference (0.87 vs 0.86; difference 0.01, CI
+[$-$0.10, 0.14]), but the methods fail differently. Q-learning is 9.5$\times$ cheaper per interaction; PPO learns
+in fewer interactions. A step penalty makes both faster and more often caught.
 
 \section{Set-up}
 
-We use a grid abstraction of MsPacMan (Figure~\ref{fig:maps}); findings concern this abstraction.
+We use a grid abstraction of MsPacMan (Figure~\ref{fig:maps}), and findings concern it.
 
 Ms Pac-Man must reach the fruit; a ghost patrols a lane that crosses the short route, and the long route is safe
 but 4 steps longer.
 \begin{itemize}
 \item \textbf{Representations.} Q-learning uses a tabular state ID (cell $\times$ ghost phase). PPO uses 81
 agent-centred features with a 2$\times$64 MLP.
-\item \textbf{Budget.} 100k interactions per run (on average 250 updates per state--action pair, unevenly spread); 4.6 CPU-hours for all 352 runs. Most mean curves flatten by 50k (Figure~\ref{fig:curves}); PPO's B curve
-peaks at 0.93 near 20k, dips to 0.78 and ends at 0.86.
+\item \textbf{Budget.} 100k interactions per run, because most mean curves flatten by 50k (Figure~\ref{fig:curves})
+and 4$\times$ longer training moved no Q-learning seed across the route threshold (Table~\ref{tab:main}); 5.7
+CPU-hours for all 772 runs (100 of them with budgets of 25k, 50k or 400k).
 \item \textbf{Tuning.} Each algorithm got the same search: 12 configurations $\times$ 3 tuning seeds in B, scored on
 validation episodes only (Table~\ref{tab:tuning}). The chosen configurations were then used unchanged.
 \item \textbf{Evaluation.} 200 held-out test episodes per agent with frozen parameters. Q-learning acts greedily
@@ -45,10 +44,12 @@ Rates are computed per agent, then summarised over the 10 training seeds.
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.88\linewidth]{../figures/maps.pdf}
-\caption{Training map (Settings A--C) and the unseen maps D1 (flipped) and D2 (rotated). Pink: ghost lane; the short
-route runs along row 3 through the crossing at $(3,5)$. Why an abstraction: Atari MsPacMan has no clean slip control,
-terminal success or swappable map with the same observation format; pixels rule out a tabular state; and 4 settings
-$\times$ 10 seeds $\times$ 200 evaluation episodes would not fit a laptop CPU. \src{code/00\_env\_reference.py}.}
+\caption{Training map (Settings A--C) and the unseen maps D1 (flipped) and D2 (rotated); D3 is described in
+Figure~\ref{fig:transfer}. Pink: ghost lane; the short route runs along row 3 through the crossing at $(3,5)$. Why an
+abstraction: Atari MsPacMan has sticky actions rather than a clean slip, no terminal success and no swappable map, pixels rule out a tabular
+state, and the study would not fit a laptop CPU. Limits: capture and timeout both give reward 0; the 50-step limit is
+not part of the state; at $\gamma=0.99$ the two first moves differ by only 0.017 in $Q^*$ in B, a near-tie
+(\texttt{results/route\_origin.json}). \src{code/00\_env\_reference.py (plots this figure), results/env\_reference.json}.}
 \label{fig:maps}
 \end{figure}
 
@@ -58,9 +59,11 @@ $\times$ 10 seeds $\times$ 200 evaluation episodes would not fit a laptop CPU. \
 \toprule
 Q-learning (chosen) & $\alpha=0.05$; $\varepsilon$ linear 1$\to$0.05 over the first 10k interactions; $\gamma=0.99$; $Q_0=0$ \\
 PPO (chosen) & lr $3\cdot10^{-3}$; entropy 0.003; 4 epochs; rollout 256; minibatch 64; clip 0.2; GAE $\lambda=0.95$; $\gamma=0.99$ \\
-Seeds & training 0--9 for both algorithms (Part~3: 0--4; confirmation: 10--19); tuning 100--102; validation episodes
-20000--20099; curve episodes 30000--30049; \textbf{test episodes 10000--10199} (confirmation: 40000--40199) \\
-Hardware & AMD Ryzen 5 7535U (6 cores / 12 threads), no GPU; Python 3.13.7, NumPy 2.4.3, PyTorch 2.10 (1 thread per run) \\
+Seeds & training 0--9 for both algorithms (Part~3: 0--4; confirmation: 10--19; diagnostic extension: 200--279; final tests: 300--339, 400--479, 500--519; Q-learning check: 900--902); tuning 100--102; validation episodes
+20000--20099; curve episodes 30000--30049; \textbf{test episodes 10000--10199} (confirmation: 40000--40199; final tests: 50000--50199, 60000--60199) \\
+Hardware & AMD Ryzen 5 7535U (6 cores / 12 threads), no GPU; Python 3.13.7, NumPy 2.4.3, PyTorch 2.10 (1 thread per run).
+Added 2 December (\texttt{09f}, \texttt{14}--\texttt{18}): AMD Ryzen 7 5800X, Python 3.14.4, NumPy 2.4.3, PyTorch 2.15;
+re-run stored Q-learning and PPO runs reproduce exactly \\
 Runtime per 100k & one run alone: Q-learning 3.2 s, PPO 30.3 s (9.5$\times$, \texttt{timing.json}); 11 runs in
 parallel: 8 s vs 73 s (\texttt{part2\_summary.json}) \\
 \bottomrule
@@ -84,12 +87,14 @@ parallel: 8 s vs 73 s (\texttt{part2\_summary.json}) \\
 \bottomrule
 \end{tabular}
 \caption{Held-out evidence per condition: mean (SD) over 10 trained agents, each evaluated on the same 200 test
-episodes. Every agent was trained for 100{,}000 interactions; D re-uses the B agents without further training. C's
-return includes the step penalty and is not comparable with B. Train time was measured with 11 runs in parallel.
-Training seeds 0--9 are shared by both algorithms, but their experience diverges once the policies differ. Training
-returns tracked held-out success closely (Spearman 0.95 and 0.89 across seeds; \texttt{results/prediction\_checks.json}).
-C minus B failure: Q-learning $+0.10$ [0.04, 0.16], PPO $+0.10$ [0.05, 0.15] (\texttt{results/stats.json}).
-95\% bootstrap CIs and per-seed values are in \texttt{results/part2\_summary.json} and \texttt{part2\_per\_seed.csv}.
+episodes after 100{,}000 training interactions; D re-uses the B agents without further training. C's return includes
+the step penalty and is not comparable with B. Train time: 11 runs in parallel. Failure length averages only agents
+with at least one capture (B: 7 of 10 per algorithm; A: 2 PPO agents). Training seeds are shared, but experience
+diverges once policies differ. Training return tracked held-out success (Spearman 0.95 and 0.89;
+\texttt{prediction\_checks.json}). CIs, per-seed values and C$-$B failure differences: \texttt{part2\_summary.json},
+\texttt{part2\_per\_seed.csv}, \texttt{stats.json}. Budget check (post hoc, \texttt{code/15\_long\_budget.py}): at 400k
+interactions no Q-learning seed crossed the route threshold (20 agents), but tuned success fell from 0.87 to 0.81 as seed 1 began
+to loop (99\% timeouts); optimistic stayed at 0.998 (\texttt{long\_budget.json}).
 \src{runs/main/\{qlearning,ppo\}\_\{A,B,C\}\_s0--9}.}
 \label{tab:main}
 \end{table}
@@ -100,28 +105,27 @@ C minus B failure: Q-learning $+0.10$ [0.04, 0.16], PPO $+0.10$ [0.05, 0.15] (\t
 \caption{Learning curves against environment interactions. Top: success on 50 fixed curve episodes (seeds
 30000--30049), using the evaluation policy with frozen parameters, measured every 5{,}000 interactions. Bottom:
 success of training episodes, in non-overlapping 5{,}000-interaction windows. Lines show the mean over 10 seeds,
-bands a 95\% bootstrap CI over seeds; no further smoothing. \src{runs/main/*\_\{A,B,C\}\_s0--9.json.gz (curve,
+bands a 95\% bootstrap CI over seeds; no further smoothing. PPO's B curve peaks at 0.93 near 20k, dips to 0.78 and
+ends at 0.86. Plotted by \texttt{code/04\_part2.py}. \src{runs/main/*\_\{A,B,C\}\_s0--9.json.gz (curve,
 episodes)}.}
 \label{fig:curves}
 \end{figure}
 
-\textbf{A, predictable.} PPO is the more interaction-efficient learner. Its mean curve reaches 0.9 at 15k
-interactions against 25k for Q-learning, and 8 of 10 PPO seeds are already at 0.9 at 5k.
+\textbf{A, predictable.} PPO learns faster: its mean curve reaches 0.9 at 15k interactions,
+Q-learning's at 25k.
 \begin{itemize}
 \item \textbf{Q-learning:} all 10 agents succeed in every episode. Four of them take the 4-step-longer route
 (Figure~\ref{fig:routes}).
-\item \textbf{PPO:} two agents became unstable late (seed 8 fell from 1.00 to 0.48 at 90k; seed 9 oscillated),
-ending at 0.50 and 0.74. All of seed 9's captures and half of seed 8's happen beside the crossing as the ghost is about to enter it (state S2
-of the prediction sheet), where they put probability 1.0 on stepping in.
+\item \textbf{PPO:} two agents became unstable late,
+ending at 0.50 and 0.74, mostly by stepping into the ghost beside the crossing (state S2) with probability 1.0.
 \end{itemize}
 
-\textbf{B, uncertain.} Slips make crossing risky (13\% captures for the best short-route policy). Mean success is
-indistinguishable (Q-learning 0.87, CI [0.82, 0.92]; PPO 0.86, [0.74, 0.96]), but the
-structure differs:
+\textbf{B, uncertain.} Slips make crossing risky (13\% captures for the best short-route policy) and split the
+agents by route:
 \begin{itemize}
 \item \textbf{Q-learning} keeps the short route in 7 of 10 seeds and is caught in 12\% of episodes.
-\item \textbf{PPO} takes the long route in 6 of 10 seeds and is caught in 7\%. One of those seeds loops at a wall
-and times out in 60\% of its episodes.
+\item \textbf{PPO} takes the long route in 6 of 10 seeds and is caught in 7\%. One of them loops at a wall (60\%
+timeouts).
 \item \textbf{Across seeds,} PPO's SD is twice Q-learning's (0.19 vs 0.09), driven by one failed seed
 (without it 0.09; Levene $p=0.21$).
 \end{itemize}
@@ -131,33 +135,37 @@ and times out in 60\% of its episodes.
 \includegraphics[width=0.85\linewidth]{../figures/routes.pdf}
 \caption{Per-seed long-route share and failure rate in the held-out episodes (dots: one agent; bars: mean). In A and
 B almost every seed commits to one route; in C all seeds take the short route, which is also C's reward-optimal
-policy (success 0.85, \texttt{results/env\_reference.json}): a reward-design effect, not a learning failure. \src{runs/main/*\_\{A,B,C\}\_s0--9,
+policy (success 0.85, \texttt{results/env\_reference.json}): a reward-design effect, not a learning failure. Plotted by \texttt{code/04\_part2.py}. \src{runs/main/*\_\{A,B,C\}\_s0--9,
 results/part2\_summary.json}.}
 \label{fig:routes}
 \end{figure}
 
-\textbf{C, changed incentives.} We compare only success, failure and length; returns from different rewards are not
-comparable. With a $-0.04$ step penalty both agents switch to the short route: failures rise (Q-learning
+\textbf{C, changed incentives.} The penalty does not encourage what a failure-averse team wants. Comparing only
+success, failure and length (returns are not comparable): with a $-0.04$ step penalty both agents switch to the short route: failures rise (Q-learning
 0.12$\to$0.22, PPO 0.07$\to$0.17), successful episodes shorten (19.7$\to$12.4, 16.6$\to$11.2 steps), and timeouts
 vanish.
-The reward now buys speed with captures, which a failure-averse team does not want.
 
-\textbf{D, transfer.} A tabular ID names cells, not situations, so nothing carries over to a new layout; PPO's
-relative features transfer only where inputs resemble training. Neither generalises reliably
-(Figure~\ref{fig:transfer}).
+\textbf{D, transfer.} Neither generalises: a tabular ID names cells, not situations, and PPO's relative features
+transfer only where inputs resemble training. On a genuinely new layout (D3, pre-registered) every tested agent fails
+(at most 0.02 success; Figure~\ref{fig:transfer}).
 \begin{itemize}
 \item \textbf{Q-learning on D1} (0.54) works by coincidence: the flip keeps row 3 and the ghost's timing, so
-short-route entries stay valid; long-route seeds hit the new wall and time out (99--100\%).
+short-route entries stay valid.
 \item \textbf{Q-learning on D2} acts randomly (0.02, 93\% timeouts): its start ID is the never-updated goal cell.
 \item \textbf{PPO's relative features} carry some structure: on D2 it moves DOWN onto the safe route in 7 of 10
-seeds (3 seeds reach 0.40--0.69), but mirrored ghost offsets break its timing on D1 (52\% captures).
+seeds, but mirrored ghost offsets break its timing on D1 (52\% captures).
 \end{itemize}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.85\linewidth]{../figures/transfer.pdf}
 \caption{Setting D: the 10+10 Setting-B agents evaluated without training on the unseen maps, 200 episodes each.
-\src{runs/main/*\_B\_s0--9.json.gz (final: greedy@unseen\_flip, greedy@unseen\_rot)}.}
+D1 and D2 are symmetries of the training map. D3 (not plotted) is a new layout of the same size and ghost period:
+start $(1,1)$, goal $(4,9)$, a horizontal ghost corridor and three routes; optimal play succeeds in all 200 episodes.
+Pre-registered D3 results (\texttt{final\_round\_plan.md}, \texttt{d3\_fallback\_plan.md}): tuned Q-learning 0.003,
+tuned PPO 0.006, PPO with entropy 0.1 0.0001 and optimistic Q-learning 0.005 (10, 10, 50 and 50 agents); no agent above 0.02.
+Plotted by \texttt{code/04\_part2.py}. \src{runs/main/*\_B\_s0--9.json.gz (final: greedy@unseen\_flip,
+greedy@unseen\_rot); D3: results/final\_round.json, results/d3\_fallback.json}.}
 \label{fig:transfer}
 \end{figure}
 
@@ -167,49 +175,45 @@ Each row of Table~\ref{tab:mech} changes one tuned factor; Setting B, 100k inter
 episodes stay fixed. Because Part~3 reads the test episodes, any
 configuration we recommend from it was re-checked on fresh seeds (Table~\ref{tab:confirm}).
 \begin{itemize}
-\item \textbf{Exploration.} The $\varepsilon$ schedule changes which route Q-learning learns, but no schedule gives
-reliable safe routes. Constant $\varepsilon=0.3$ scored highest (0.89), but only 0.81 on fresh seeds. Decaying over
-90\% of the budget sent all seeds down the short route (0.79), and with constant $\varepsilon=0.1$ one seed looped
-(94\% timeouts).
-\item \textbf{Planning horizon.} Q-learning is insensitive to $\gamma$ (0.82--0.86, identical route split); PPO is
-not:
-$\gamma\le0.9$ prioritises arriving soon (short route, 24--25\% captures), 0.95 scores highest (0.93), and 0.999 gives
-98\% long routes but 29\% timeouts.
-\item \textbf{Policy exploration.} PPO's long-route share rises monotonically with the entropy bonus, from 0.19 at
-0 to 1.00 at 0.1, where all 5 seeds succeed in every episode. Two explanations: the bonus keeps the safe route
-\emph{sampled} until its value is learned (X1), or it shifts the \emph{objective} towards routes where random
-actions are harmless (X2). Probe 2 ran the bonus in C, where the reward favours the short route: routes stayed short
-(0.01 long), ruling out a shift larger than C's 0.044 short-route advantage (Table~\ref{tab:probe}).
-\item \textbf{Update size.} Q-learning works with $\alpha\le0.05$ but drops to 0.24--0.40 with $\alpha\ge0.1$,
-mostly through timeouts (45--58\%): all 10 agents with $\ge$20\% timeouts loop greedily (\texttt{coverage\_probe.json}). PPO is too slow at $10^{-4}$ (0.59 at
-25k) and unstable at $10^{-2}$ (SD 0.37).
-\item \textbf{Data reuse.} One epoch learns slowly (0.68 at 25k); 10--20 epochs score highest (0.93--0.99); at 40
-the clip fraction reaches 0.37 and success falls to 0.92.
+\item \textbf{Exploration} (M1a held, M1b not). No $\varepsilon$ schedule gives reliable safe routes: constant
+$\varepsilon=0.3$ scored highest (0.89) but only 0.81 on fresh seeds; with constant $\varepsilon=0.1$ one seed
+looped (94\% timeouts).
+\item \textbf{Planning horizon} (M2 not held; true for PPO only). PPO with $\gamma\le0.9$ prioritises arriving soon (short
+route, 24--25\% captures), 0.95 scores highest (0.93, within noise) and 0.999 gives 98\% long routes but 29\%
+timeouts. Q-learning ignores $\gamma$, although the optimal first move flips between 0.95
+and 0.99.
+\item \textbf{Policy exploration} (M3a held, M3b not). Diversity helps: the long-route share rises with the entropy
+bonus from 0.19 at 0 to 1.00 at 0.1, where all 5 seeds succeed in every episode. In C, where the reward favours the
+short route, the bonus left routes short (0.01 long): it keeps the safe route sampled rather than visibly shifting
+the objective (Table~\ref{tab:probe}).
+\item \textbf{Update size} (M4a--c held). Q-learning fails at $\alpha\ge0.1$ (0.24--0.40 success; the 10
+agents with $\ge$20\% timeouts loop greedily). PPO is too slow at $10^{-4}$ (0.59 at 25k) and
+unstable at $10^{-2}$ (SD 0.37).
+\item \textbf{Data reuse} (M5a--b held). Within our budget, 10--20 epochs score highest (0.93--0.99, within noise) at
+1.5--2.3$\times$ the time; one epoch learns slowly (0.68 at 25k), and 40 epochs overshoot (clip fraction 0.37,
+success 0.92).
 \end{itemize}
 
-\textbf{Back to the prediction: contradicted.} P3 predicted a long-route share of at least 0.6 for Q-learning in B;
-it was 0.30 (7 of 10 seeds short). Before the diagnostic we pre-registered (\texttt{predictions/diagnostic\_plan.md}) two
-explanations and a rule:
-\begin{itemize}
-\item \textbf{H1, maximisation bias:} noisy maxima inflate the risky route's values.
-\item \textbf{H2, stale values:} $\varepsilon$ decays before the long route's value propagates, and afterwards the
-long route is rarely visited.
-\end{itemize}
-The rule returned H2 (Table~\ref{tab:diag}), weakly: Double Q, the only intervention, is underpowered (3/10 vs 2/10
-seeds). Against the agent's own policy value, start values are within $\pm0.03$, while UP is under-valued by 0.46
-relative to $Q^*$: staleness, not overestimation, separates the routes.
+\textbf{Does the result support our prediction?} No. P3 predicted a long-route share of at least 0.6 for
+Q-learning in B; it was 0.30 (7 of 10 seeds short). Seven of ten mechanism predictions held (tags above).
 
-\textbf{A case that does not fit H2.} Slow decay (90\% of the budget) should have let the long route's value
-propagate, yet all 5 seeds went short. A value audit of those runs (\texttt{results/slow\_decay\_audit.json}) shows
-that the long-route cells received about 7.5k updates, against 57k in the short corridor: random walks rarely finish the long
-route (25 updates at its far end; \texttt{review\_update\_counts.json}), and the optimal start values differ by only 0.017. Our refined explanation for $Q_0=0$ is
-\emph{coverage}: Q-learning learns the route its exploration visits most. A pre-registered probe
-(\texttt{predictions/coverage\_probe\_plan.md}) with optimistic $Q_0=1$ supported it (5/5 seeds long). A post-hoc check
-from our Part~5 review (\texttt{results/review\_update\_counts.json}) shows how: while $\varepsilon$ decays, both groups
-touch the long route in similar shares of episodes (0.56 vs 0.52; 96--98\% timeouts); they diverge once greedy actions
-dominate (0.76 vs 0.32 at 10k--30k). Optimism works by elimination: the greedy agent retries the over-valued short
-route until its start value falls just below UP's (still 0.01 above $Q^*$), whereas with $Q_0=0$ an under-valued
-route is rarely revisited.
+\textbf{A case that does not fit.} Our first explanation, stale values (H2), says $\varepsilon$ decays before the long
+route's value propagates. Slow decay (90\% of the budget) should then give long routes, yet all 5 seeds went short;
+the long-route cells received about 7.5k updates against 57k in the short corridor (\texttt{slow\_decay\_audit.json}).
+
+\textbf{Competing explanations.} H1, maximisation bias: noisy maxima inflate the risky route's values. Refined H2,
+reward coverage: tabular Q-learning settles on the route where exploration reaches the fruit. In the first 10k
+interactions tuned agents entered the long route more often (per agent, 146 vs 111 episodes on average) but reached
+the fruit on it less often (4 vs 18).
+
+\textbf{The diagnostic.} We pre-registered Double Q-learning, which removes maximisation bias, with a decision rule
+(Table~\ref{tab:diag}). It returned H2 but could not discriminate at 10 seeds (3/10 vs 2/10); 80 fresh seeds each
+gave 22/80 for both (difference 0.00, CI [$-$0.14, 0.14]), excluding a Double-Q effect above 0.14. Start values sit
+within $\pm0.03$ of the agent's own policy value, so nothing is over-valued, while UP lies 0.46 below $Q^*$ in
+short-route seeds. A second pre-registered test supported reward coverage: the route with more successes predicted
+the final route in 65 of 71 fresh agents (9 ties), the more entered route in 38 of 80 (\texttt{final\_round.json}).
+Optimistic $Q_0=1$ sent 5/5 seeds long in a pre-registered probe; our Part~5 check suggests elimination: optimistic
+and tuned agents diverge only once greedy actions dominate (\texttt{review\_update\_counts.json}).
 
 \begin{table}[h]
 \centering\small
@@ -222,14 +226,17 @@ route is rarely revisited.
 \tabinput{tables/diagnostic.tex}
 \bottomrule
 \end{tabular}}
-\caption{Pre-registered diagnostic (10 seeds each, Setting B, tuned configuration). $Q^*$: optimal values from value
-iteration; $Q^\pi$: the exact value of the agent's own greedy policy, the right comparator for overestimation (added
-after the first review, \texttt{code/12\_stats.py}). Rule: H1 needs a long-share increase of at least 0.3 and
-$Q-Q^*>+0.02$; H2 needs a change below 0.15, $Q-Q^*<-0.05$ and a post-decay share below 0.05. Verdict: H2. Only the
-Double Q comparison discriminates between H1 and H2, and with 3/10 vs 2/10 it cannot (Fisher $p=1.0$). Last row:
-the pre-registered coverage probe (\texttt{predictions/coverage\_probe\_plan.md}, \texttt{code/09e\_coverage\_probe.py},
-\texttt{results/coverage\_probe.json}).
-n/c: not computed. \src{runs/diag/qlearning\_B\_s0--9\_double, results/diagnostic.json, results/stats.json}.}
+\caption{Pre-registered diagnostic, Setting B, tuned configuration; each plan holds its decision rule and was
+hashed before its runs. Rows 1--2: 10 seeds each (\texttt{diagnostic\_plan.md}). Rule: H1 needs a long-share rise of
+at least 0.3 and $Q-Q^*>+0.02$; H2 a change below 0.15, $Q-Q^*<-0.05$ and a post-decay share below 0.05. Verdict: H2,
+but Double Q could not discriminate (Fisher $p=1.0$). Rows 3--4: power extension on fresh seeds 200--279
+(\texttt{diagnostic\_power\_plan.md}, \texttt{code/09f}): difference 0.00 [$-$0.14, 0.14], $p=0.57$, consistent with
+H2. Double Q also splits the updates over two tables, so it is not a pure test of H1. Looping seeds ($\ge$20\%
+timeouts) in rows 3--4: 2 vs 1 of 80. Last row: coverage probe (\texttt{coverage\_probe\_plan.md}). Columns as defined in \texttt{diagnostic\_plan.md}: UP over
+short-route seeds, RIGHT over all seeds. $Q^*$: optimal
+values; $Q^\pi$: the exact value of the agent's own greedy policy, the comparator for overestimation. n/c: not
+computed. \src{runs/diag, runs/diag\_power, runs/coverage, results/diagnostic.json, diagnostic\_power.json,
+d3\_fallback.json, stats.json}.}
 \label{tab:diag}
 \end{table}
 
@@ -242,37 +249,34 @@ Setting & Entropy coefficient (PPO, seeds 0--4) & Success & Failure & Timeout & 
 \tabinput{tables/probe.tex}
 \bottomrule
 \end{tabular}
-\caption{Entropy probes, each pre-registered before its runs. X1: the bonus keeps the safe route sampled; X2: it shifts
-the objective. Probe 1 (\texttt{predictions/entropy\_probe\_plan.md}, where X1/X2 are called E1/E2) returned ``E1''
-by its rule but cannot discriminate, because the long route is optimal in B without the bonus. Probe 2
-(\texttt{entropy\_probe2\_plan.md}, added after review) runs the bonus in C, where the reward-optimal route is short:
-X2 predicts long routes, X1 short ones. Result: long share 0.01. This rules out an objective shift larger than C's
-short-route advantage at the start (0.044 in $Q^*$); a smaller shift could still decide B, where the gap is 0.017. One probe-1 seed looped after the
-bonus was removed (17\% timeouts). \src{runs/probe/ppo\_B\_s0--4\_entanneal, runs/probe/ppo\_C\_s0--4\_ent0p1,
-runs/mech (constant 0.1), runs/main (C), results/entropy\_probe.json, results/entropy\_probe2.json}.}
+\caption{Entropy probes, each pre-registered (\texttt{entropy\_probe\_plan.md}, \texttt{entropy\_probe2\_plan.md};
+X1/X2 are E1/E2 there). X1: the bonus keeps the safe route sampled; X2: it shifts the objective. Probe 1 cannot
+discriminate, because the long route is optimal in B anyway. Probe 2 runs the bonus in C, where the optimal route is
+short, so X2 predicts long routes: long share 0.01, no sign of a shift larger than C's 0.044 short-route advantage (5 seeds); a
+smaller shift could still matter in B (gap 0.017). One probe-1 seed had 17\% timeouts after the bonus was removed.
+\src{runs/probe, runs/mech (constant 0.1), runs/main (C), results/entropy\_probe.json, results/entropy\_probe2.json}.}
 \label{tab:probe}
 \end{table}
 
 \section{Part 4: what the aggregates hide}
 
-\textbf{How episodes were selected.} From the 4{,}000 Setting-B test episodes of the 20 agents, a fixed rule
-(\texttt{code/08\_episodes.py}, Table~\ref{tab:dist}) uses exact model-based probabilities of each frozen policy:
-\emph{typical} episodes sit in the middle of their outcome's length and start-probability distribution; the
-\emph{surprising} ones have the lowest success probability along the way (successes) or the highest start success
-probability (failures). Ten agents, both algorithms in every category; three decisions each (Table~\ref{tab:episodes}).
+\textbf{How episodes were selected.} A fixed rule (\texttt{code/08\_episodes.py}, Table~\ref{tab:dist}) picks from
+the 4{,}000 Setting-B test episodes using exact model-based success probabilities: \emph{typical} episodes sit
+mid-distribution, \emph{surprising} ones at its extremes. Ten agents, both algorithms per category, three decisions
+each (Table~\ref{tab:episodes}).
 
 \textbf{Poor action or unlucky outcome?} We judge each decision with three yardsticks: the agent's own policy, the
 same without the 50-step limit, and optimal play. All 390 captures in B happened on a slipped step, and in 87--89\% the
 final action was within 0.02 of the best, so failures are rarely a bad \emph{final} decision. E9 shows the
 distinction: every action was the best, and the fatal slip was bad luck, but its short route starts at 0.84 where
-1.00 is achievable. In E10, slips pushed a long-route agent off its route, where its behaviour is weak. Exposure is set earlier: the route choice (E5, 0.07 worse) is
-poor; lingering beside the crossing (E4, E6) costs 0.03--0.05, just under our threshold. 19\% (Q-learning) and
-39\% (PPO) of captured episodes contain a poor action. The poor actions in E7 and E8 are poor only because of the time limit.
+1.00 is achievable. Exposure is set earlier: the route choice (E5, 0.07 worse) is
+poor; lingering beside the crossing (E4, E6) costs 0.03--0.05. 19\% (Q-learning) and
+39\% (PPO) of captured episodes contain a poor action.
 
 \textbf{Three limitations of the aggregate results:}
 \begin{enumerate}
 \item \textbf{Success rate is blind to near-misses.} In E7 a Q-learning agent oscillated beside the goal for 20+
-steps (`stay' 0.96 vs DOWN 0.29) until a slip delivered it at step 49; it counts as an ordinary success.
+steps until a slip delivered it at step 49; it counts as an ordinary success.
 \item \textbf{Failure rate mixes policy and luck}: exposure times slip probability.
 \item \textbf{Means over seeds hide bimodality.} PPO's 0.86 in B consists of five near-perfect long-route agents,
 four short-route agents at 0.77--0.85 and one looping agent at 0.39.
@@ -287,15 +291,13 @@ Algorithm & Outcome & Episodes & Length & Start success prob. & Routes short / l
 \tabinput{tables/outcome_distribution.tex}
 \bottomrule
 \end{tabular}
-\caption{Outcome distribution of the 4{,}000 Setting-B test episodes that defines ``typical''. Length and start
-success probability: median [IQR]; other routes: mixed or none. Typical: length within
-the outcome's IQR, start probability on the expected side of its median, and (successes) the agent's own modal route.
-Surprising success: lowest success probability anywhere along the episode; surprising failure: highest start success
-probability of the agent's own policy. Each category takes its first pick per algorithm (so typical failures are 1
-Q-learning and 2 PPO episodes, although Q-learning has more captures: 248 vs 142), from distinct agents. The
-rules were revised twice: once before writing (the first success rule selected an unsurprising episode), and once
-after review (the earlier failure key, one-step capture probability, is 0.05 for every capture and cannot rank
-them). \src{results/part4\_outcome\_distribution.json}.}
+\caption{Outcome distribution of the 4{,}000 Setting-B test episodes, which defines ``typical''. Length and start
+success probability: median [IQR]; other routes: mixed or none. Typical: length within the outcome's IQR, start
+probability on the expected side of its median, and (successes) the agent's modal route. Surprising success: lowest
+success probability along the episode; surprising failure: highest start success probability. Each category takes its
+first pick per algorithm from distinct agents, so typical failures are 1 Q-learning and 2 PPO episodes. The rules
+were revised twice (\texttt{code/08\_episodes.py}). No Q-learning capture starts above 0.84 (E9): none was on the long
+route. \src{results/part4\_outcome\_distribution.json}.}
 \label{tab:dist}
 \end{table}
 
@@ -303,80 +305,105 @@ them). \src{results/part4\_outcome\_distribution.json}.}
 \centering
 \includegraphics[width=0.95\linewidth]{../figures/episodes.pdf}
 \caption{The ten selected episodes (paths; $\circ$ success, $\times$ capture; numbers: steps of the annotated
-decisions). \src{results/part4\_episodes.json; traces in runs/main/*\_B\_s*\_traces.json.gz}.}
+decisions). Plotted by \texttt{code/08\_episodes.py}. \src{results/part4\_episodes.json; traces in runs/main/*\_B\_s*\_traces.json.gz}.}
 \label{fig:episodes}
 \end{figure}
 
+\setcounter{section}{5}
 \section{Part 6: recommendations}
 
-Table~\ref{tab:recs} gives the three recommendations.
+\textbf{Classroom demo: tabular Q-learning.} All 10 seeds succeed in every episode on the deterministic map after
+about a second of training; PPO failed late in 2 of 10. Whether the Q-table helps students is untested.
+
+\textbf{Uncertainty: optimistic Q-learning, given about 70k interactions.} Found post hoc, then confirmed on 50
+fresh seeds (40 pre-registered): 0.997--0.998 success. Failures tie with PPO with entropy 0.1, so, as pre-registered, cost
+decides (9.5$\times$ cheaper per interaction); descriptively, none of 50 optimistic seeds fell below 0.9 (worst 0.98),
+against 2 of 50 PPO seeds. With
+fewer interactions neither is adequate: at 25k (pre-registered), PPO was caught in 6.1\% (limit 5\%) and optimistic Q-learning succeeded in 0.09 (\texttt{low\_budget.json}).
+
+\textbf{After a change: none.} On a pre-registered new layout all four agent types, including PPO with entropy 0.1 (our former fallback),
+scored at most 0.02.
+
+\textbf{When to distrust the agent:} after any layout change; below about 70k interactions; after a slip into
+rarely visited cells (E8, E10); with larger learning rates ($\alpha\ge0.1$ gave greedy loops); and near the 50-step
+limit, which it cannot see (E7).
 
 \begin{table}[H]
-\centering\small
+\centering\footnotesize
 \begin{tabularx}{\linewidth}{@{}L{2.2cm}YYY@{}}
 \toprule
 & \textbf{Rapid classroom demo} & \textbf{Repeated operation in uncertainty} & \textbf{After an environment change} \\
 \midrule
 Choice and configuration &
-\textbf{Tabular Q-learning}, tuned configuration, deterministic map (A). Both agents train in seconds, so cost does
-not decide; seed stability does (10/10 vs 8/10 seeds at 1.00). That its value rows help an audience is plausible but
-untested. &
-\textbf{Tabular Q-learning with optimistic $Q_0=1$}, otherwise tuned; no step penalty; greedy actions. Optimistic
-values fall only when tried, so the agent keeps retrying the risky short route until its value drops below the safe
-route's. &
-\textbf{None is adequately supported.} If one must be used: PPO with entropy 0.1 (post hoc), supervised, and only
-after at least 200 validation episodes on the new map show at least 0.9 success. \\
+\textbf{Tabular Q-learning} with the tuned configuration on the deterministic map (A). Both agents train in
+seconds, so cost does not decide. Seed stability does: 10/10 Q-learning seeds reach 1.00 against 8/10 for PPO
+(Fisher $p=0.47$, so this only suggests a difference). We think the value rows help an audience, but we have not
+tested it. &
+\textbf{Tabular Q-learning with optimistic $Q_0=1$}, otherwise tuned, with at least about 70k interactions, no step
+penalty and greedy actions. Optimistic values only drop when an action is tried, so the agent keeps going back to
+the risky short route until its value falls below the safe route's. &
+\textbf{None is adequately supported, and there is no fallback.} A pre-registered test withdrew PPO with entropy
+0.1. Any agent must be retrained on the new map and reach 0.9 success over 200 validation episodes there. \\
 \midrule
 Evidence 1 &
-A: 10/10 seeds at 1.00 success; mean curve 0.9 by 25k interactions, about 1 s of training (3.2 s per 100k). &
-Fresh training seeds 10--19 and fresh episodes: success 0.998, failure 0.002, worst seed 0.99, 99.75\% long route
-(Table~\ref{tab:confirm}). &
-D2 success 0.58 on fresh seeds, against 0.17 for tuned PPO and 0.02 for Q-learning (Table~\ref{tab:confirm}). \\
+A: 10/10 seeds at 1.00 success. The mean curve reaches 0.9 by 25k interactions, which is about 1 s of training
+(3.2 s per 100k). &
+Fresh training seeds 10--19 and fresh episodes: success 0.998, failure 0.002, worst seed 0.99, long route in
+99.75\% of episodes (Table~\ref{tab:confirm}). &
+Pre-registered D3 tests (Figure~\ref{fig:transfer}): tuned Q-learning 0.003, tuned PPO 0.006, PPO with entropy 0.1
+0.0001 and optimistic Q-learning 0.005. The best single agent reached 0.02. \\
 Evidence 2 &
-PPO, by contrast, failed late in 2/10 A seeds (0.50, 0.74) by stepping into the ghost beside the crossing: a live
-demo could fail. At that state the rows of 6/10 Q-learning seeds show why stepping right is wrong (RIGHT 0.00 vs 0.90--0.93 for
-waiting or stepping back); the other 4 are all zero. &
-Pre-registered coverage probe: 5/5 seeds long with 1.00 success (Table~\ref{tab:diag}). Its failure rate ties the
-runner-up, PPO with entropy 0.1 ($-0.01$ [$-0.05$, 0.00], $p=0.75$), but its worst seed is better (0.99 vs 0.82) and it
-is about 10$\times$ cheaper to train (Table~\ref{tab:setup}). &
-PPO's D1 success is only 0.36--0.41 in every run set. Q-learning's 0.54 on D1 is a coordinate coincidence that fails
-on D2; the optimistic variant scores 0.02 on both maps. \\
+PPO failed late in 2/10 A seeds (0.50, 0.74) by walking into the ghost next to the crossing, so a live demo could
+go wrong. At that state the rows of 6/10 Q-learning seeds show why stepping right is wrong (RIGHT 0.00 against
+0.90--0.93 for waiting or stepping back). The other 4 seeds have only zeros there. &
+A pre-registered test on 40 more fresh seeds gave 0.997 success and worst seed 0.98. Failure rates tie with PPO
+with entropy 0.1 (0.001 vs 0.004), but PPO had a failed seed in both runs (0.825, 0.51) and the optimistic agent
+had none in 50 (Table~\ref{tab:confirm}). Training 4$\times$ longer changes nothing, and each interaction costs
+9.5$\times$ less. &
+D1 and D2 make transfer look better than it is. Q-learning's 0.54 on D1 is a coordinate coincidence and drops to
+0.02 on D2. PPO with entropy 0.1 reaches 0.58 on D2, probably because D2 is a symmetry of the training map
+(Table~\ref{tab:confirm}). \\
 \midrule
 Observed weakness &
-4/10 seeds take the 4-step-longer route. At S2, 4/10 seeds have stale all-zero rows (updated while every value was
-still 0), so show $Q^*$ beside them. Explainability was not tested with an audience. &
-Slow: mean curve 0.05 at 25k, first at 0.9 only at 70k. Found post hoc by a mechanism probe, then confirmed; zero
-transfer to new maps. $Q_0=1$ uses the known maximum return; other $Q_0$ values were not tested. &
-D2 success varies strongly by seed (three seeds $\le$0.08, five about 0.73, two at 1.00). D1 captures 0.59, because
-mirrored ghost offsets break its timing. \\
+4/10 seeds take the route that is 4 steps longer. At S2, 4/10 seeds have stale all-zero rows, updated while every
+value was still 0, so $Q^*$ should be shown next to them. We did not test explainability with an audience. &
+It learns slowly: the mean curve is 0.05 at 25k and first reaches 0.9 at 70k. The configuration was found post hoc
+by a mechanism probe and confirmed afterwards. It does not transfer to new maps (0.005 on D3). $Q_0=1$ relies on
+knowing the maximum return, and we did not test other $Q_0$ values. With 0 failed seeds in 40, the rate of failed
+seeds is only bounded below 9\% (Wilson). &
+D3 is only one new layout, with the same size and ghost period. A layout closer to the training map might transfer
+partly, as D2 did for PPO (0.58). \\
 \midrule
 Would change if &
-the demo must show uncertainty or a map change, or the audience counts interactions rather than seconds (then PPO);
-or students cannot predict the agent's next action from its table. &
-the training budget is below about 70k interactions (then PPO with entropy 0.1: 0.93 at 25k, failure 0.015), or steps
-become costly (then neither: C showed that rewarding speed raises captures). &
+the demo has to show uncertainty or a map change, or the audience cares about interactions rather than seconds
+(then PPO); or students cannot predict the agent's next action from its table. &
+fewer than about 70k interactions are available. Then neither is supported: at 25k PPO with entropy 0.1 was caught
+in 6.1\% and optimistic Q-learning succeeded in 0.09 (pre-registered, \texttt{low\_budget.json}). At 50k PPO met
+the bar on average (0.94 and 0.033), but 4 of 20 seeds fell below 0.9, and optimistic Q-learning reached 0.59.
+Also if steps become costly: C showed that rewarding speed raises captures, so then neither is supported. &
 an agent trained on randomised layouts reaches at least 0.9 on held-out layouts. \\
 Experiment needed before use beyond this simulation &
-check with students whether showing the Q-table lets them predict the agent's next action, on a larger maze. &
-stress test over slip rates and ghost speeds with 10k+ evaluation episodes, a sweep of $Q_0$ (0.5, 1, 2), and a
-capture penalty (capture now gives 0, so the reward never says that failures matter more). &
-train on many randomised and mirrored layouts and test on unseen layouts with a different ghost timing. \\
+test with students whether seeing the Q-table helps them predict the agent's next action, on a larger maze. &
+a stress test over slip rates and ghost speeds with 10k+ evaluation episodes and 100+ training seeds, to bound the
+rate of failed seeds; a sweep of $Q_0$ (0.5, 1, 2); and a capture penalty (a capture now gives 0). &
+train on many randomised and mirrored layouts, then test on unseen layouts with a different ghost timing. \\
 \bottomrule
 \end{tabularx}
-\caption{Recommendations. \src{results/part2\_summary.json, part3\_summary.json, confirm.json, coverage\_probe.json,
-stats.json, timing.json, prediction\_checks.json}.}
+\caption{Recommendations. \src{results/\{part2\_summary, part3\_summary, confirm, coverage\_probe, stats, timing,
+prediction\_checks, route\_origin, long\_budget, diagnostic\_power, final\_round, d3\_fallback, low\_budget\}.json}.}
 \label{tab:recs}
 \end{table}
 
-\textbf{Implementation-specific or general?} The numbers depend on our single-ghost abstraction, the 100k budget, a
-high PPO learning rate and constant-$\alpha$ $\varepsilon$-greedy Q-learning; with other choices the ranking could
-flip, so neither algorithm is claimed superior. Four findings illustrate broader principles:
+\textbf{Implementation-specific or general?} The numbers depend on our set-up: one ghost, a 100k budget, a high
+PPO learning rate, constant-$\alpha$ $\varepsilon$-greedy Q-learning and our representations. PPO's speed and
+transfer may partly reflect its relative features, not on-policy learning. Other choices could flip the ranking,
+so we claim neither algorithm is better in general. Four findings point to broader principles:
 \begin{enumerate}
-\item agents learn values only where they act, so the initial values, which decide whether a mis-valued route is
-retried, can matter more than the update rule (optimistic-$Q_0$ probe);
-\item a reward that pays for speed shifts the optimal behaviour towards risk;
-\item tabular identities do not generalise, and learned features generalise only within the training distribution;
-\item aggregate success hides per-seed bimodality and near-misses.
+\item In tabular Q-learning here, values are learned only where exploration finds reward, so the initial values, which
+decide whether a wrongly valued route is retried, can matter more than the update rule.
+\item A reward that pays for speed moves the best behaviour towards risk.
+\item Tabular states do not generalise; learned features generalise only within the training distribution.
+\item Average success hides near-misses and the split into good and bad seeds.
 \end{enumerate}
 
 \appendix
@@ -392,21 +419,20 @@ Configuration (one change from tuned) & Success (SD) & Failure & Timeout & Long 
 \tabinput{tables/part3.tex}
 \bottomrule
 \end{tabular}}
-\caption{Part 3: Setting B, 5 seeds (0--4) per configuration, 200 test episodes per agent; means over seeds.
-Clip fraction is the mean over curve checkpoints, and time was measured with 11 runs in parallel. Baselines are the
-Part 2 runs with seeds 0--4. The linear-10\% Q-learning schedule \emph{is} the tuned one, and its independent re-run
-reproduced it exactly. There are 28 uncorrected comparisons at 5 seeds. For PPO, differences below about 0.25 are within
-seed noise (two 5-seed halves of the tuned configuration: 0.74 vs 0.99); for Q-learning (seed SD about 0.09), below
-about 0.1. Only entropy 0.1 was re-tested (Table~\ref{tab:confirm}). Environment
-and agent share the training seed, so variants start from similar early exploration. \src{runs/mech/*\_m00--m28, runs/main/*\_B\_s0--4, results/mech\_index.json,
-results/part3\_summary.json}.}
+\caption{Part 3: Setting B, 5 seeds (0--4) per configuration, 200 test episodes per agent; means over seeds. Clip
+fraction: mean over curve checkpoints; time: 11 runs in parallel. Baselines are the Part 2 runs with seeds 0--4 (the
+linear-10\% schedule is the tuned one; its re-run reproduced it exactly). 28 uncorrected comparisons: for PPO,
+differences below about 0.25 are within seed noise (two 5-seed halves of the tuned configuration: 0.74 vs 0.99); for
+Q-learning, below about 0.1. Only entropy 0.1 was re-tested (Table~\ref{tab:confirm}). \src{runs/mech/*\_m00--m28,
+runs/main/*\_B\_s0--4, results/mech\_index.json, results/part3\_summary.json}.}
 \label{tab:mech}
 \end{table}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\linewidth]{../figures/mech.pdf}
-\caption{Part 3 per seed: held-out success (dots) and failure (crosses) for each configuration.
+\caption{Part 3 per seed: held-out success (dots) and failure (crosses) for each configuration. Plotted by
+\texttt{code/06\_part3.py}.
 \src{runs/mech/*\_m00--m28, runs/main/*\_B\_s0--4, results/part3\_summary.json}.}
 \label{fig:mech}
 \end{figure}
@@ -422,13 +448,15 @@ Agent (Setting B) & Success (SD) & 95\% CI & Failure & Timeout & Long & Len.\ su
 \bottomrule
 \end{tabular}}
 \caption{Confirmation run (post hoc, \texttt{code/10\_confirm.py}): fresh training seeds 10--19 and fresh test
-episodes 40000--40199 that no earlier decision had seen. Rows: the tuned configurations, the best Part~3 variant of
-each algorithm, and optimistic $Q_0=1$ from the coverage probe (a 13th Q-learning variant). Selection was asymmetric:
-PPO's variant is the best of 16, Q-learning's of 13, since entropy and epochs exist only for PPO. Fresh seeds remove the optimistic Part~3 score, but not this asymmetry. Failure difference of PPO
-with entropy 0.1, paired by seed (shared seeds and episodes): $-0.06$ [$-0.11$, $-0.01$] vs tuned PPO, $-0.16$
-[$-0.22$, $-0.10$] vs Q-learning, $-0.09$ [$-0.16$, $-0.01$] vs constant $\varepsilon$ 0.3 (Wilcoxon $p=0.008$, 0.008, 0.09; no multiplicity
-correction; unpaired CIs are wider). Optimistic $Q_0=1$ was added after the pre-registered coverage probe; its
-failure difference to PPO with entropy 0.1 is $-0.01$ [$-0.05$, 0.00], $p=0.75$ (\texttt{results/stats.json}). \src{runs/confirm, results/confirm.json}.}
+episodes 40000--40199. Rows: the tuned configurations, the best Part~3 variant of each algorithm, and optimistic
+$Q_0=1$ from the coverage probe. Selection was asymmetric (PPO's variant is the best of 16 variants, Q-learning's of 12 plus the optimistic probe);
+fresh seeds remove the optimistic Part~3 score, not this asymmetry. Paired failure differences of PPO with entropy
+0.1: $-0.06$ [$-0.11$, $-0.01$] vs tuned PPO, $-0.16$ [$-0.22$, $-0.10$] vs Q-learning, $-0.09$ [$-0.16$, $-0.01$] vs
+constant $\varepsilon$ 0.3 (no multiplicity correction; \texttt{stats.json}). Against optimistic $Q_0=1$ failures tie
+(0/10 vs 1/10 seeds above 0.05). Pre-registered follow-up on 40 further fresh seeds and episodes 50000--50199
+(\texttt{final\_round\_plan.md}, T1): failure 0.001 vs 0.004, paired difference $-0.003$ [$-0.012$, 0.002], tied;
+non-success 0.003 vs 0.012; worst seed 0.98 vs 0.51 (\texttt{final\_round.json}). \src{runs/confirm,
+runs/final\_round, results/confirm.json, results/final\_round.json}.}
 \label{tab:confirm}
 \end{table}
 

@@ -1,0 +1,364 @@
+{
+ "budget_long": 400000,
+ "budget_main": 100000,
+ "q-tuned": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "success_100k": 0.8705,
+  "success_400k": 0.8145,
+  "failure_100k": 0.12400000000000003,
+  "failure_400k": 0.085,
+  "timeout_100k": 0.0055000000000000005,
+  "timeout_400k": 0.10049999999999999,
+  "long_seeds_100k": 3,
+  "long_seeds_400k": 3,
+  "seeds_same_route": 10,
+  "min_curve_success_after_100k": 0.0,
+  "per_seed_100k": [
+   {
+    "seed": 0,
+    "success": 0.73,
+    "failure": 0.265,
+    "timeout": 0.005,
+    "long": 0.0
+   },
+   {
+    "seed": 1,
+    "success": 0.86,
+    "failure": 0.14,
+    "timeout": 0.0,
+    "long": 0.0
+   },
+   {
+    "seed": 2,
+    "success": 0.815,
+    "failure": 0.18,
+    "timeout": 0.005,
+    "long": 0.0
+   },
+   {
+    "seed": 3,
+    "success": 0.86,
+    "failure": 0.14,
+    "timeout": 0.0,
+    "long": 0.0
+   },
+   {
+    "seed": 4,
+    "success": 0.975,
+    "failure": 0.0,
+    "timeout": 0.025,
+    "long": 1.0
+   },
+   {
+    "seed": 5,
+    "success": 0.805,
+    "failure": 0.195,
+    "timeout": 0.0,
+    "long": 0.0
+   },
+   {
+    "seed": 6,
+    "success": 0.85,
+    "failure": 0.15,
+    "timeout": 0.0,
+    "long": 0.0
+   },
+   {
+    "seed": 7,
+    "success": 0.83,
+    "failure": 0.17,
+    "timeout": 0.0,
+    "long": 0.0
+   },
+   {
+    "seed": 8,
+    "success": 0.98,
+    "failure": 0.0,
+    "timeout": 0.02,
+    "long": 1.0
+   },
+   {
+    "seed": 9,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   }
+  ],
+  "per_seed_400k": [
+   {
+    "seed": 0,
+    "success": 0.865,
+    "failure": 0.135,
+    "timeout": 0.0,
+    "long": 0.0
+   },
+   {
+    "seed": 1,
+    "success": 0.005,
+    "failure": 0.005,
+    "timeout": 0.99,
+    "long": 0.455
+   },
+   {
+    "seed": 2,
+    "success": 0.815,
+    "failure": 0.175,
+    "timeout": 0.01,
+    "long": 0.0
+   },
+   {
+    "seed": 3,
+    "success": 0.9,
+    "failure": 0.1,
+    "timeout": 0.0,
+    "long": 0.0
+   },
+   {
+    "seed": 4,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 5,
+    "success": 0.78,
+    "failure": 0.22,
+    "timeout": 0.0,
+    "long": 0.0
+   },
+   {
+    "seed": 6,
+    "success": 0.885,
+    "failure": 0.115,
+    "timeout": 0.0,
+    "long": 0.0
+   },
+   {
+    "seed": 7,
+    "success": 0.895,
+    "failure": 0.1,
+    "timeout": 0.005,
+    "long": 0.0
+   },
+   {
+    "seed": 8,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 9,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   }
+  ],
+  "sources": [
+   "runs/long_budget/qlearning_B_s0_q-tuned-400k.json.gz",
+   "runs/long_budget/qlearning_B_s1_q-tuned-400k.json.gz",
+   "runs/long_budget/qlearning_B_s2_q-tuned-400k.json.gz",
+   "runs/long_budget/qlearning_B_s3_q-tuned-400k.json.gz",
+   "runs/long_budget/qlearning_B_s4_q-tuned-400k.json.gz",
+   "runs/long_budget/qlearning_B_s5_q-tuned-400k.json.gz",
+   "runs/long_budget/qlearning_B_s6_q-tuned-400k.json.gz",
+   "runs/long_budget/qlearning_B_s7_q-tuned-400k.json.gz",
+   "runs/long_budget/qlearning_B_s8_q-tuned-400k.json.gz",
+   "runs/long_budget/qlearning_B_s9_q-tuned-400k.json.gz"
+  ]
+ },
+ "q-q0opt": {
+  "seeds": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "success_100k": 0.998,
+  "success_400k": 0.998,
+  "failure_100k": 0.002,
+  "failure_400k": 0.002,
+  "timeout_100k": 0.0,
+  "timeout_400k": 0.0,
+  "long_seeds_100k": 10,
+  "long_seeds_400k": 10,
+  "seeds_same_route": 10,
+  "min_curve_success_after_100k": 0.98,
+  "per_seed_100k": [
+   {
+    "seed": 10,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 11,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 12,
+    "success": 0.995,
+    "failure": 0.005,
+    "timeout": 0.0,
+    "long": 0.995
+   },
+   {
+    "seed": 13,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 14,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 15,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 16,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 17,
+    "success": 0.995,
+    "failure": 0.005,
+    "timeout": 0.0,
+    "long": 0.99
+   },
+   {
+    "seed": 18,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 19,
+    "success": 0.99,
+    "failure": 0.01,
+    "timeout": 0.0,
+    "long": 0.99
+   }
+  ],
+  "per_seed_400k": [
+   {
+    "seed": 10,
+    "success": 0.995,
+    "failure": 0.005,
+    "timeout": 0.0,
+    "long": 0.995
+   },
+   {
+    "seed": 11,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 12,
+    "success": 0.995,
+    "failure": 0.005,
+    "timeout": 0.0,
+    "long": 0.995
+   },
+   {
+    "seed": 13,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 14,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 15,
+    "success": 0.995,
+    "failure": 0.005,
+    "timeout": 0.0,
+    "long": 0.995
+   },
+   {
+    "seed": 16,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 17,
+    "success": 0.995,
+    "failure": 0.005,
+    "timeout": 0.0,
+    "long": 0.995
+   },
+   {
+    "seed": 18,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   },
+   {
+    "seed": 19,
+    "success": 1.0,
+    "failure": 0.0,
+    "timeout": 0.0,
+    "long": 1.0
+   }
+  ],
+  "sources": [
+   "runs/long_budget/qlearning_B_s10_q-q0opt-400k.json.gz",
+   "runs/long_budget/qlearning_B_s11_q-q0opt-400k.json.gz",
+   "runs/long_budget/qlearning_B_s12_q-q0opt-400k.json.gz",
+   "runs/long_budget/qlearning_B_s13_q-q0opt-400k.json.gz",
+   "runs/long_budget/qlearning_B_s14_q-q0opt-400k.json.gz",
+   "runs/long_budget/qlearning_B_s15_q-q0opt-400k.json.gz",
+   "runs/long_budget/qlearning_B_s16_q-q0opt-400k.json.gz",
+   "runs/long_budget/qlearning_B_s17_q-q0opt-400k.json.gz",
+   "runs/long_budget/qlearning_B_s18_q-q0opt-400k.json.gz",
+   "runs/long_budget/qlearning_B_s19_q-q0opt-400k.json.gz"
+  ]
+ }
+}

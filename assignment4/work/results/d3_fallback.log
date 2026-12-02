@@ -1,0 +1,58 @@
+{
+ "plan": "predictions/d3_fallback_plan.md",
+ "eval_episodes": "10000-10199",
+ "ppo_ent0.1": {
+  "n": 50,
+  "success": 0.0001,
+  "failure": 0.47100000000000003,
+  "timeout": 0.5289,
+  "best_agent_success": 0.005
+ },
+ "optimistic_q": {
+  "n": 50,
+  "success": 0.0053,
+  "failure": 0.26780000000000004,
+  "timeout": 0.7269,
+  "best_agent_success": 0.015
+ },
+ "fallback_kept": false,
+ "decision": "withdraw the fallback",
+ "predictions": {
+  "a_optimistic_q_le_0.10": true,
+  "b_ppo_ent0.1_lt_0.5": true
+ },
+ "optimal_play_D3": {
+  "success": 1.0,
+  "failure": 0.0,
+  "n": 200
+ },
+ "diag_power_looping_seeds": {
+  "qlearning": {
+   "n": 80,
+   "seeds_timeout_ge_0.2": 2,
+   "timeouts_of_those": [
+    0.93,
+    0.99
+   ]
+  },
+  "double_q": {
+   "n": 80,
+   "seeds_timeout_ge_0.2": 1,
+   "timeouts_of_those": [
+    0.215
+   ]
+  }
+ },
+ "start_value_gaps_main_B": {
+  "all_seeds": {
+   "UP": -0.4106978117299809,
+   "RIGHT": -0.35333672707617525,
+   "n": 10
+  },
+  "short_route_seeds": {
+   "UP": -0.4569788571778529,
+   "RIGHT": -0.27357262231643636,
+   "n": 7
+  }
+ }
+}

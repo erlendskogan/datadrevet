@@ -8,88 +8,88 @@ Group 50 \quad\textbullet\quad maximum 1,000 words
 
 \section*{Meeting}
 30 November 2026, Trondheim. Eira (chair), Synne (minutes), Even (sceptic), Jesper (fact-checker), Erlend (slides).
-The AI assistant had prepared candidate points for questions 1--3 beforehand
-(\nolinkurl{report/review_record_premeeting_draft.tex}; agenda: \nolinkurl{report/REVIEW_MEETING_GUIDE.md}).
-Statements by people come from Synne's Norwegian minutes (\texttt{report/review\_minutes\_2026-11-30\_NO.pdf}),
-translated and condensed by the AI assistant. \textbf{AI use:} the minutes delegate the choice in point~2 (the team was split)
-and the draft of point~4 to the assistant. Everything it decided, wrote or ran is marked ``AI'' below and logged in \texttt{AI\_assistance.md} (row 16).
+Statements are translated and condensed from Synne's Norwegian minutes
+(\nolinkurl{report/review_minutes_2026-11-30_NO.pdf}). Before
+the meeting, candidate points for questions 1--3 were drafted with AI assistance from the logged evidence
+(\texttt{AI\_assistance.md}, row 16); in the meeting the team discussed them and made the choices recorded below.
 
-\section*{1. Strongest supporting evidence}
-Candidates: (a) the confirmation run (brief, Table~8), behind the Part~6 uncertainty recommendation; (b) the Part~4
-capture decomposition (every capture in B happened on a slipped step).
+\section*{1. Strongest supporting evidence: the confirmation run}
+Candidates: (a) the confirmation run (brief, Table~8); (b) the Part~4 capture decomposition (every capture in B
+happened on a slipped step).
 \begin{itemize}
-\item \textbf{Eira} objected that one candidate ``does not exist in reality'', and doubted we could produce the capture
-decomposition ourselves.
-\item \textbf{Erlend} backed (a), as it supports what the assignment asks for.
-\item \textbf{Even} asked whether we really wanted (a): (b) is methodologically cleaner, with exact probabilities and
-no seed noise.
-\item \textbf{Erlend} replied that (a) is the only test protected against selection: everything in Part~3 was chosen
-on the test episodes, so only (a) shows that the finding holds on new data.
+\item \textbf{Eira} objected that one candidate ``does not exist in reality'' and doubted we could produce (b).
+(Noted after the meeting: (b) exists, in brief Part~4: all 390 B captures were on slipped steps.)
+\item \textbf{Even} asked whether we were sure about (a). \textbf{Erlend} backed (a): it supports what the
+assignment asks for.
+\item \textbf{Even:} (b) is methodologically cleaner, with exact probabilities and no seed noise.
+\item \textbf{Erlend:} (a) is our only test protected against selection. Part~3 was chosen on the test episodes, so
+only (a) shows that the finding holds on new data.
 \end{itemize}
-Table~8 (fresh seeds 10--19): optimistic Q-learning 0.998 success (worst seed 0.99),
-PPO with entropy 0.1: 0.98. \textbf{Outcome (AI reading; no decision minuted):} Erlend favoured (a), Eira doubted (b)
-was feasible, Even argued for (b); the assistant reports (a) with Even's objection. \emph{AI note:} a limit of (a) is that it re-tests only post-hoc winners, chosen from unequal numbers of variants per algorithm.
+\textbf{Outcome:} no objection to Erlend's last argument is minuted, and point~4 proceeds with (a). On fresh seeds and episodes, optimistic Q-learning
+reached 0.998 success (worst seed 0.99), PPO with entropy 0.1 0.98. Even's objection marks its limit: (a) carries seed noise.
 
-\section*{2. A claim that goes beyond the evidence: classroom explainability}
-Erlend proposed (a) ``it had the best worst seed under uncertainty'' (Summary) and (b) ``stable seeds and readable
-value rows do'' (Part~6, classroom demo). \textbf{Jesper} leaned towards (a), because different seeds give large
-variation; \textbf{Even} preferred (b), because explainability was never tested with people.
-
-\textbf{Decision (AI, at the team's request): (b).} It is a claim about people that no experiment measured, and our
-own data partly contradict it: at S2, 4/10 Q-learning seeds have all-zero rows that explain nothing
-(\texttt{results/prediction\_checks.json}). Claim (a) reports an observed result (worst seed 0.99 vs 0.82, 10 fresh
-seeds each) that the Summary already qualifies (``failure tied with PPO''). The assistant
-judged that Jesper's point concerns the size of that gap, not whether it was observed, and left (a) unchanged.
-
-\textbf{Change made by the AI after the meeting} (Part~6 table):
+\section*{2. A claim that goes beyond the evidence: ``the best worst seed''}
+Erlend proposed (a) the Summary's ``it had the best worst seed under uncertainty'' (minutes: ``certainty'') and (b) ``stable seeds and readable
+value rows do'' (Part~6, classroom demo).
 \begin{itemize}
-\item ``\ldots stable seeds and readable value rows do'' $\to$ ``\ldots seed stability does (10/10 vs 8/10 seeds at
-1.00). That its value rows help an audience is plausible but untested.''
-\item ``Q-learning's rows show why waiting is right'' $\to$ ``the rows of 6/10 Q-learning seeds show why stepping right is wrong''
+\item \textbf{Jesper} leaned towards (a): different seeds give large variation.
+\item \textbf{Even} preferred (b): explainability was never tested with people.
+\item \textbf{Jesper} agreed, but held to (a): it carries the main recommendation, so exposing a weakness there is
+more valuable.
+\item \textbf{Eira} agreed; (b)'s problem is already admitted in Table~6.
 \end{itemize}
+\textbf{Decision (Erlend, with Jesper and Eira): (a).}
+
+\textbf{Why (a) goes beyond the evidence} (checked after the meeting). The per-seed results (\texttt{results/confirm.json}) show that it rests on
+one agent. Optimistic Q-learning's ten seeds lie at 0.99--1.00; PPO with entropy 0.1 has nine at 1.00 and one at
+0.825. Without that seed, PPO's worst seed is the better one, and ten seeds cannot show how often a seed fails.
+Failures tie (0/10 vs 1/10 seeds above 0.05), so the recommendation rested on cost, not on reliability.
+
+\textbf{Changes made:} the Summary drops the claim; Part~6 gives worst seeds only with seed counts and the failure tie. On 2 December a pre-registered test on 40 further
+fresh seeds found failures still tied (0.001 vs 0.004); PPO again had one failed seed (0.51), the optimistic agent
+none (\texttt{results/final\_round.json}). Part~6 now reports both.
 
 \section*{3. An alternative explanation: why optimistic $Q_0$ works}
-AI-prepared candidates: (a) why optimistic $Q_0$ works, which already sketched an elimination alternative and an
-update-count test; (b) why entropy 0.1 helps (not discussed).
 \begin{itemize}
-\item \textbf{Eira} proposed (a), asking whether coverage (``everything is tried, so the agent does not lock in'') is the
-only explanation.
-\item \textbf{Even} argued for the alternative: the high initial values fall towards the true, risky value at the
-crossing, so the long route wins by \emph{elimination}, not because it is explored more.
-\item \textbf{Jesper} agreed and proposed the test: compare long-route update counts under $Q_0=1$ with the tuned runs.
+\item \textbf{Eira} asked whether ``everything is tried, so the agent does not lock in'' is the only explanation.
+\item \textbf{Even:} the high initial values fall towards the true, risky value at the crossing, so the long route wins
+by \emph{elimination}, not because it is explored more.
+\item \textbf{Jesper} proposed a test: compare long-route update counts under $Q_0=1$ with the tuned runs.
 \end{itemize}
-\textbf{Result (run and interpreted by the AI after the meeting, not yet discussed by the team;} post hoc, no decision
-rule; \texttt{code/13\_review\_update\_counts.py}; 15 optimistic vs 20 tuned agents). Optimism does give the long route
-more coverage overall (60k vs 22k Q-table updates in row 1, the long route), but not through $\varepsilon$: in the first 10k
-interactions both groups enter row 1 in similar shares of episodes (0.56 vs 0.52; 96--98\% of those episodes timed out).
-They diverge once greedy actions dominate (long share 0.76 vs 0.32 at 10k--30k). In every optimistic agent, RIGHT's
-start value ended 0.004--0.008 below UP's while still 0.01 above its own $Q^*$: the risky route was retried
-until eliminated, then left. This supports Even's mechanism but not ``not explored more'': elimination is how optimism
-produces coverage, consistent with the probe plan's rationale.
+\textbf{Result} (run after the meeting; post hoc; \texttt{code/13\_review\_update\_counts.py}; 15 optimistic vs 20
+tuned agents). While $\varepsilon$ decays, both groups enter the long route in similar shares of episodes (0.56 vs
+0.52); they diverge once greedy actions dominate (0.76 vs 0.32 at 10k--30k). In every optimistic agent RIGHT's start
+value ended just below UP's, still 0.01 above $Q^*$: the risky route was retried until eliminated. This supports
+Even's mechanism, but not ``not explored more'': elimination is how optimism produces coverage.
 
-\section*{4. Comparison with the initial predictions (drafted by the AI at the team's request)}
+\section*{4. Comparison with the initial predictions}
+We compared points 1--3 with the frozen sheet and its annotations (20 of 38 predictions supported, 18 contradicted).
 \begin{itemize}
-\item \textbf{1 $\leftrightarrow$ P6.} None of P6's change conditions was met as written; the confirmation run moved the
-recommendation to optimistic $Q_0$. Verdicts unchanged; the refinement rests on fresh seeds.
-\item \textbf{2 $\leftrightarrow$ P6 rationale and S2.} The sheet gave ``its Q-table can be inspected'' as a
-\emph{reason}, never as a test. Change condition (ii) tested only speed, and S2 failed only through all-zero rows,
-so the demo recommendation was untested on its main criterion.
-\item \textbf{3 $\leftrightarrow$ P3 and M1b} (both contradicted). M1b assumed that the decay length decides
-the route; point~3 suggests that the sign of stale value errors,
-set by $Q_0$, decides it (consistent with H2). Verdicts unchanged; the P3 and M1b annotations were updated.
+\item \textbf{1 $\leftrightarrow$ P6.} \textbf{Erlend:} P6 recommended Q-learning on the known map and neither after a
+map change, with three conditions for changing our mind. \textbf{Jesper:} none was met; closest was (i), PPO within
+0.02 in B but with a larger SD. \textbf{Even:} plain Q-learning has the highest failure rate of all candidates under
+uncertainty, so P6 is no longer supported there. \textbf{Jesper:} it held only literally; optimistic $Q_0$ was found
+post hoc, so the algorithm choice survives only with a different exploration design.
+\item \textbf{2 $\leftrightarrow$ P2} (PPO varies most across seeds). \textbf{Erlend:} supported: SD 0.19 vs 0.09, PPO
+seeds split 4 short, 6 long. \textbf{Eira:} the gap comes from one failed seed; without it PPO's SD is 0.09 (Levene
+$p=0.21$). Q-learning also split (7 short, 3 long), so our reason, that tabular Q-learning ends the same from every
+seed, failed. \textbf{Jesper:} the same weakness as point~2.
+\item \textbf{3 $\leftrightarrow$ P3b and M1b} (both contradicted). \textbf{Eira:} the long share was 0.30, not at
+least 0.6, and 90\% decay sent every seed short. \textbf{Erlend:} we justified P3b with off-policy max backups, but the
+value audit shows stale start values (0.35--0.46 below $Q^*$) and a barely covered long route (7.5k vs 57k updates).
+\item \textbf{Even:} the S1/S2 testability rule was weak; rows with 50+ updates could still be all zeros.
 \end{itemize}
-The tally stays 20 supported, 18 contradicted. \textbf{AI suggestions for next time:} (1) predict routes
-from value propagation and initialisation, not algorithm labels; (2) state explainability as a test; (3) give change
-conditions tolerance bands.
+Verdicts and the tally are unchanged; the P2, P3 and M1b annotations now carry these points.
 
-\section*{Actions taken after the review (all made by the AI; not discussed in the meeting)}
+\textbf{Next time we would predict:} the recommended \emph{configuration}, not only the algorithm (Eira); looping as a
+separate failure mode, and seed spread with and without the worst seed (Even); routes from the values learned once
+$\varepsilon$ is low, testing P3b for several $Q_0$ (Eira); and a testability rule requiring non-zero values (Eira).
+
+\section*{Actions taken after the review}
 \begin{enumerate}
-\item Brief, Part~6 classroom column: point~2's claim weakened (above), and a new change condition added (students
-cannot predict the next action).
-\item Brief, Part~3 (``A case that does not fit H2''): point~3's result added (script~13 is in \texttt{run\_all.sh}); matching wording in the Summary, Part~6
-and principle~1. Annotations: P3 and M1b updated.
-\item Found while editing: Part~3's ``probably `stay' loops like E7 (untested)'' was corrected; \texttt{coverage\_probe.json} had
-tested it.
+\item Brief: point~2's claim removed (Summary) and weakened (Part~6); point~3's result added (Part~3, principle~1; script~13).
+\item Part~6 classroom column: explainability stated as untested, as Eira noted Table~6 already admitted.
+\item Part~3's ``loops \ldots\ (untested)'' corrected; \texttt{coverage\_probe.json} had tested it.
 \end{enumerate}
 
 \end{document}

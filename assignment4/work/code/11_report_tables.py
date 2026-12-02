@@ -77,6 +77,12 @@ def episodes():
             alt = (f"{AB[x['alternative']]}: P(succ) {x['alt_p_success']:.2f} vs {x['chosen_p_success']:.2f}; "
                    f"P(caught) {x['alt_p_capture']:.2f} vs {x['chosen_p_capture']:.2f}" +
                    (f"; best achievable here {x['best_achievable_here']:.2f}" if x['best_achievable_here'] < 0.995 else ""))
+            # what remains uncertain for this decision: does the comparison depend on how the agent plays afterwards?
+            qo = x["p_success_then_optimal_by_action"]
+            own_gap = x["alt_p_success"] - x["chosen_p_success"]
+            opt_gap = qo[x["alternative"]] - qo[x["chosen"]]
+            alt += (f"; uncertain: with optimal play afterwards {qo[x['alternative']]:.2f} vs {qo[x['chosen']]:.2f}"
+                    if abs(opt_gap - own_gap) >= 0.05 else "; robust to later play")
             out.append(f"{state} & {chosen} & {trans} & {alt} & {x['judgement']} \\\\")
         out.append(f"\\multicolumn{{5}}{{@{{}}p{{\\linewidth}}@{{}}}}{{\\emph{{Analysis.}} {ANALYSIS[i].replace(chr(37), chr(92) + chr(37))}}} \\\\")
         out.append("\\midrule")
@@ -120,6 +126,12 @@ def diagnostic():
              f"{f(d['mean_dQ_start_UP_short_seeds'])} & {f(d['mean_dQ_start_RIGHT_all'])} & "
              f"{f(d['mean_post_decay_long_short_seeds'], 3)} & {g['greedy_action_min']:+.2f} to {g['greedy_action_max']:+.2f} \\\\",
              f"Double Q-learning & {f(d['doubleq_long_mean'])} (2/10) & {f(d['doubleq_success_mean'])} & n/c & n/c & n/c & n/c \\\\"]
+    pw = json.load(open(RESULTS / "diagnostic_power.json"))
+    for name, k in (("Q-learning, power extension (seeds 200--279)", "qlearning"),
+                    ("Double Q-learning, power extension (seeds 200--279)", "double_q")):
+        x = pw[k]
+        lines.append(f"{name} & {f(x['mean_long_share'])} ({x['long_seeds']}/{x['n']}) & {f(x['success'])} & "
+                     f"n/c & n/c & n/c & n/c \\\\")
     cp = json.load(open(RESULTS / "coverage_probe.json"))
     n_long = sum(x >= 0.5 for x in cp["q0opt"]["route_long"])
     lines.append(f"Optimistic $Q_0=1$ (coverage probe, seeds 0--4) & {cp['mean_long']:.2f} ({n_long}/5) & "

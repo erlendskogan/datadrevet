@@ -3,7 +3,7 @@
 
 \begin{center}
 {\Large\bfseries IT3212 Assignment 4: Annotations to the frozen prediction sheet}\\[3pt]
-Group 50 \quad\textbullet\quad written after the experiments, 11 November 2026; last updated 30 November 2026 (P3 and M1b notes after the review)
+Group 50 \quad\textbullet\quad written after the experiments, 11 November 2026; last updated 2 December 2026 (P2, P3 and M1b notes after the review; P3, P6 and P7 after the final pre-registered tests)
 \end{center}
 
 This file scores the predictions in \texttt{prediction\_sheet.pdf}. Its predictions and tests are unchanged since
@@ -21,14 +21,20 @@ the stated 48--390 range.
 \item \textbf{Further experiments were added after the freeze.} None of them was used to score any prediction:
 the slow-decay value audit (\texttt{09b}), two pre-registered entropy probes (\texttt{09c}, \texttt{09d}), a
 pre-registered coverage probe with optimistic $Q_0$ (\texttt{09e}), statistics including the agent's own policy
-value (\texttt{12\_stats.py}), an update-count check proposed in the Part~5 review (\texttt{13}, post hoc), and the
+value (\texttt{12\_stats.py}), an update-count check proposed in the Part~5 review (\texttt{13}, post hoc), a
+pre-registered power extension of the diagnostic (\texttt{09f}, \texttt{diagnostic\_power\_plan.md}, 2 December), a
+route-origin analysis (\texttt{14}, post hoc), a 400k budget check for Q-learning (\texttt{15}, post hoc), three
+pre-registered final tests (\texttt{16}, \texttt{final\_round\_plan.md}: a 40-seed failure test, reward coverage on
+fresh seeds, and a new layout D3), a pre-registered D3 test of the transfer fallback (\texttt{17},
+\texttt{d3\_fallback\_plan.md}), a pre-registered low-budget test (\texttt{18}, \texttt{low\_budget\_plan.md}), and the
 three listed here.
   \begin{itemize}
   \item A correctness check of the Q-learning code with uniform exploration (\texttt{results/verify\_qlearning.json}):
   in A it converges to $Q^*$ (maximum error 0.008); in B the greedy action is within 0.01 of optimal in 97--99\% of
   states.
   \item The Part~3 diagnostic. Its plan, \texttt{diagnostic\_plan.md}, was written at 10:19:30, before the
-  diagnostic runs started at 10:22 (file timestamps; the SHA-256 was printed at writing time and recorded in
+  diagnostic runs started at 10:22 (file timestamps as recorded on 11 November, since reset by a git checkout, see
+\texttt{README.md}; the SHA-256 was printed at writing time and recorded in
   \texttt{diagnostic\_plan.sha256} afterwards).
   \item A confirmation run on fresh seeds for the recommendation (\texttt{results/confirm.json}).
   \end{itemize}
@@ -69,7 +75,9 @@ In \emph{wall-clock} time Q-learning is still ahead (P8: 9.5$\times$ cheaper per
 \textbf{P2, seed variation (supported, all three parts).} PPO's SD was 0.19 against Q-learning's 0.09, and PPO seeds
 split into near-pure short-route (4) and long-route (6) agents. The mechanism, however, was only half right.
 Q-learning \emph{also} splits by seed (7 short, 3 long), so ``tabular Q-learning converges to the same table from any
-seed'' was wrong within our budget (see P3).
+seed'' was wrong within our budget (see P3). Our review (Part~5) added a caveat: the SD gap comes from one failed PPO seed. Without it PPO's SD is 0.09
+(Levene $p=0.21$), so the support is weaker than the two SDs suggest; we should have predicted looping and timeouts
+as a separate failure mode and tested the spread both with and without the worst seed.
 
 \textbf{P3, routes under uncertainty (contradicted, all four parts).} This is the most informative miss.
 \begin{itemize}
@@ -78,11 +86,16 @@ seed'' was wrong within our budget (see P3).
 and the lower failure rate (0.07 vs 0.12).
 \end{itemize}
 The pre-registered rule returned H2, \emph{stale values from early exploration}, over H1, maximisation bias
-(evidence brief, Table~3), but the evidence is modest. The one intervention, Double Q, is underpowered (3/10 vs 2/10
-long-route seeds, Fisher $p=1.0$). Against the agent's own policy value, learned start values are within $-0.03$ to
+(evidence brief, Table~3). The one intervention, Double Q, was underpowered at 10 seeds (3/10 vs 2/10 long-route
+seeds, Fisher $p=1.0$); a pre-registered extension with 80 fresh seeds each gave 22/80 vs 22/80 (difference 0.00,
+95\% CI [$-$0.14, 0.14]); the CI excludes a Double-Q effect above 0.14 (\texttt{results/diagnostic\_power.json}). Against the agent's own policy value, learned start values are within $-0.03$ to
 $+0.02$, so there is no material overestimation and H1 is unlikely. Q-learning's start values stay stale
-(0.35--0.46 below $Q^*$), so its route followed what its exploration covered (refined after the slow-decay
-audit; post hoc), not off-policy backups of the optimal values. A pre-registered probe with optimistic $Q_0=1$
+(short-route seeds: UP 0.46 and RIGHT 0.27 below $Q^*$), so its route followed where random exploration reached the fruit (refined after the
+slow-decay audit and the route-origin analysis; post hoc), not off-policy backups of the optimal values: in the first
+10k interactions agents entered the long route more often (per agent, 146 vs 111 episodes on average) but reached the fruit on it less
+often (4 vs 18), and the more successful route predicts the final route in 70 of 76 agents
+(\texttt{results/route\_origin.json}). A pre-registered test on 80 fresh seeds confirmed it: 65 of 71 agents, against
+38 of 80 for the more entered route (\texttt{results/final\_round.json}, T2). A pre-registered probe with optimistic $Q_0=1$
 then sent every seed to the long route, which its rule scored as support for coverage. A check proposed in our Part~5 review
 (30 November; \texttt{code/13\_review\_update\_counts.py}, \texttt{results/review\_update\_counts.json}, post hoc)
 shows how: while $\varepsilon$ decays, optimistic and tuned agents touch the long route in similar shares of episodes
@@ -90,8 +103,9 @@ shows how: while $\varepsilon$ decays, optimistic and tuned agents touch the lon
 optimistic agent the short route's start value ended just below the long route's, still 0.01 above $Q^*$:
 optimism produces coverage by retrying over-valued routes until they are eliminated, consistent with the probe plan's rationale.
 With $Q_0=0$ the same staleness (H2) has the opposite sign, so an under-valued route is rarely revisited. For PPO, the on-policy counterforce we listed (its
-evaluation of its own noise) is not what drives the long route: the entropy probes point to the bonus keeping the
-safe route sampled.
+evaluation of its own noise) is not needed to explain the long route: the entropy probes point to the bonus keeping
+the safe route sampled, though a small objective shift (below C's 0.044 short-route advantage) remains possible in B,
+where the routes differ by only 0.017.
 
 \textbf{P4, step penalty (4 of 5 supported).} Failures rose and episodes shortened as predicted, and the long route
 disappeared. Q-learning's success fell to 0.78, just below our $[0.80, 0.90]$ band, so (a) is contradicted, although
@@ -117,15 +131,25 @@ training success (0.82) is below its greedy held-out success (0.87).
 Our recommendation for uncertainty was nevertheless refined by later evidence. Tuned Q-learning has the highest
 failure rate of all candidates, so plain Q-learning is no longer supported there. The two post-hoc winners, both
 confirmed on fresh seeds, are PPO with entropy 0.1 (0.98) and Q-learning with optimistic $Q_0=1$ (0.998, worst seed
-0.99). The recommendation is the optimistic Q-learning, with PPO as the choice for budgets below about 70k
-interactions. So our initial algorithm choice survives, but only with a different exploration design. The
+0.99). The recommendation became the optimistic Q-learning, with PPO as the choice for budgets below about 70k
+interactions; a pre-registered test later replaced that branch (below). So our initial algorithm choice survives, but only with a different exploration design. A pre-registered test on 40 more fresh seeds (T1 in \texttt{final\_round\_plan.md}) found the two tied
+on failures (0.001 vs 0.004, paired difference [$-0.012$, 0.002]); by the rule fixed beforehand, the recommendation
+stays optimistic Q-learning. A further pre-registered test (\texttt{low\_budget\_plan.md}) checked the branch ``PPO with
+entropy 0.1 below about 70k interactions'': at a 25k budget PPO succeeded in 0.94 but was caught in 6.1\% of episodes,
+above the 5\% limit, so the branch was replaced by ``neither below about 70k'' (\texttt{results/low\_budget.json}). At
+50k PPO met the bar on average (0.94 success, 0.033 failure), but 4 of 20 seeds fell below 0.9 (worst 0.60); optimistic
+Q-learning reached 0.59 at 50k and 0.09 at 25k. The
 recommendation for transfer (``neither'') stands.
 
 \textbf{P7, transfer (supported, all four parts).} On D1 Q-learning succeeded 0.54 against the predicted
 $0.87\times0.66=0.57$, and its three long-route seeds timed out in 99.5--100\% of episodes. On D2 it succeeded 0.02
 with 93\% timeouts. PPO lost 0.49 success on D1 (mostly captures, as its ghost timing broke) and reached 0.19 on D2.
 The supported mechanism is the one we gave: tabular transfer to D1 is a coincidence of coordinates, and PPO's features
-fail where their values leave the training range.
+fail where their values leave the training range. On a genuinely new layout (D3, pre-registered) both fail almost
+completely (Q-learning 0.003, PPO 0.006), so the D1/D2 numbers overstate transfer. A second pre-registered test (\texttt{d3\_fallback\_plan.md})
+evaluated the fallback we had named for this situation, PPO with entropy 0.1, and optimistic Q-learning on D3 (50
+agents each): 0.0001 and 0.005 success. By its rule the fallback was withdrawn; the recommendation is now ``none'',
+without a fallback (\texttt{results/d3\_fallback.json}).
 
 \textbf{P8, runtime (contradicted, narrowly).} PPO took 9.5$\times$ Q-learning's wall-clock time (30.3 s vs 3.2 s per
 100k), below our 10$\times$ threshold. Q-learning's per-step cost is probably dominated by the Python environment

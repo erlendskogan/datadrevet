@@ -1,69 +1,69 @@
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E1 -- typical success}: Q-learning seed 7, test episode 10152, start phase 0; success after 14 steps on the short route; 2 slips; success probability of its own policy at the start 0.83 (optimal play: 1.00), lowest along the way 0.69.} \\
 \nopagebreak
-t6: P$(3,5)$, ghost $(5,5)\to(4,5)$; walls: U & R (Q: S0.56 U0.45 R0.78 D0.04 L0.61) & executed S (slip) $\to$ $(3,5)$, continue & L: P(succ) 0.73 vs 0.86; P(caught) 0.27 vs 0.14; best achievable here 0.88 & best; slipped \\
-t11: P$(3,6)$, ghost $(4,5)\to(3,5)$; walls: U,D & R (Q: S0.71 U0.60 R0.90 D0.69 L0.14) & executed R $\to$ $(3,7)$, continue & S: P(succ) 0.89 vs 0.94; P(caught) 0.11 vs 0.06; best achievable here 0.94 & best \\
-t13: P$(3,8)$, ghost $(4,5)\to(5,5)$; walls: U,D & R (Q: S0.78 U0.82 R0.99 D0.76 L0.73) & executed R $\to$ $(3,9)$, success & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00 & best \\
+t6: P$(3,5)$, ghost $(5,5)\to(4,5)$; walls: U & R (Q: S0.56 U0.45 R0.78 D0.04 L0.61) & executed S (slip) $\to$ $(3,5)$, continue & L: P(succ) 0.73 vs 0.86; P(caught) 0.27 vs 0.14; best achievable here 0.88; uncertain: with optimal play afterwards 0.88 vs 0.88 & best; slipped \\
+t11: P$(3,6)$, ghost $(4,5)\to(3,5)$; walls: U,D & R (Q: S0.71 U0.60 R0.90 D0.69 L0.14) & executed R $\to$ $(3,7)$, continue & S: P(succ) 0.89 vs 0.94; P(caught) 0.11 vs 0.06; best achievable here 0.94; robust to later play & best \\
+t13: P$(3,8)$, ghost $(4,5)\to(5,5)$; walls: U,D & R (Q: S0.78 U0.82 R0.99 D0.76 L0.73) & executed R $\to$ $(3,9)$, success & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00; robust to later play & best \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} Crossed well; a slip left it on the crossing for one step (14\% capture risk). Best actions throughout: the success hid a real risk.} \\
 \midrule
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E2 -- typical success}: PPO seed 7, test episode 10172, start phase 1; success after 17 steps on the long route; 4 slips; success probability of its own policy at the start 0.99 (optimal play: 1.00), lowest along the way 0.99.} \\
 \nopagebreak
-t0: P$(3,1)$, ghost $(4,5)\to(5,5)$; walls: D,L & U ($\pi$: S0.00 U0.99 R0.00 D0.00 L0.00) & executed U $\to$ $(2,1)$, continue & S: P(succ) 0.98 vs 0.99; P(caught) 0.02 vs 0.01 & best \\
-t1: P$(2,1)$, ghost $(5,5)\to(4,5)$; walls: R,L & U ($\pi$: S0.00 U0.97 R0.00 D0.03 L0.00) & executed L (slip) $\to$ $(2,1)$, continue & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00 & best; slipped \\
-t16: P$(2,9)$, ghost $(4,5)\to(5,5)$; walls: R,L & D ($\pi$: S0.00 U0.00 R0.01 D0.99 L0.00) & executed D $\to$ $(3,9)$, success & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00 & best \\
+t0: P$(3,1)$, ghost $(4,5)\to(5,5)$; walls: D,L & U ($\pi$: S0.00 U0.99 R0.00 D0.00 L0.00) & executed U $\to$ $(2,1)$, continue & S: P(succ) 0.98 vs 0.99; P(caught) 0.02 vs 0.01; robust to later play & best \\
+t1: P$(2,1)$, ghost $(5,5)\to(4,5)$; walls: R,L & U ($\pi$: S0.00 U0.97 R0.00 D0.03 L0.00) & executed L (slip) $\to$ $(2,1)$, continue & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00; robust to later play & best; slipped \\
+t16: P$(2,9)$, ghost $(4,5)\to(5,5)$; walls: R,L & D ($\pi$: S0.00 U0.00 R0.01 D0.99 L0.00) & executed D $\to$ $(3,9)$, success & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00; robust to later play & best \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} Near-deterministic long-route policy (UP 0.99; start success probability 0.99). Four slips cost time, not safety: the behaviour wanted under uncertainty.} \\
 \midrule
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E3 -- typical success}: PPO seed 6, test episode 10183, start phase 3; success after 17 steps on the long route; 4 slips; success probability of its own policy at the start 1.00 (optimal play: 1.00), lowest along the way 1.00.} \\
 \nopagebreak
-t1: P$(3,2)$, ghost $(3,5)\to(4,5)$; walls: U,D & L ($\pi$: S0.00 U0.06 R0.00 D0.02 L0.92) & executed S (slip) $\to$ $(3,2)$, continue & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00 & best; slipped \\
-t2: P$(3,2)$, ghost $(4,5)\to(5,5)$; walls: U,D & L ($\pi$: S0.00 U0.06 R0.00 D0.02 L0.92) & executed L $\to$ $(3,1)$, continue & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00 & best \\
-t16: P$(2,9)$, ghost $(4,5)\to(3,5)$; walls: R,L & D ($\pi$: S0.00 U0.00 R0.00 D1.00 L0.00) & executed D $\to$ $(3,9)$, success & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00 & best \\
+t1: P$(3,2)$, ghost $(3,5)\to(4,5)$; walls: U,D & L ($\pi$: S0.00 U0.06 R0.00 D0.02 L0.92) & executed S (slip) $\to$ $(3,2)$, continue & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00; robust to later play & best; slipped \\
+t2: P$(3,2)$, ghost $(4,5)\to(5,5)$; walls: U,D & L ($\pi$: S0.00 U0.06 R0.00 D0.02 L0.92) & executed L $\to$ $(3,1)$, continue & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00; robust to later play & best \\
+t16: P$(2,9)$, ghost $(4,5)\to(3,5)$; walls: R,L & D ($\pi$: S0.00 U0.00 R0.00 D1.00 L0.00) & executed D $\to$ $(3,9)$, success & S: P(succ) 1.00 vs 1.00; P(caught) 0.00 vs 0.00; robust to later play & best \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} A first-step slip put it in the short corridor; it stepped back (LEFT 0.92) to the long route, so the preference holds beyond one fixed sequence.} \\
 \midrule
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E4 -- typical failure}: Q-learning seed 2, test episode 10114, start phase 1; caught after 8 steps on the short route; 1 slip; success probability of its own policy at the start 0.79 (optimal play: 1.00), lowest along the way 0.79.} \\
 \nopagebreak
-t5: P$(3,5)$, ghost $(5,5)\to(4,5)$; walls: U & R (Q: S0.60 U0.59 R0.77 D0.06 L0.49) & executed R $\to$ $(3,6)$, continue & S: P(succ) 0.73 vs 0.81; P(caught) 0.27 vs 0.20; best achievable here 0.88 & best \\
-t6: P$(3,6)$, ghost $(4,5)\to(3,5)$; walls: U,D & U (Q: S0.77 U0.83 R0.64 D0.74 L0.10) & executed U $\to$ $(3,6)$, continue & R: P(succ) 0.91 vs 0.87; P(caught) 0.09 vs 0.13; best achievable here 0.94 & near-best (-0.047) \\
-t7: P$(3,6)$, ghost $(3,5)\to(4,5)$; walls: U,D & R (Q: S0.61 U0.59 R0.86 D0.56 L0.23) & executed L (slip) $\to$ $(3,5)$, caught & S: P(succ) 0.79 vs 0.91; P(caught) 0.21 vs 0.09; best achievable here 0.95 & best; unlucky slip \\
+t5: P$(3,5)$, ghost $(5,5)\to(4,5)$; walls: U & R (Q: S0.60 U0.59 R0.77 D0.06 L0.49) & executed R $\to$ $(3,6)$, continue & S: P(succ) 0.73 vs 0.81; P(caught) 0.27 vs 0.20; best achievable here 0.88; robust to later play & best \\
+t6: P$(3,6)$, ghost $(4,5)\to(3,5)$; walls: U,D & U (Q: S0.77 U0.83 R0.64 D0.74 L0.10) & executed U $\to$ $(3,6)$, continue & R: P(succ) 0.91 vs 0.87; P(caught) 0.09 vs 0.13; best achievable here 0.94; robust to later play & near-best (-0.047) \\
+t7: P$(3,6)$, ghost $(3,5)\to(4,5)$; walls: U,D & R (Q: S0.61 U0.59 R0.86 D0.56 L0.23) & executed L (slip) $\to$ $(3,5)$, caught & S: P(succ) 0.79 vs 0.91; P(caught) 0.21 vs 0.09; best achievable here 0.95; uncertain: with optimal play afterwards 0.94 vs 0.95 & best; unlucky slip \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} Lingered beside the crossing (UP into the wall; near-best, -0.047, from a stale estimate); then a correct RIGHT slipped into the ghost (5\% chance). Its route starts at 0.79 where 1.00 is achievable.} \\
 \midrule
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E5 -- typical failure}: PPO seed 2, test episode 10130, start phase 3; caught after 6 steps on the short route; 2 slips; success probability of its own policy at the start 0.76 (optimal play: 1.00), lowest along the way 0.70.} \\
 \nopagebreak
-t0: P$(3,1)$, ghost $(4,5)\to(3,5)$; walls: D,L & R ($\pi$: S0.00 U0.00 R0.88 D0.12 L0.00) & executed R $\to$ $(3,2)$, continue & U: P(succ) 0.83 vs 0.76; P(caught) 0.15 vs 0.24 & poor (+0.066) \\
-t4: P$(3,4)$, ghost $(4,5)\to(3,5)$; walls: U,D & U ($\pi$: S0.01 U0.97 R0.00 D0.01 L0.00) & executed U $\to$ $(3,4)$, continue & L: P(succ) 0.73 vs 0.70; P(caught) 0.27 vs 0.29; best achievable here 0.94 & near-best (-0.026) \\
-t5: P$(3,4)$, ghost $(3,5)\to(4,5)$; walls: U,D & U ($\pi$: S0.04 U0.87 R0.00 D0.09 L0.00) & executed R (slip) $\to$ $(3,5)$, caught & S: P(succ) 0.74 vs 0.74; P(caught) 0.26 vs 0.26; best achievable here 0.93 & best; unlucky slip \\
+t0: P$(3,1)$, ghost $(4,5)\to(3,5)$; walls: D,L & R ($\pi$: S0.00 U0.00 R0.88 D0.12 L0.00) & executed R $\to$ $(3,2)$, continue & U: P(succ) 0.83 vs 0.76; P(caught) 0.15 vs 0.24; uncertain: with optimal play afterwards 1.00 vs 1.00 & poor (+0.066) \\
+t4: P$(3,4)$, ghost $(4,5)\to(3,5)$; walls: U,D & U ($\pi$: S0.01 U0.97 R0.00 D0.01 L0.00) & executed U $\to$ $(3,4)$, continue & L: P(succ) 0.73 vs 0.70; P(caught) 0.27 vs 0.29; best achievable here 0.94; robust to later play & near-best (-0.026) \\
+t5: P$(3,4)$, ghost $(3,5)\to(4,5)$; walls: U,D & U ($\pi$: S0.04 U0.87 R0.00 D0.09 L0.00) & executed R (slip) $\to$ $(3,5)$, caught & S: P(succ) 0.74 vs 0.74; P(caught) 0.26 vs 0.26; best achievable here 0.93; robust to later play & best; unlucky slip \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} The poor choice was the route (RIGHT at the start: 0.76 vs UP 0.83); the capture itself came from a 5\% slip while waiting.} \\
 \midrule
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E6 -- typical failure}: PPO seed 4, test episode 10107, start phase 3; caught after 10 steps on the short route; 3 slips; success probability of its own policy at the start 0.82 (optimal play: 1.00), lowest along the way 0.74.} \\
 \nopagebreak
-t7: P$(3,5)$, ghost $(5,5)\to(4,5)$; walls: U & R ($\pi$: S0.00 U0.00 R1.00 D0.00 L0.00) & executed L (slip) $\to$ $(3,4)$, continue & S: P(succ) 0.75 vs 0.83; P(caught) 0.25 vs 0.17; best achievable here 0.88 & best; slipped \\
-t8: P$(3,4)$, ghost $(4,5)\to(3,5)$; walls: U,D & U ($\pi$: S0.02 U0.56 R0.14 D0.26 L0.02) & executed U $\to$ $(3,4)$, continue & L: P(succ) 0.77 vs 0.74; P(caught) 0.23 vs 0.26; best achievable here 0.94 & near-best (-0.030) \\
-t9: P$(3,4)$, ghost $(3,5)\to(4,5)$; walls: U,D & U ($\pi$: S0.02 U0.62 R0.07 D0.28 L0.02) & executed R (slip) $\to$ $(3,5)$, caught & S: P(succ) 0.78 vs 0.78; P(caught) 0.22 vs 0.22; best achievable here 0.93 & best; unlucky slip \\
+t7: P$(3,5)$, ghost $(5,5)\to(4,5)$; walls: U & R ($\pi$: S0.00 U0.00 R1.00 D0.00 L0.00) & executed L (slip) $\to$ $(3,4)$, continue & S: P(succ) 0.75 vs 0.83; P(caught) 0.25 vs 0.17; best achievable here 0.88; robust to later play & best; slipped \\
+t8: P$(3,4)$, ghost $(4,5)\to(3,5)$; walls: U,D & U ($\pi$: S0.02 U0.56 R0.14 D0.26 L0.02) & executed U $\to$ $(3,4)$, continue & L: P(succ) 0.77 vs 0.74; P(caught) 0.23 vs 0.26; best achievable here 0.94; robust to later play & near-best (-0.030) \\
+t9: P$(3,4)$, ghost $(3,5)\to(4,5)$; walls: U,D & U ($\pi$: S0.02 U0.62 R0.07 D0.28 L0.02) & executed R (slip) $\to$ $(3,5)$, caught & S: P(succ) 0.78 vs 0.78; P(caught) 0.22 vs 0.22; best achievable here 0.93; robust to later play & best; unlucky slip \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} Same pattern as E5: waiting beside the crossing risks a 5\% slip into the ghost every step; stepping back would barely help (0.77 vs 0.74).} \\
 \midrule
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E7 -- surprising success}: Q-learning seed 4, test episode 10147, start phase 3; success after 49 steps on the long route; 14 slips; success probability of its own policy at the start 0.96 (optimal play: 1.00), lowest along the way 0.10.} \\
 \nopagebreak
-t46: P$(2,9)$, ghost $(4,5)\to(5,5)$; walls: R,L & L (Q: S0.72 U0.70 R0.85 D0.82 L0.98) & executed L $\to$ $(2,9)$, continue & D: P(succ) 0.92 vs 0.78; P(caught) 0.00 vs 0.00; best achievable here 0.99 & poor only under the time limit (+0.139) \\
-t47: P$(2,9)$, ghost $(5,5)\to(4,5)$; walls: R,L & D (Q: S0.62 U0.60 R0.75 D0.99 L0.76) & executed S (slip) $\to$ $(2,9)$, continue & S: P(succ) 0.14 vs 0.81; P(caught) 0.00 vs 0.00; best achievable here 0.97 & best; slipped \\
-t48: P$(2,9)$, ghost $(4,5)\to(3,5)$; walls: R,L & S (Q: S0.96 U0.14 R0.29 D0.29 L0.32) & executed D (slip) $\to$ $(3,9)$, success & D: P(succ) 0.81 vs 0.10; P(caught) 0.00 vs 0.00; best achievable here 0.92 & poor only under the time limit (+0.713); slipped \\
+t46: P$(2,9)$, ghost $(4,5)\to(5,5)$; walls: R,L & L (Q: S0.72 U0.70 R0.85 D0.82 L0.98) & executed L $\to$ $(2,9)$, continue & D: P(succ) 0.92 vs 0.78; P(caught) 0.00 vs 0.00; best achievable here 0.99; uncertain: with optimal play afterwards 0.99 vs 0.96 & poor only under the time limit (+0.139) \\
+t47: P$(2,9)$, ghost $(5,5)\to(4,5)$; walls: R,L & D (Q: S0.62 U0.60 R0.75 D0.99 L0.76) & executed S (slip) $\to$ $(2,9)$, continue & S: P(succ) 0.14 vs 0.81; P(caught) 0.00 vs 0.00; best achievable here 0.97; uncertain: with optimal play afterwards 0.91 vs 0.97 & best; slipped \\
+t48: P$(2,9)$, ghost $(4,5)\to(3,5)$; walls: R,L & S (Q: S0.96 U0.14 R0.29 D0.29 L0.32) & executed D (slip) $\to$ $(3,9)$, success & D: P(succ) 0.81 vs 0.10; P(caught) 0.00 vs 0.00; best achievable here 0.92; uncertain: with optimal play afterwards 0.92 vs 0.77 & poor only under the time limit (+0.713); slipped \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} Oscillated beside the goal for 20+ steps (NOOP 0.96 vs DOWN 0.29); a slip delivered it at step 49. Poor only because of the 50-step limit, which the agent cannot observe. Counted as an ordinary success.} \\
 \midrule
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E8 -- surprising success}: PPO seed 1, test episode 10132, start phase 1; success after 50 steps on the mixed route; 13 slips; success probability of its own policy at the start 0.82 (optimal play: 1.00), lowest along the way 0.01.} \\
 \nopagebreak
-t24: P$(2,1)$, ghost $(4,5)\to(5,5)$; walls: R,L & L ($\pi$: S0.07 U0.01 R0.00 D0.19 L0.73) & executed U (slip) $\to$ $(1,1)$, continue & D: P(succ) 0.70 vs 0.33; P(caught) 0.13 vs 0.07 & poor only under the time limit (+0.365); slipped \\
-t48: P$(3,7)$, ghost $(4,5)\to(5,5)$; walls: U,D & R ($\pi$: S0.01 U0.01 R0.97 D0.01 L0.00) & executed R $\to$ $(3,8)$, continue & S: P(succ) 0.04 vs 0.64; P(caught) 0.00 vs 0.00; best achievable here 0.64 & best \\
-t49: P$(3,8)$, ghost $(5,5)\to(4,5)$; walls: U,D & R ($\pi$: S0.01 U0.01 R0.97 D0.01 L0.00) & executed R $\to$ $(3,9)$, success & S: P(succ) 0.05 vs 0.80; P(caught) 0.00 vs 0.00; best achievable here 0.80 & best \\
+t24: P$(2,1)$, ghost $(4,5)\to(5,5)$; walls: R,L & L ($\pi$: S0.07 U0.01 R0.00 D0.19 L0.73) & executed U (slip) $\to$ $(1,1)$, continue & D: P(succ) 0.70 vs 0.33; P(caught) 0.13 vs 0.07; uncertain: with optimal play afterwards 0.99 vs 1.00 & poor only under the time limit (+0.365); slipped \\
+t48: P$(3,7)$, ghost $(4,5)\to(5,5)$; walls: U,D & R ($\pi$: S0.01 U0.01 R0.97 D0.01 L0.00) & executed R $\to$ $(3,8)$, continue & S: P(succ) 0.04 vs 0.64; P(caught) 0.00 vs 0.00; best achievable here 0.64; robust to later play & best \\
+t49: P$(3,8)$, ghost $(5,5)\to(4,5)$; walls: U,D & R ($\pi$: S0.01 U0.01 R0.97 D0.01 L0.00) & executed R $\to$ $(3,9)$, success & S: P(succ) 0.05 vs 0.80; P(caught) 0.00 vs 0.00; best achievable here 0.80; robust to later play & best \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} A first-step slip put it in a rarely visited cell; it pushed into a wall for about 40 steps (poor only under the time limit) and succeeded on the last allowed step.} \\
 \midrule
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E9 -- surprising failure}: Q-learning seed 6, test episode 10078, start phase 2; caught after 5 steps on the short route; 1 slip; success probability of its own policy at the start 0.84 (optimal play: 1.00), lowest along the way 0.84.} \\
 \nopagebreak
-t2: P$(3,3)$, ghost $(3,5)\to(4,5)$; walls: U,D & R (Q: S0.63 U0.66 R0.74 D0.65 L0.65) & executed R $\to$ $(3,4)$, continue & L: P(succ) 0.83 vs 0.84; P(caught) 0.17 vs 0.16 & best \\
-t3: P$(3,4)$, ghost $(4,5)\to(5,5)$; walls: U,D & R (Q: S0.67 U0.63 R0.76 D0.62 L0.62) & executed R $\to$ $(3,5)$, continue & L: P(succ) 0.83 vs 0.85; P(caught) 0.17 vs 0.15; best achievable here 0.99 & best \\
-t4: P$(3,5)$, ghost $(5,5)\to(4,5)$; walls: U & R (Q: S0.55 U0.64 R0.79 D0.09 L0.54) & executed D (slip) $\to$ $(4,5)$, caught & S: P(succ) 0.75 vs 0.86; P(caught) 0.25 vs 0.14; best achievable here 0.88 & best; unlucky slip \\
+t2: P$(3,3)$, ghost $(3,5)\to(4,5)$; walls: U,D & R (Q: S0.63 U0.66 R0.74 D0.65 L0.65) & executed R $\to$ $(3,4)$, continue & L: P(succ) 0.83 vs 0.84; P(caught) 0.17 vs 0.16; uncertain: with optimal play afterwards 0.99 vs 0.92 & best \\
+t3: P$(3,4)$, ghost $(4,5)\to(5,5)$; walls: U,D & R (Q: S0.67 U0.63 R0.76 D0.62 L0.62) & executed R $\to$ $(3,5)$, continue & L: P(succ) 0.83 vs 0.85; P(caught) 0.17 vs 0.15; best achievable here 0.99; uncertain: with optimal play afterwards 0.99 vs 0.90 & best \\
+t4: P$(3,5)$, ghost $(5,5)\to(4,5)$; walls: U & R (Q: S0.55 U0.64 R0.79 D0.09 L0.54) & executed D (slip) $\to$ $(4,5)$, caught & S: P(succ) 0.75 vs 0.86; P(caught) 0.25 vs 0.14; best achievable here 0.88; robust to later play & best; unlucky slip \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} Q-learning's most promising start (0.84) still failed: three best actions, then a slip DOWN on the crossing (5\%) into the ghost's lane. The final step was bad luck; the short route was not (1.00 achievable).} \\
 \midrule
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{E10 -- surprising failure}: PPO seed 8, test episode 10100, start phase 2; caught after 10 steps on the short route; 4 slips; success probability of its own policy at the start 0.97 (optimal play: 1.00), lowest along the way 0.23.} \\
 \nopagebreak
-t0: P$(3,1)$, ghost $(5,5)\to(4,5)$; walls: D,L & U ($\pi$: S0.00 U1.00 R0.00 D0.00 L0.00) & executed R (slip) $\to$ $(3,2)$, continue & L: P(succ) 0.96 vs 0.97; P(caught) 0.00 vs 0.00 & best; slipped \\
-t1: P$(3,2)$, ghost $(4,5)\to(3,5)$; walls: U,D & U ($\pi$: S0.00 U1.00 R0.00 D0.00 L0.00) & executed R (slip) $\to$ $(3,3)$, continue & L: P(succ) 0.88 vs 0.59; P(caught) 0.01 vs 0.03 & poor only under the time limit (+0.294); slipped \\
-t9: P$(3,4)$, ghost $(4,5)\to(3,5)$; walls: U,D & L ($\pi$: S0.00 U0.37 R0.00 D0.00 L0.63) & executed R (slip) $\to$ $(3,5)$, caught & S: P(succ) 0.21 vs 0.23; P(caught) 0.16 vs 0.12; best achievable here 0.94 & best; unlucky slip \\
+t0: P$(3,1)$, ghost $(5,5)\to(4,5)$; walls: D,L & U ($\pi$: S0.00 U1.00 R0.00 D0.00 L0.00) & executed R (slip) $\to$ $(3,2)$, continue & L: P(succ) 0.96 vs 0.97; P(caught) 0.00 vs 0.00; robust to later play & best; slipped \\
+t1: P$(3,2)$, ghost $(4,5)\to(3,5)$; walls: U,D & U ($\pi$: S0.00 U1.00 R0.00 D0.00 L0.00) & executed R (slip) $\to$ $(3,3)$, continue & L: P(succ) 0.88 vs 0.59; P(caught) 0.01 vs 0.03; uncertain: with optimal play afterwards 1.00 vs 1.00 & poor only under the time limit (+0.294); slipped \\
+t9: P$(3,4)$, ghost $(4,5)\to(3,5)$; walls: U,D & L ($\pi$: S0.00 U0.37 R0.00 D0.00 L0.63) & executed R (slip) $\to$ $(3,5)$, caught & S: P(succ) 0.21 vs 0.23; P(caught) 0.16 vs 0.12; best achievable here 0.94; robust to later play & best; unlucky slip \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Analysis.} A long-route PPO agent (start 0.97) was pushed into the short corridor by two slips; off its usual route it lingered beside the crossing until a slip took it in. Luck exposed weak behaviour in rarely visited states.} \\

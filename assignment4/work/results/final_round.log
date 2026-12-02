@@ -1,0 +1,114 @@
+{
+ "T1": {
+  "train_seeds": [
+   300,
+   339
+  ],
+  "eval_episodes": "50000-50199",
+  "optimistic_q": {
+   "n": 40,
+   "success": 0.99725,
+   "failure": 0.001,
+   "timeout": 0.0017500000000000003,
+   "long_share": 0.99325,
+   "worst_seed_success": 0.98,
+   "seeds_failure_above_0.05": 0,
+   "seeds_success_below_0.9": 0,
+   "seeds_success_below_0.9_wilson95": [
+    0.0,
+    0.08762160245846368
+   ]
+  },
+  "ppo_ent0.1": {
+   "n": 40,
+   "success": 0.9877499999999999,
+   "failure": 0.0043749999999999995,
+   "timeout": 0.007875,
+   "long_share": 0.9751249999999999,
+   "worst_seed_success": 0.51,
+   "seeds_failure_above_0.05": 1,
+   "seeds_success_below_0.9": 1,
+   "seeds_success_below_0.9_wilson95": [
+    0.004426831453704344,
+    0.12881369088183614
+   ]
+  },
+  "failure_diff_q_minus_ppo_paired": -0.0033749999999999995,
+  "failure_diff_ci95": [
+   -0.012374999999999999,
+   0.0016250000000000001
+  ],
+  "wilcoxon_p": 0.33179983649777,
+  "fisher_p_seeds_failure_above_0.05": 1.0,
+  "verdict": "tied",
+  "recommendation": "optimistic Q-learning"
+ },
+ "T2": {
+  "train_seeds": [
+   400,
+   479
+  ],
+  "n": 80,
+  "long_seeds": 26,
+  "predictor_reward_coverage": {
+   "correct": 65,
+   "non_tied": 71,
+   "accuracy": 0.9154929577464789
+  },
+  "predictor_entries": {
+   "correct": 38,
+   "non_tied": 80,
+   "accuracy": 0.475
+  },
+  "verdict": "supported"
+ },
+ "T3": {
+  "map": [
+   "###########",
+   "#S...######",
+   "#.##.....##",
+   "#.##.###.##",
+   "#.##.###.G#",
+   "#........##",
+   "###########"
+  ],
+  "patrol": [
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    7
+   ]
+  ],
+  "sanity_D2_reproduced": true,
+  "sanity_count": [
+   20,
+   20
+  ],
+  "qlearning": {
+   "success": 0.0025,
+   "failure": 0.0735,
+   "timeout": 0.924
+  },
+  "ppo": {
+   "success": 0.0055000000000000005,
+   "failure": 0.6479999999999999,
+   "timeout": 0.3465
+  },
+  "predictions": {
+   "a_q_success_le_0.10": true,
+   "b_ppo_gt_q": true,
+   "c_ppo_lt_0.70": true
+  }
+ }
+}

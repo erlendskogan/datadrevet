@@ -1,0 +1,9 @@
+# IT3212 Assignment 4 (Group 50).
+# Stored runs up to 30 November: Python 3.13.7, NumPy 2.4.3, SciPy 1.17.1, Matplotlib 3.10.8, PyTorch 2.10.0.
+# Runs and analyses added on 2 December: Python 3.14.4, NumPy 2.4.3, SciPy 1.18.1, Matplotlib 3.10.8, PyTorch 2.15.0+cpu;
+# re-training stored Q-learning and PPO runs with these versions reproduced their episodes exactly.
+numpy==2.4.3
+scipy>=1.17.1,<=1.18.1
+matplotlib==3.10.8
+# CPU build is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.10.0,<=2.15.0
