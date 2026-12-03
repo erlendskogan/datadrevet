@@ -6,11 +6,11 @@ described in `predictions/prediction_sheet.pdf`, which was frozen before any tra
 
 ## Reproduce
 
-Requirements: `requirements.txt` (Python 3.13–3.14, NumPy 2.4.3, PyTorch 2.10–2.15 CPU, SciPy 1.17–1.18, Matplotlib 3.10.8), and pdflatex
-for the PDFs. For example: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && PATH=$PWD/.venv/bin:$PATH bash run_all.sh`.
+Requirements: `requirements.txt` (Python 3.13–3.14, NumPy 2.4.3, PyTorch 2.10–2.15 CPU, SciPy 1.17–1.18, Matplotlib 3.10.8). For example: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && PATH=$PWD/.venv/bin:$PATH bash run_all.sh`.
+The PDFs (evidence brief, review record) are delivered alongside this archive.
 
 ```bash
-bash run_all.sh          # every run, table, figure and PDF; about 45-50 min on a 12-thread CPU
+bash run_all.sh          # every run, table and figure; about 45-50 min on a 12-thread CPU
 ```
 
 The **main experiment alone** is `cd code && python3 01_tune.py && python3 02_main.py && python3 04_part2.py`.
@@ -21,10 +21,10 @@ The **main experiment alone** is `cd code && python3 01_tune.py && python3 02_ma
 |---|---|
 | 1. Executable scripts | `code/` (run order in `run_all.sh`) |
 | 2. Experiment records | `runs/<group>/<algo>_<setting>_s<seed>[_tag].json.gz`, one per trained agent: config, environment, seed, software versions, every training episode, learning curve, held-out per-episode outcomes. Also `_model.npz` (Q-table with update counts, or PPO weights) and, for `runs/main`, `_traces.json.gz` (every evaluation step with Q-values or action probabilities). Logs: `results/*.log`. |
-| 3. Prediction sheets | `predictions/prediction_sheet.pdf` (the version submitted for Part 1 on Canvas: frozen, with only its AI-assistance paragraph corrected on 12 Nov; SHA-256 in `predictions/FROZEN.txt`, figures kept in `predictions/frozen_figures/`), `predictions/annotations.pdf`, pre-registered plans with SHA-256 files: `predictions/diagnostic_plan.md` (Part 3 diagnostic), `entropy_probe_plan.md`, `entropy_probe2_plan.md`, `coverage_probe_plan.md`, `diagnostic_power_plan.md` (power extension of the diagnostic, 2 Dec), `final_round_plan.md` (three final tests, 2 Dec), `d3_fallback_plan.md` (D3 test of the transfer fallback, 2 Dec), `low_budget_plan.md` (low-budget test, 2 Dec) |
-| 4. Evidence brief | `report/evidence_brief.pdf` (submitted separately as `IT3212_A4_Group50_evidence_brief.pdf`) (body ≤ 2,000 words; `report/wordcount.py`) |
-| 5. Review record | `report/review_record.pdf` (submitted separately as `IT3212_A4_Group50_review_record.pdf`); minutes of the team meeting, 30 November 2026: `report/review_minutes_2026-11-30_NO.pdf` (Norwegian) |
-| AI assistance | `AI_assistance.md` |
+| 3. Prediction sheets | `predictions/prediction_sheet.pdf` (the version submitted for Part 1 on Canvas: frozen, with only its AI-assistance paragraph corrected on 12 Nov; SHA-256 in `predictions/FROZEN.txt`, figures kept in `predictions/frozen_figures/`); the annotations, `IT3212_A4_Group50_prediction_annotations.pdf`, are delivered alongside this archive; pre-registered plans with SHA-256 files: `predictions/diagnostic_plan.md` (Part 3 diagnostic), `entropy_probe_plan.md`, `entropy_probe2_plan.md`, `coverage_probe_plan.md`, `diagnostic_power_plan.md` (power extension of the diagnostic, 2 Dec), `final_round_plan.md` (three final tests, 2 Dec), `d3_fallback_plan.md` (D3 test of the transfer fallback, 2 Dec), `low_budget_plan.md` (low-budget test, 2 Dec) |
+| 4. Evidence brief | `IT3212_A4_Group50_evidence_brief.pdf`, delivered alongside this archive |
+| 5. Review record | `IT3212_A4_Group50_review_record.pdf`, delivered alongside this archive |
+| AI assistance | `IT3212_A4_Group50_AI_assistance.md`, delivered alongside this archive |
 
 ## Scripts
 
@@ -58,14 +58,13 @@ The **main experiment alone** is `cd code && python3 01_tune.py && python3 02_ma
 | `04_part2.py`, `06_part3.py` | tables and figures | `results/part2_summary.json`, `part2_per_seed.csv`, `part3_summary.json`, `figures/` |
 | `07_predictions.py` | scores every frozen prediction | `results/prediction_checks.json` |
 | `08_episodes.py` | Part 4 selection and annotation | `results/part4_episodes.json`, `part4_outcome_distribution.json` |
-| `11_report_tables.py` | LaTeX tables | `report/tables/` |
+| `11_report_tables.py` | LaTeX tables | `report/tables/` (created when run) |
 
 ## File timestamps
 
-All files that existed before 2 December 2026 carry the modification time of a later git checkout (2 Dec, 10:33), so
-the order of plan and runs for the November pre-registrations rests on each plan's "Written" line, its SHA-256 file and
-the git history (first commit 30 Nov), not on file times. The plans written on 2 December (`diagnostic_power_plan.md`,
-`final_round_plan.md`, `d3_fallback_plan.md`, `low_budget_plan.md`) precede their run and result files by their file times.
+File modification times in this archive are not evidence: they show when the files were last checked out or copied,
+not when they were written, and the run and result files carry no timestamps of their own. The order of plan and runs
+rests on each plan's title ("plan written before ...") and "Written" line, and on its SHA-256 file. The prediction sheet's hashes in `predictions/FROZEN.txt` were taken while `runs/` was empty.
 
 ## Seeds
 

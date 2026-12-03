@@ -60,12 +60,12 @@ seksjon 7 før du endrer noe.
     overfører (0.003 og 0.006). Se `results/final_round.json`.
 
 ## 2. Leserekkefølge
-1. `submission/final/IT3212_A4_Group50_evidence_brief.pdf`. Kilden er `work/report/evidence_brief.tex`. Les
+1. `submission/final/IT3212_A4_Group50_evidence_brief.pdf`. Kilden er `report/evidence_brief.tex`. Les
    Summary, deretter Del 6-tabellen og så Del 2–4.
-2. `work/predictions/annotations.pdf`, som viser hvilke frosne prediksjoner som slo til (20 av 38 støttet).
+2. `submission/final/IT3212_A4_Group50_prediction_annotations.pdf` (kilde: `report/annotations.tex`), som viser hvilke frosne prediksjoner som slo til (20 av 38 støttet).
 3. `submission/final/IT3212_A4_Group50_review_record.pdf` (Del 5). Den bygger på møtereferatet
    `Assignment4Møte.pdf`, som er det riktige referatet.
-4. `work/AI_assistance.md`, som viser hva AI-en gjorde og hva gruppa godtok.
+4. `submission/final/IT3212_A4_Group50_AI_assistance.md`, som viser hva AI-en gjorde og hva gruppa godtok.
 5. Koden ved behov. Start med `work/code/mazeenv.py`, `agents.py` og `runlib.py`, deretter `work/run_all.sh`.
 
 ## 3. Del for del: hvor svaret står og hvor det er svakest
@@ -75,12 +75,12 @@ seksjon 7 før du endrer noe.
 | 2 Settings (20) | brief Del 2, tabell 2, figur 2–4, `results/part2_summary.json` | tabellene er tette. Budsjettet er nå også testet: 400k i stedet for 100k endrer ingen Q-learning-rute (`15_long_budget.py`) |
 | 3 Mekanismer (20) | brief Del 3, tabell 3–4 og 7, `results/part3_summary.json`, `diagnostic.json`, `diagnostic_power.json` | mange probes er post hoc (merket). Løst 02.12: diagnosens styrke (forhåndsregistrert 80+80 seeds, 22/80 mot 22/80, d = 0.00 [−0.14, 0.14]); mekanismen omformulert til «reward coverage» (`14_route_origin.py`) |
 | 4 Episoder (20) | brief Del 4, tabell 5 og 11, `results/part4_episodes.json` | E9 er bare så vidt «surprising» (start 0.84), men det er den mest sikre Q-learning-fangsten som finnes: ingen av 248 fangster var på lang rute. Forklart i tabell 5 |
-| 5 Review (30) | `work/report/review_record.tex`, bygget på `Assignment4Møte.pdf` | testen fra 5.3 ble kjørt etter møtet (post hoc); 5.1-utfallet er ikke formelt vedtatt i referatet, men brukes videre i 5.4 |
+| 5 Review (30) | `report/review_record.tex`, bygget på `Assignment4Møte.pdf` | testen fra 5.3 ble kjørt etter møtet (post hoc); 5.1-utfallet er ikke formelt vedtatt i referatet, men brukes videre i 5.4 |
 | 6 Anbefalinger (30) | brief, tabell 6 | forklarbarhet er ikke testet med mennesker; vinneren for usikkerhet ble funnet post hoc (men er bekreftet på nye seeds); «best worst seed» hviler på én PPO-seed (svekket etter Del 5) |
 
 ## 4. Kart over filene
 - `Assignment 4.pdf`: oppgaveteksten. `Assignment4Møte.pdf`: det fullstendige referatet fra review-møtet 30.11 (kopi i
-  `work/report/review_minutes_2026-11-30_NO.pdf`).
+  `report/review_minutes_2026-11-30_NO.pdf`).
 - `README.md`: kort status (norsk). `work/README.md`: reproduksjon, en tabell over alle skript, og seeds (engelsk).
 - `work/code/`: skriptene er nummerert i kjørerekkefølge. `run_all.sh` kjører alt (ca. 45–50 min på CPU).
   - `mazeenv.py` (miljø), `agents.py` (Q-learning/Double Q, PPO), `runlib.py` (trening og evaluering),
@@ -93,18 +93,18 @@ seksjon 7 før du endrer noe.
   - `_model.npz` inneholder Q-tabell og telling (Q-learning) eller vekter (PPO).
   - `_traces.json.gz` finnes bare i `runs/main`, med hvert evalueringssteg.
 - `work/results/`: alle tall i rapportene kommer herfra (`*.json`). `*.log` er de rå kjøreloggene.
-- `work/predictions/`: det frosne arket med hasher, annotasjoner og forhåndsregistrerte planer (`*_plan.md` +
+- `work/predictions/`: det frosne arket med hasher og forhåndsregistrerte planer (`*_plan.md` +
   `.sha256`).
-- `work/report/`: LaTeX-kilder, `tables/` (generert av `11_report_tables.py`) og `wordcount.py`.
+- `report/` (utenfor `work/`, leveres ikke): LaTeX-kilder, `tables/` og `wordcount.py`. Skriptene 04/06/07/11 skriver tabellene til `work/report/tables/`; kopier dem til `report/tables/` før bygging.
 - `work/figures/`: alle figurer. Hver figurtekst i brief-en har en `Source:`-linje.
 - `submission/final/`: det som leveres: PDF-ene (byggede kopier, rediger kildene i `work/`) og
-  `IT3212_A4_Group50_code_records.zip` (hele `work/`, bygges på nytt etter endringer).
+  `IT3212_A4_Group50_code_and_records.zip` (hele `work/` som `code_and_records/`, bygges på nytt etter endringer).
 
 **Historiske eller forvirrende filer** (ikke en del av svaret):
-- `submission/REVIEW_MEETING_GUIDE.md` og `work/report/REVIEW_MEETING_GUIDE.md`: agenda fra før møtet. Den nevner
+- `submission/REVIEW_MEETING_GUIDE.md` og `report/REVIEW_MEETING_GUIDE.md`: agenda fra før møtet. Den nevner
   `[TEAM]`-felt som er fjernet.
-- `work/report/review_record_premeeting_draft.tex`: AI-kandidatene fra før møtet (dokumentasjon for AI-loggen, rad 16).
-- `work/report/review_conflicts.md`: logg over uenigheter mellom AI-reviewerne.
+- `report/review_record_premeeting_draft.tex`: AI-kandidatene fra før møtet (dokumentasjon for AI-loggen, rad 9).
+- `report/review_conflicts.md`: logg over uenigheter mellom AI-reviewerne.
 - `work/predictions/prediction_sheet_ORIGINAL.*`: arket før AI-avsnittet ble rettet 12.11. Det er hashet.
 
 ## 5. Dataformater (for å regne selv)
@@ -147,22 +147,22 @@ seksjon 7 før du endrer noe.
   - Merk konsekvensene: endres en forhåndsregistrert plan (`*_plan.md` + `.sha256`), kan brief-en ikke lenger kalle den
     forhåndsregistrert. Nye planer kan skrives og hashes før nye kjøringer.
 - **Møtereferatet:** `Assignment4Møte.pdf` er det riktige og fullstendige referatet fra møtet 30.11. Del 5 bygger på det.
-  `work/report/review_minutes_2026-11-30_NO.pdf` er en kopi av det. En tidligere, ufullstendig eksport (som sluttet midt i 5.2
+  `report/review_minutes_2026-11-30_NO.pdf` er en kopi av det. En tidligere, ufullstendig eksport (som sluttet midt i 5.2
   og manglet 5.4) ligger bare i git-historikken og skal ikke brukes.
 - **AI-merking i Del 5:** Gruppa jobbet tett med AI, men beslutningene og diskusjonen i 5.1–5.4 er gruppas egne (se referatet).
-  Ikke merk punktene som AI-laget. AI-bistanden dokumenteres i `work/AI_assistance.md`, og den må være korrekt, fordi
+  Ikke merk punktene som AI-laget. AI-bistanden dokumenteres i `submission/final/IT3212_A4_Group50_AI_assistance.md`, og den må være korrekt, fordi
   oppgaveteksten krever en slik logg.
 - **Fra oppgaveteksten (ikke Claude-regler):** Ikke dikt opp kjøringer, prediksjoner, observasjoner eller utsagn fra
   gruppemedlemmer («Do not fabricate runs, predictions, peer feedback, or observations»). Gruppeutsagn i recorden skal
   komme fra referatet.
 - **Ordgrenser (fra oppgaveteksten):**
-  - Brief: ≤ 2000 ord, målt med `cd work/report && python3 wordcount.py evidence_brief`. Tabeller og
+  - Brief: ≤ 2000 ord, målt med `cd report && python3 wordcount.py evidence_brief`. Tabeller og
     figurtekster teller ikke. Nå: 1983.
-  - Review-record: ≤ 1000 ord, målt med `pdftotext review_record.pdf - | wc -w`. Nå: 993.
+  - Review-record: ≤ 1000 ord, målt med `pdftotext review_record.pdf - | wc -w`. Nå: 985.
   - Merk at `wordcount.py` overskriver `wordcount.txt`, som brief-en viser. Kjør den til slutt for
     `evidence_brief`.
 - **Nye tall** må komme fra et skript som skriver til `work/results/`, og legges inn i `run_all.sh`.
-- **Bygg på nytt etter endringer:** `pdflatex` to ganger i `work/report/` og `work/predictions/`. Kopier så PDF-ene
+- **Bygg på nytt etter endringer:** `pdflatex` to ganger i `report/` (brief, review record og annotasjoner; utenfor `work/`, figurene hentes fra `../work/figures/`). Kopier så PDF-ene
   til `submission/final/`, og bygg zip-en på nytt fra `work/`.
 
 ## 8. Spørsmål hvert gruppemedlem bør kunne svare på (Claude kan bruke dem til å teste)

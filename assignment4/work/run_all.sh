@@ -31,8 +31,4 @@ python3 08_episodes.py          # Part 4 episode selection and annotation
 python3 12_stats.py             # CIs, variance tests, Q vs own-policy value (added after review)
 python3 13_review_update_counts.py  # Part 5 review check: when do optimistic and tuned Q-learning diverge?
 python3 11_report_tables.py     # remaining LaTeX tables
-cd ../report
-python3 wordcount.py evidence_brief
-for f in evidence_brief review_record; do pdflatex -interaction=nonstopmode $f.tex >/dev/null; pdflatex -interaction=nonstopmode $f.tex >/dev/null; done
-cd ../predictions && pdflatex -interaction=nonstopmode annotations.tex >/dev/null && pdflatex -interaction=nonstopmode annotations.tex >/dev/null
 echo "done"

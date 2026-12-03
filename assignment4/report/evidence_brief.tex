@@ -2,7 +2,7 @@
 \title{\vspace{-1.2cm}\textbf{IT3212 Assignment 4: Evidence brief}\\[2pt]
 \large Q-learning vs PPO on MiniMsPacMan, a grid abstraction of MsPacMan}
 \author{Group 50}
-\date{November--December 2026; Part~5 is the separate review record; AI-assistance record: \texttt{AI\_assistance.md}\\\small \input{wordcount.txt} words (limit 2,000), counting the body text, the appendix prose
+\date{November--December 2026; Part~5 is the separate review record; AI-assistance record: \texttt{AI\_assistance.md}\\\small \input{wordcount.txt} words, counting the body text, the appendix prose
 and the episode analyses; tables and captions are excluded}
 
 \begin{document}
@@ -43,7 +43,7 @@ Rates are computed per agent, then summarised over the 10 training seeds.
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.88\linewidth]{../figures/maps.pdf}
+\includegraphics[width=0.88\linewidth]{../work/figures/maps.pdf}
 \caption{Training map (Settings A--C) and the unseen maps D1 (flipped) and D2 (rotated); D3 is described in
 Figure~\ref{fig:transfer}. Pink: ghost lane; the short route runs along row 3 through the crossing at $(3,5)$. Why an
 abstraction: Atari MsPacMan has sticky actions rather than a clean slip, no terminal success and no swappable map, pixels rule out a tabular
@@ -101,7 +101,7 @@ to loop (99\% timeouts); optimistic stayed at 0.998 (\texttt{long\_budget.json})
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.92\linewidth]{../figures/curves.pdf}
+\includegraphics[width=0.92\linewidth]{../work/figures/curves.pdf}
 \caption{Learning curves against environment interactions. Top: success on 50 fixed curve episodes (seeds
 30000--30049), using the evaluation policy with frozen parameters, measured every 5{,}000 interactions. Bottom:
 success of training episodes, in non-overlapping 5{,}000-interaction windows. Lines show the mean over 10 seeds,
@@ -132,7 +132,7 @@ timeouts).
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.85\linewidth]{../figures/routes.pdf}
+\includegraphics[width=0.85\linewidth]{../work/figures/routes.pdf}
 \caption{Per-seed long-route share and failure rate in the held-out episodes (dots: one agent; bars: mean). In A and
 B almost every seed commits to one route; in C all seeds take the short route, which is also C's reward-optimal
 policy (success 0.85, \texttt{results/env\_reference.json}): a reward-design effect, not a learning failure. Plotted by \texttt{code/04\_part2.py}. \src{runs/main/*\_\{A,B,C\}\_s0--9,
@@ -158,7 +158,7 @@ seeds, but mirrored ghost offsets break its timing on D1 (52\% captures).
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.85\linewidth]{../figures/transfer.pdf}
+\includegraphics[width=0.85\linewidth]{../work/figures/transfer.pdf}
 \caption{Setting D: the 10+10 Setting-B agents evaluated without training on the unseen maps, 200 episodes each.
 D1 and D2 are symmetries of the training map. D3 (not plotted) is a new layout of the same size and ghost period:
 start $(1,1)$, goal $(4,9)$, a horizontal ghost corridor and three routes; optimal play succeeds in all 200 episodes.
@@ -303,7 +303,7 @@ route. \src{results/part4\_outcome\_distribution.json}.}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.95\linewidth]{../figures/episodes.pdf}
+\includegraphics[width=0.95\linewidth]{../work/figures/episodes.pdf}
 \caption{The ten selected episodes (paths; $\circ$ success, $\times$ capture; numbers: steps of the annotated
 decisions). Plotted by \texttt{code/08\_episodes.py}. \src{results/part4\_episodes.json; traces in runs/main/*\_B\_s*\_traces.json.gz}.}
 \label{fig:episodes}
@@ -430,7 +430,7 @@ runs/main/*\_B\_s0--4, results/mech\_index.json, results/part3\_summary.json}.}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\linewidth]{../figures/mech.pdf}
+\includegraphics[width=0.92\linewidth]{../work/figures/mech.pdf}
 \caption{Part 3 per seed: held-out success (dots) and failure (crosses) for each configuration. Plotted by
 \texttt{code/06\_part3.py}.
 \src{runs/mech/*\_m00--m28, runs/main/*\_B\_s0--4, results/part3\_summary.json}.}
